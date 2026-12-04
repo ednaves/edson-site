@@ -197,6 +197,17 @@ async function montar(canvas) {
   const ro = new ResizeObserver(ajustar);
   ro.observe(caixa); ro.observe(caixaAlvo);
   ajustar();
+  // A caixa do símbolo pode mudar de LUGAR sem mudar de tamanho (a fonte termina de carregar e o
+  // título cresce, a barra do navegador do celular aparece/some…). O ResizeObserver não percebe isso,
+  // então a cada quadro confere a posição relativa e reencaixa o símbolo se ela mudou.
+  let ultimaCaixa = '';
+  const conferirCaixa = () => {
+    const r = caixa.getBoundingClientRect(), a = caixaAlvo.getBoundingClientRect();
+    const chave = [a.left - r.left, a.top - r.top, a.width, a.height, r.width, r.height].map(Math.round).join();
+    if (chave !== ultimaCaixa) { ultimaCaixa = chave; ajustar(); }
+  };
+  document.fonts?.ready.then(ajustar);
+  addEventListener('load', ajustar);
 
   // mouse: posição normalizada (-1..1); no celular, gira sozinho
   const alvo = { x: 0, y: 0 }, atual = { x: 0, y: 0, rol: 0 };
@@ -216,6 +227,7 @@ async function montar(canvas) {
   function quadro(agora) {
     requestAnimationFrame(quadro);
     const dt = Math.min(0.05, Math.max(0, (agora - ultimo) / 1000)); ultimo = Math.max(ultimo, agora);
+    if (visivel) conferirCaixa();
     if (!visivel && !sujo) return;
     tempo += reduzir ? 0 : dt;
     const k = 1 - Math.pow(0.004, dt);
