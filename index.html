@@ -7,7 +7,15 @@
 <meta name="description" content="Edson Naves, estrategista de marca e publicitário em Goiânia. Branding, naming, identidade verbal e visual, motion e web design para negócios que já entregam valor e precisam ser percebidos assim.">
 <meta property="og:title" content="Edson Naves © · Estratégia e identidade de marca">
 <meta property="og:description" content="Seu negócio é melhor do que a sua marca faz parecer.">
-<meta property="og:image" content="assets/projetos/alvura/17.webp">
+<meta property="og:url" content="https://ednaves.github.io/edson-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Edson Naves ©">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://ednaves.github.io/edson-site/assets/marca/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Edson Naves: seu negócio é melhor do que a sua marca faz parecer.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#040404">
 <script src="js/idioma.js"></script>
 <link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
@@ -112,7 +120,17 @@
           <p class="sub" data-campo="projetos.texto"></p>
         </div>
       </div>
-      <div class="cards"></div>
+      <div class="carr revelar">
+        <div class="cards carr-trilho" tabindex="0" aria-roledescription="carrossel" aria-label="Projetos"></div>
+        <div class="carr-ctrl">
+          <div class="carr-barra" aria-hidden="true"><i></i></div>
+          <span class="carr-dica">Arraste para ver mais</span>
+          <div class="carr-setas">
+            <button type="button" class="carr-seta" data-dir="-1" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="carr-seta" data-dir="1" aria-label="Próximo projeto do carrossel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -189,14 +207,14 @@
           <p class="sub" data-campo="depoimentos.texto"></p>
         </div>
       </div>
-      <div class="deps-caixa revelar">
-        <div class="deps" tabindex="0" aria-roledescription="carrossel" aria-label="Depoimentos"></div>
-        <div class="deps-ctrl">
-          <div class="deps-barra" aria-hidden="true"><i></i></div>
-          <span class="deps-dica">Arraste para ver mais</span>
-          <div class="deps-setas">
-            <button type="button" class="deps-seta" data-dir="-1" aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" class="deps-seta" data-dir="1" aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="carr revelar">
+        <div class="deps carr-trilho" tabindex="0" aria-roledescription="carrossel" aria-label="Depoimentos"></div>
+        <div class="carr-ctrl">
+          <div class="carr-barra" aria-hidden="true"><i></i></div>
+          <span class="carr-dica">Arraste para ver mais</span>
+          <div class="carr-setas">
+            <button type="button" class="carr-seta" data-dir="-1" aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="carr-seta" data-dir="1" aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
         </div>
       </div>

@@ -115,6 +115,7 @@ collections:
             fields:
               - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
               - { name: texto, label: Texto, widget: text }
+              - { name: em_breve, label: "Cards \"Em breve\"", widget: number, value_type: int, min: 0, max: 6, default: 0, required: false, hint: "Quantos cards \"Próximo projeto · Em breve\" aparecem depois dos projetos. Use 0 quando já tiver projetos suficientes." }
           - name: numeros
             label: 4. Números
             widget: object

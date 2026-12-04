@@ -27,7 +27,7 @@
     const id = String(p.video_vimeo || '').replace(/\D/g, '');
     const mp4 = /\.(mp4|webm)$/i.test(p.video_card || '') ? url(p.video_card) : '';
     return `
-    <a class="card revelar" data-cursor="Ver projeto" href="projeto.html?p=${encodeURIComponent(p.slug)}" style="transition-delay:${(k % 2) * 90}ms">
+    <a class="card" data-cursor="Ver projeto" href="projeto.html?p=${encodeURIComponent(p.slug)}">
       <div class="card-midia"${id && !mp4 ? ` data-vimeo="${id}"` : ''}>
         <img src="${esc(url(p.capa))}" alt="${esc(p.nome)}" loading="lazy" decoding="async">
         ${mp4 ? `<video src="${esc(mp4)}" muted loop playsinline autoplay preload="metadata"></video>` : ''}
@@ -38,7 +38,8 @@
         <ul class="tags">${(p.servicos || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       </div>
     </a>`;
-  }).join('');
+  }).join('') + emBreve(Number((site.projetos || {}).em_breve) || 0);
+  carrossel(cards, { auto: 5500 });
   // O vídeo do Vimeo só entra quando o card aparece na tela (e sai quando some)
   if (!reduzir) {
     const obsVideo = new IntersectionObserver((ents) => ents.forEach((en) => {
@@ -326,14 +327,27 @@
   });
 })();
 
-/* ---------- Carrossel dos depoimentos ----------
+/* ---------- Cards "Em breve" no fim dos projetos ----------
+   lugar reservado para os próximos (quantidade em "projetos.em_breve" no painel; 0 = nenhum) */
+function emBreve(n) {
+  return Array.from({ length: Math.max(0, Math.min(6, n)) }, () => `
+    <div class="card card-breve">
+      <div class="card-midia">
+        <span class="breve-selo">Em breve</span>
+        <svg viewBox="0 0 507 422" aria-hidden="true" vector-effect="non-scaling-stroke"><use href="#simbolo"/></svg>
+      </div>
+      <div class="card-info"><div><h3>Próximo projeto</h3><p>Uma nova marca em construção. Em breve por aqui.</p></div></div>
+    </div>`).join('');
+}
+
+/* ---------- Carrossel (projetos e depoimentos) ----------
    · rola de lado com encaixe por card (scroll-snap)
    · mouse: segura e arrasta, com embalo ao soltar · dedo: rolagem nativa
    · setas e teclado (← →) andam um card · a linha mostra o trecho visível */
-function carrossel(trilho) {
-  const caixa = trilho.closest('.deps-caixa');
-  const barra = caixa.querySelector('.deps-barra i');
-  const setas = caixa.querySelectorAll('.deps-seta');
+function carrossel(trilho, { auto = 0 } = {}) {
+  const caixa = trilho.closest('.carr');
+  const barra = caixa.querySelector('.carr-barra i');
+  const setas = caixa.querySelectorAll('.carr-seta');
   const cards = () => [...trilho.children];
   const passo = () => { const c = cards(); return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : trilho.clientWidth; };
   const maxX = () => trilho.scrollWidth - trilho.clientWidth;
@@ -400,4 +414,46 @@ function carrossel(trilho) {
   trilho.addEventListener('dragstart', (e) => e.preventDefault());
 
   atualizar();
+  if (auto) passarSozinho();
+
+  /* passa sozinho, devagar: espera a pessoa ver o primeiro card, anda um card a cada `auto` ms
+     e volta ao começo no fim. Para com o mouse em cima e dá um tempo depois que a pessoa mexe. */
+  function passarSozinho() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let visivel = false, sobre = false, pausaAte = 0, timer = 0, anim = 0;
+    const agendar = (ms) => { clearTimeout(timer); timer = setTimeout(passar, ms); };
+    const pausar = (ms) => { pausaAte = Date.now() + ms; cancelAnimationFrame(anim); trilho.classList.remove('arrastando'); };
+    function deslizar(alvo, dur) {
+      const ini = trilho.scrollLeft, d = alvo - ini, t0 = performance.now();
+      if (Math.abs(d) < 2) return;
+      trilho.classList.add('arrastando'); // tira o encaixe e a rolagem suave durante a animação
+      const curva = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const quadro = (t) => {
+        const k = Math.min(1, (t - t0) / dur);
+        trilho.scrollLeft = ini + d * curva(k);
+        if (k < 1) anim = requestAnimationFrame(quadro); else trilho.classList.remove('arrastando');
+      };
+      anim = requestAnimationFrame(quadro);
+    }
+    function passar() {
+      if (!visivel || document.hidden || sobre || ativo || Date.now() < pausaAte) return agendar(1000);
+      const max = maxX();
+      if (max <= 2) return agendar(auto);
+      const p = passo();
+      const fim = trilho.scrollLeft >= max - 2;
+      deslizar(fim ? 0 : Math.min(max, (Math.round(trilho.scrollLeft / p) + 1) * p), fim ? 1500 : 1100);
+      agendar(auto);
+    }
+    new IntersectionObserver(([en]) => {
+      const antes = visivel;
+      visivel = en.isIntersecting;
+      if (visivel && !antes) agendar(auto); // ao entrar na tela, começa a contar de novo
+    }, { threshold: 0.45 }).observe(caixa);
+    caixa.addEventListener('mouseenter', () => { sobre = true; });
+    caixa.addEventListener('mouseleave', () => { sobre = false; pausaAte = Date.now() + 1500; });
+    ['pointerdown', 'touchstart', 'keydown', 'focusin'].forEach((ev) =>
+      caixa.addEventListener(ev, () => pausar(9000), { passive: true }));
+    // rolagem de lado no trackpad também conta (a rolagem da página para baixo, não)
+    caixa.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) pausar(9000); }, { passive: true });
+  }
 }
