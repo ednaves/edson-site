@@ -1,0 +1,228 @@
+{
+  "contato": {
+    "whatsapp": "62 98222-2021",
+    "email": "",
+    "web3forms_chave": "",
+    "instagram": "https://www.instagram.com/naves_edson/",
+    "behance": "https://www.behance.net/edsonnaves",
+    "linkedin": "",
+    "cidade": "Goiânia → Worldwide"
+  },
+  "hero": {
+    "etiqueta": "Branding para negócios que já entregam valor",
+    "titulo": "Seu negócio é melhor do que a sua marca *faz parecer.*",
+    "subtitulo": "Estratégia, identidade verbal e identidade visual para quem já entrega qualidade e precisa ser percebido, lembrado e escolhido por isso."
+  },
+  "clientes": {
+    "titulo": "Marcas que passaram pelo processo",
+    "nomes": [
+      "Alvura Filmes",
+      "Lisbonne Bistrô",
+      "Chahoud",
+      "Egrégora",
+      "Behind",
+      "Dom Raiz",
+      "4Kar"
+    ]
+  },
+  "projetos": {
+    "titulo": "Marcas com fundamento. *Não só com visual.*",
+    "texto": "Cada projeto começa no negócio: posicionamento primeiro, forma depois. Por isso a marca se sustenta quando chega no cliente."
+  },
+  "numeros": {
+    "titulo": "Uma trajetória construída *marca a marca.*",
+    "texto": "Alguns marcos de quem vive de construir marcas com fundamento.",
+    "itens": [
+      {
+        "valor": "+7 anos",
+        "legenda": "De experiência em projetos de marca"
+      },
+      {
+        "valor": "+50 marcas",
+        "legenda": "Construídas, do posicionamento à identidade"
+      },
+      {
+        "valor": "+4 países",
+        "legenda": "Com projetos de marca entregues"
+      }
+    ]
+  },
+  "servicos": {
+    "titulo": "Estratégia, palavra e imagem *apontando para o mesmo lugar.*",
+    "texto": "Frentes que podem ser contratadas juntas ou separadas. Juntas, uma sustenta a outra.",
+    "itens": [
+      {
+        "nome": "Branding",
+        "frase": "Define quem a marca é, no que acredita e qual território ocupa.",
+        "texto": "Investigo o negócio, o mercado, o público e a concorrência para encontrar o espaço onde propósito, diferencial e público se encontram. Isso é posicionamento: escolher conscientemente onde estar e, principalmente, onde não estar.",
+        "entregas": [
+          "Propósito de marca",
+          "Personalidade de marca",
+          "Atributos de marca",
+          "Análise de concorrentes",
+          "Diferencial competitivo",
+          "Posicionamento único",
+          "Análise de público-alvo"
+        ]
+      },
+      {
+        "nome": "Identidade visual",
+        "frase": "Torna tudo isso visível, percebível e memorável.",
+        "texto": "Com fundamento definido, a identidade visual deixa de ser decoração e se torna comunicação estratégica. O visual revela a essência que já existe, não tenta inventá-la.",
+        "entregas": [
+          "Logotipo",
+          "Cores",
+          "Tipografia",
+          "Grafismos de apoio",
+          "Padrões para redes sociais",
+          "Simulação da marca aplicada",
+          "Materiais base",
+          "Diretório de arquivos",
+          "Brandbook"
+        ]
+      },
+      {
+        "nome": "Identidade verbal",
+        "frase": "Só sustenta marca quem sabe o que dizer e como dizer.",
+        "texto": "Tom de voz, vocabulário e narrativa constroem a identidade verbal da marca. Quando a comunicação é clara e consistente, ela conecta. Quando não é, só gera ruído.",
+        "entregas": [
+          "Tom de voz",
+          "Território verbal",
+          "O que fala",
+          "O que não fala",
+          "Frases essência de marca",
+          "Manifesto da marca",
+          "IA treinada"
+        ]
+      },
+      {
+        "nome": "Naming",
+        "frase": "O nome é a primeira coisa que a marca diz.",
+        "texto": "Crio nomes a partir do posicionamento: fáceis de falar, de lembrar e de registrar. Cada proposta vem com o raciocínio por trás e a checagem de disponibilidade.",
+        "entregas": [
+          "Conceito do nome",
+          "Caminhos criativos",
+          "Pesquisa de disponibilidade",
+          "Checagem de domínio e redes",
+          "Defesa do nome escolhido"
+        ]
+      },
+      {
+        "nome": "Motion",
+        "frase": "A marca ganha movimento e ritmo.",
+        "texto": "Animo o logotipo e os elementos da identidade para vídeos, redes sociais e apresentações. O movimento segue a personalidade da marca, não a moda do momento.",
+        "entregas": [
+          "Logo animado",
+          "Vinhetas de abertura e encerramento",
+          "Animações para redes sociais",
+          "Guia de movimento"
+        ]
+      },
+      {
+        "nome": "Web design",
+        "frase": "Um site que mostra o valor antes da conversa.",
+        "texto": "Desenho sites que levam a estratégia e a identidade para o digital: estrutura pensada para quem compra, texto claro e visual coerente com a marca.",
+        "entregas": [
+          "Arquitetura de conteúdo",
+          "Design das páginas",
+          "Versão para celular",
+          "Textos do site",
+          "Acompanhamento da publicação"
+        ]
+      }
+    ]
+  },
+  "metodo": {
+    "titulo": "Um caminho claro, *do primeiro encontro à marca pronta.*",
+    "texto": "Dinâmico e colaborativo, para construir marcas com clareza estratégica, que se comunicam com consistência e sustentam crescimento real.",
+    "etapas": [
+      {
+        "nome": "Imersão",
+        "frase": "Entender o negócio por dentro.",
+        "texto": "Encontros estratégicos para mapear essência, diferenciais, público, concorrência e expectativas. É a base de todas as decisões.",
+        "formato": "3 encontros"
+      },
+      {
+        "nome": "Diagnóstico",
+        "frase": "Da informação à estratégia.",
+        "texto": "Lapido a imersão em um direcionamento claro: mercado, posicionamento e naming, documentados de forma aplicável.",
+        "formato": "1 encontro"
+      },
+      {
+        "nome": "Expressão",
+        "frase": "Da estratégia à forma.",
+        "texto": "Traduzo o posicionamento em identidade verbal e visual. A marca ganha voz e aparência.",
+        "formato": "1 alinhamento + apresentação final"
+      }
+    ]
+  },
+  "sobre": {
+    "titulo": "Design é tradução, *não invenção.*",
+    "cargo": "Estrategista de marca e publicitário",
+    "foto": "assets/marca/edson.jpg",
+    "texto": "Sou Edson Naves, estrategista de marca e publicitário, formado em Publicidade e Propaganda. Trabalho com negócios que entregam mais do que conseguem mostrar: quem conhece indica, quem não conhece acha caro. O meu trabalho é fechar essa distância.\n\nAntes de desenhar qualquer coisa, entendo o negócio por dentro: o que ele faz de melhor, para quem e contra quem disputa atenção. Depois transformo isso em posicionamento, identidade verbal e identidade visual, para que o cliente perceba o valor antes mesmo de você explicar."
+  },
+  "depoimentos": {
+    "mostrar": false,
+    "titulo": "Marcas que ganharam fundamento. *Clientes que recomendam.*",
+    "texto": "Quem passou pelo processo conta como foi.",
+    "itens": [
+      {
+        "texto": "Eu sabia que a gente era bom, mas não sabia explicar por quê. A imersão colocou em palavras o que a clínica já fazia, e hoje o paciente chega entendendo o nosso valor.",
+        "nome": "Mariana Couto",
+        "cargo": "Sócia, clínica de estética",
+        "foto": "assets/depoimentos/mariana.jpg"
+      },
+      {
+        "texto": "Achei que precisava de um logo novo. Precisava de posicionamento. Quando o visual chegou, fez sentido na hora, porque tinha base por trás de cada escolha.",
+        "nome": "Rafael Mendes",
+        "cargo": "Fundador, restaurante",
+        "foto": "assets/depoimentos/rafael.jpg"
+      },
+      {
+        "texto": "Cada encontro tinha um objetivo claro e a apresentação final amarrou tudo. A marca ficou com a nossa cara, só que mais madura e mais segura do que diz.",
+        "nome": "Juliana Prado",
+        "cargo": "Diretora, escritório de arquitetura",
+        "foto": "assets/depoimentos/juliana.jpg"
+      }
+    ]
+  },
+  "faq": {
+    "titulo": "Dúvidas frequentes",
+    "texto": "Etapas, investimento e o que você recebe no final. Se a sua dúvida não estiver aqui, me chame.",
+    "itens": [
+      {
+        "pergunta": "Como o projeto é dividido?",
+        "resposta": "Em três etapas: Imersão (3 encontros), Diagnóstico (1 encontro) e Expressão (1 alinhamento e a apresentação final). O cronograma é combinado na proposta, de acordo com o escopo e o momento da sua marca."
+      },
+      {
+        "pergunta": "Preciso contratar o projeto completo?",
+        "resposta": "Não. Branding, identidade visual, identidade verbal, naming, motion e web design podem ser contratados separadamente. O projeto completo é o que entrega mais, porque cada frente sustenta a outra, e costuma sair mais em conta do que as partes somadas."
+      },
+      {
+        "pergunta": "Por que não começar direto pelo logo?",
+        "resposta": "Porque identidade visual é tradução, não invenção. Sem estratégia, o visual vira estética sem essência: bonito, mas incapaz de sustentar a marca no longo prazo. Um logo não torna um negócio competitivo. Uma estratégia, sim."
+      },
+      {
+        "pergunta": "Você cria marcas do zero ou reposiciona marcas existentes?",
+        "resposta": "Os dois. Muitos clientes chegam com uma marca que já funciona, mas que não mostra o valor real do que entregam. Nesses casos, o trabalho é alinhar o valor percebido ao valor real."
+      },
+      {
+        "pergunta": "Atende fora de Goiânia?",
+        "resposta": "Sim. Já entreguei projetos de marca em mais de 4 países. O formato dos encontros é combinado na proposta, de acordo com onde você está."
+      },
+      {
+        "pergunta": "Como funciona o investimento?",
+        "resposta": "O valor depende do escopo. Depois de uma conversa inicial, envio uma proposta com o investimento e as condições de pagamento, com opção de parcelamento."
+      },
+      {
+        "pergunta": "O que acontece depois que eu fecho o projeto?",
+        "resposta": "Assinatura do contrato, pagamento, acesso à plataforma do projeto e agendamento da imersão. A partir daí, você acompanha cada etapa até a marca pronta."
+      }
+    ]
+  },
+  "orcamento": {
+    "titulo": "Sua marca pode mostrar *o que o seu negócio já é.*",
+    "texto": "Conte um pouco sobre o negócio. Respondo com os próximos passos e, se fizer sentido, marcamos uma conversa."
+  }
+}

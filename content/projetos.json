@@ -1,0 +1,274 @@
+{
+  "projetos": [
+    {
+      "slug": "alvura-filmes",
+      "nome": "Alvura Filmes",
+      "segmento": "Audiovisual para arquitetura",
+      "local": "São Paulo, Brasil",
+      "ano": "2026",
+      "servicos": [
+        "Branding",
+        "Identidade visual",
+        "Type design"
+      ],
+      "resumo": "Uma produtora que torna visível o processo dos estúdios de arquitetura, aquilo que acontece entre o conceito e a entrega.",
+      "frase": "Tornamos o seu processo visível.",
+      "capa": "assets/projetos/alvura/17.webp",
+      "video_vimeo": "1207402730",
+      "textos": [
+        {
+          "titulo": "O desafio",
+          "texto": "Escritórios de arquitetura enfrentam um problema específico na comunicação. Projetos levam meses para serem concluídos, e o que mostram ao mundo é apenas o resultado final. O processo, onde está a expertise e o que separa um estúdio do outro, fica invisível."
+        },
+        {
+          "titulo": "O posicionamento",
+          "texto": "O trabalho de diagnóstico e posicionamento identificou exatamente esse gap e construiu um caminho claro para ocupá-lo. A Alvura Filmes foi posicionada para documentar o que acontece entre o conceito e a entrega: obra em andamento, decisões técnicas, bastidores do estúdio. Um acompanhamento audiovisual que gera presença digital constante para estúdios de arquitetura que trabalham bem, mas ainda não mostram como."
+        },
+        {
+          "titulo": "A identidade",
+          "texto": "A identidade visual foi desenvolvida para refletir esse posicionamento: cada escolha estética responde a uma necessidade estratégica."
+        }
+      ],
+      "galeria": [
+        {
+          "arquivo": "assets/projetos/alvura/01.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/02.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/03.mp4",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/04.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/05.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/06.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/07.mp4",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/08.webp",
+          "largura": "metade"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/09.webp",
+          "largura": "metade"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/12.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/10.webp",
+          "largura": "metade"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/11.webp",
+          "largura": "metade"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/14.mp4",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/13.webp",
+          "largura": "metade"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/15.webp",
+          "largura": "metade"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/17.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/16.webp",
+          "largura": "metade"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/19.webp",
+          "largura": "metade"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/18.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/20.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/21.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/22.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/23.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/24.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/alvura/25.mp4",
+          "largura": "inteira"
+        }
+      ],
+      "creditos": [
+        {
+          "funcao": "Estratégia de marca",
+          "nome": "Gabriel Pio"
+        },
+        {
+          "funcao": "Direção criativa",
+          "nome": "Gabriel Pio"
+        },
+        {
+          "funcao": "Design",
+          "nome": "Edson Naves, Gabriel Pio"
+        },
+        {
+          "funcao": "Type design",
+          "nome": "Gabriel Mesoma, Edson Naves"
+        },
+        {
+          "funcao": "Motion",
+          "nome": "Mauricio 7F"
+        }
+      ],
+      "link_externo": "https://www.behance.net/gallery/252277361/Alvura-Filmes"
+    },
+    {
+      "slug": "lisbonne-bistro",
+      "nome": "Lisbonne Bistrô",
+      "segmento": "Gastronomia",
+      "local": "Belo Horizonte, Brasil",
+      "ano": "2025",
+      "servicos": [
+        "Branding",
+        "Naming",
+        "Identidade visual"
+      ],
+      "resumo": "Um bistrô de frutos do mar onde a tradição portuguesa conversa com o refinamento francês, sem hierarquia entre as duas culturas.",
+      "frase": "Alma portuguesa, toque francês.",
+      "capa": "assets/projetos/lisbonne/15.webp",
+      "video_vimeo": "1143216711",
+      "textos": [
+        {
+          "titulo": "O conceito",
+          "texto": "O Lisbonne nasce do desejo de unir duas das culturas gastronômicas mais potentes do mundo em uma experiência única. Localizado na Savassi, coração gastronômico de Belo Horizonte, o bistrô foi concebido para ser um espaço de encontro onde a generosidade e a tradição lusitana dialogam com o refinamento e a técnica franceses.\n\nEspecializado em frutos do mar, o projeto propõe mais do que um cardápio: oferece uma jornada sensorial que atravessa o Atlântico. Cada detalhe da marca foi pensado para honrar ambas as culturas sem hierarquias, criando uma atmosfera onde tradição e sofisticação coexistem."
+        },
+        {
+          "titulo": "O desafio",
+          "texto": "Como equilibrar a força das identidades portuguesa e francesa em uma única marca, sem cair em estereótipos ou fusões superficiais? O objetivo era fugir dos clichês e encontrar um território visual onde as duas potências não competissem, mas se complementassem."
+        },
+        {
+          "titulo": "A solução estratégica",
+          "texto": "A resposta começou pelo nome, que sintetiza toda a união do projeto: Lisbonne é Lisboa, capital portuguesa, escrita à maneira francesa. Uma fusão literal, linguística e fonética, das duas culturas.\n\nA identidade visual nasceu da observação dos arabescos, elementos presentes tanto na azulejaria histórica portuguesa quanto na ornamentação clássica francesa. Reinterpretados de forma contemporânea, eles não funcionam como citações nostálgicas, mas como traduções visuais sofisticadas.\n\nO tom de voz segue a mesma dualidade: textos que carregam a poesia e o calor de Portugal, estruturados com a precisão e a elegância da França."
+        }
+      ],
+      "galeria": [
+        {
+          "arquivo": "assets/projetos/lisbonne/02.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/01.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/03.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/04.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/05.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/06.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/07.webp",
+          "largura": "metade"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/08.webp",
+          "largura": "metade"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/09.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/10.webp",
+          "largura": "metade"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/12.webp",
+          "largura": "metade"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/11.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/13.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/14.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/15.webp",
+          "largura": "inteira"
+        },
+        {
+          "arquivo": "assets/projetos/lisbonne/16.mp4",
+          "largura": "inteira"
+        }
+      ],
+      "creditos": [
+        {
+          "funcao": "Pesquisa e estratégia",
+          "nome": "Edson Naves"
+        },
+        {
+          "funcao": "Naming",
+          "nome": "Edson Naves"
+        },
+        {
+          "funcao": "Direção criativa",
+          "nome": "Edson Naves"
+        },
+        {
+          "funcao": "Motion",
+          "nome": "Mauricio 7F"
+        }
+      ],
+      "link_externo": "https://www.behance.net/gallery/239790601/Lisbonne-Bistro"
+    }
+  ]
+}

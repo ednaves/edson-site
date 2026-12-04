@@ -1,0 +1,189 @@
+/* Edson Naves © — idioma (PT / EN) e tema (escuro / claro)
+   Carregado no <head> para a página já abrir no idioma e no tema certos.
+   · idioma: ?lang=en|pt no endereço > escolha salva > idioma do navegador (pt → PT, outros → EN)
+   · tema: escolha salva > escuro (o padrão do site)
+   · o texto fixo das páginas (HTML e JS) é traduzido por este dicionário;
+     o conteúdo editável vem de content/site.en.json e content/projetos.en.json */
+(function () {
+  'use strict';
+  const raiz = document.documentElement;
+  const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* modo privado */ } };
+  const lerSalvo = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+  /* ---------- Tema ---------- */
+  const COR_TEMA = { escuro: '#040404', claro: '#f2f2f2' };
+  function aplicarTema(tema) {
+    if (tema === 'claro') raiz.dataset.tema = 'claro'; else delete raiz.dataset.tema;
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = COR_TEMA[tema === 'claro' ? 'claro' : 'escuro'];
+  }
+  aplicarTema(lerSalvo('en-tema'));
+  const temaAtual = () => (raiz.dataset.tema === 'claro' ? 'claro' : 'escuro');
+  function trocarTema(tema) {
+    raiz.classList.add('trocando-tema');
+    aplicarTema(tema);
+    guardar('en-tema', tema);
+    dispatchEvent(new Event('tema'));
+    clearTimeout(trocarTema.t);
+    trocarTema.t = setTimeout(() => raiz.classList.remove('trocando-tema'), 520);
+  }
+
+  /* ---------- Idioma ---------- */
+  const doEndereco = new URLSearchParams(location.search).get('lang');
+  const salvo = lerSalvo('en-idioma');
+  const doNavegador = /^pt\b/i.test(navigator.language || 'pt') ? 'pt' : 'en';
+  const idioma = ['pt', 'en'].includes(doEndereco) ? doEndereco : (['pt', 'en'].includes(salvo) ? salvo : doNavegador);
+  if (doEndereco === idioma) guardar('en-idioma', idioma);
+  raiz.lang = idioma === 'en' ? 'en' : 'pt-BR';
+
+  function trocarIdioma(novo) {
+    if (novo === idioma) return;
+    guardar('en-idioma', novo);
+    const u = new URL(location.href);
+    if (novo === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+    location.href = u.toString();
+  }
+
+  // texto em português → inglês (o português é o texto original das páginas)
+  const EN = {
+    // cabeçalho, menu e rodapé
+    'Edson Naves © · Estratégia e identidade de marca': 'Edson Naves © · Brand strategy and identity',
+    'Edson Naves, estrategista de marca e publicitário em Goiânia. Branding, naming, identidade verbal e visual, motion e web design para negócios que já entregam valor e precisam ser percebidos assim.':
+      'Edson Naves, brand strategist and advertiser based in Goiânia, Brazil. Branding, naming, verbal and visual identity, motion and web design for businesses that already deliver value and need to be seen that way.',
+    'Seu negócio é melhor do que a sua marca faz parecer.': 'Your business is better than your brand makes it look.',
+    'Edson Naves, início': 'Edson Naves, home',
+    'Principal': 'Main',
+    'Projetos': 'Projects',
+    'Serviços': 'Services',
+    'Método': 'Method',
+    'Sobre': 'About',
+    'Contato': 'Contact',
+    'Depoimentos': 'Testimonials',
+    'Dúvidas': 'FAQ',
+    'Navegar': 'Navigate',
+    'Redes': 'Social',
+    'Orçamento': 'Quote',
+    'E-mail': 'Email',
+    'Voltar ao topo ↑': 'Back to top ↑',
+    'Fechar': 'Close',
+    'Pronto para construir uma marca que sustenta o que promete?': 'Ready to build a brand that lives up to its promise?',
+    'Idioma': 'Language',
+    'Tema claro': 'Light mode',
+    // carregamento
+    'Marcas com fundamento, não só com visual.': 'Brands with substance, not just looks.',
+    'Projeto': 'Project',
+    'Carregando projeto': 'Loading project',
+    // topo
+    'Marca': 'Brand',
+    'Estratégia': 'Strategy',
+    'Role para conhecer': 'Scroll to explore',
+    'Solicitar orçamento': 'Request a quote',
+    'Ver projetos': 'See projects',
+    // seções
+    'Marcas atendidas': 'Brands served',
+    'Ver projeto': 'View project',
+    'O que você recebe': 'What you get',
+    'Etapas do método': 'Method steps',
+    'Etapa': 'Step',
+    'Formato ·': 'Format ·',
+    'Ficou alguma dúvida?': 'Still have a question?',
+    'Fazer uma pergunta': 'Ask a question',
+    // orçamento
+    'Você envia o formulário': 'You send the form',
+    'Conversamos sobre o momento da marca': 'We talk about where your brand stands',
+    'Envio a proposta com escopo e investimento': 'I send a proposal with scope and investment',
+    'Seu nome *': 'Your name *',
+    'Como posso te chamar?': 'What should I call you?',
+    'Marca ou empresa *': 'Brand or company *',
+    'Nome do negócio': 'Business name',
+    'WhatsApp *': 'WhatsApp or phone *',
+    '(00) 00000-0000': '+1 555 000 0000',
+    'voce@empresa.com': 'you@company.com',
+    'O que você precisa? *': 'What do you need? *',
+    'Projeto completo': 'Full project',
+    'Identidade visual': 'Visual identity',
+    'Identidade verbal': 'Verbal identity',
+    'Ainda não sei': 'Not sure yet',
+    'Momento da marca': 'Brand stage',
+    'Marca nova': 'New brand',
+    'Reposicionar uma marca existente': 'Repositioning an existing brand',
+    'Quando quer começar?': 'When do you want to start?',
+    'Agora': 'Now',
+    'Em até 30 dias': 'Within 30 days',
+    'Em até 3 meses': 'Within 3 months',
+    'Só pesquisando': 'Just researching',
+    'Conte sobre o negócio': 'Tell me about the business',
+    'O que você vende, para quem e o que te incomoda hoje na marca.': 'What you sell, to whom, and what bothers you about your brand today.',
+    'Enviar pedido': 'Send request',
+    'Enviar pelo WhatsApp': 'Send via WhatsApp',
+    'Enviar por e-mail': 'Send by email',
+    'Enviando…': 'Sending…',
+    'Confira os campos marcados.': 'Please check the highlighted fields.',
+    'Recebi seu pedido. Respondo em breve com os próximos passos.': 'Got your request. I will reply soon with the next steps.',
+    'Não consegui enviar agora. Tente de novo em instantes': 'Could not send right now. Please try again in a moment',
+    ' ou me chame no WhatsApp.': ' or message me on WhatsApp.',
+    'Abrimos o WhatsApp com sua mensagem pronta. É só enviar.': 'WhatsApp is open with your message ready. Just hit send.',
+    'O canal de envio ainda não foi configurado. Cadastre o WhatsApp ou o e-mail no painel do site.': 'The contact channel is not set up yet.',
+    // mensagem que chega no WhatsApp / e-mail
+    'Olá, Edson! Vim pelo site.': 'Hi Edson! I found you through your website.',
+    'Olá, Edson! Vim pelo site e quero solicitar um orçamento.': 'Hi Edson! I found you through your website and would like a quote.',
+    'Nome': 'Name',
+    'Marca/empresa': 'Brand/company',
+    'Preciso de': 'I need',
+    'Momento': 'Stage',
+    'Quero começar': 'Start',
+    'Sobre o negócio': 'About the business',
+    'Pedido de orçamento': 'Quote request',
+    // página do projeto
+    'Projeto · Edson Naves ©': 'Project · Edson Naves ©',
+    'Projeto de estratégia e identidade de marca por Edson Naves.': 'Brand strategy and identity project by Edson Naves.',
+    '← Todos os projetos': '← All projects',
+    'Ficha técnica': 'Credits',
+    'Ver no Behance': 'View on Behance',
+    'Ver projeto completo': 'View full project',
+    'Próximo projeto': 'Next project',
+    'Quer uma marca com esse fundamento?': 'Want a brand built on this kind of foundation?',
+    'Segmento': 'Industry',
+    'Local': 'Location',
+    'Ano': 'Year',
+    'Escopo': 'Scope',
+    'Projeto não': 'Project not',
+    'encontrado.': 'found.',
+    'O endereço pode ter mudado.': 'The address may have changed.',
+    'Ver todos os projetos': 'See all projects',
+  };
+
+  const t = (s) => {
+    if (idioma !== 'en' || s == null) return s;
+    const k = String(s).trim();
+    if (!(k in EN)) return s;
+    // mantém os espaços das pontas (texto colado em <b>, ícones etc.)
+    const ini = String(s).match(/^\s*/)[0], fim = String(s).match(/\s*$/)[0];
+    return ini + EN[k] + fim;
+  };
+
+  // traduz o texto fixo de um trecho da página (texto e atributos visíveis)
+  const ATRIBUTOS = ['placeholder', 'aria-label', 'alt', 'title', 'data-cursor'];
+  function traduzir(escopo = document) {
+    if (idioma !== 'en') return;
+    if (escopo === document) {
+      document.title = t(document.title);
+      document.querySelectorAll('meta[name="description"],meta[property^="og:"]').forEach((m) => { m.content = t(m.content); });
+    }
+    const raizNo = escopo === document ? document.body : escopo;
+    const andar = document.createTreeWalker(raizNo, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement && n.parentElement.closest('script,style,textarea') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    for (let n = andar.nextNode(); n; n = andar.nextNode()) {
+      if (!n.nodeValue.trim()) continue;
+      const novo = t(n.nodeValue);
+      if (novo !== n.nodeValue) n.nodeValue = novo;
+    }
+    raizNo.querySelectorAll('[placeholder],[aria-label],[alt],[title],[data-cursor],input[type=checkbox],input[type=radio]').forEach((el) => {
+      ATRIBUTOS.forEach((a) => { if (el.hasAttribute(a)) el.setAttribute(a, t(el.getAttribute(a))); });
+      if (el.type === 'checkbox' || el.type === 'radio') el.value = t(el.value);
+    });
+  }
+
+  window.EN_I18N = { idioma, t, traduzir, trocarIdioma, trocarTema, temaAtual };
+})();

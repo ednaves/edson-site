@@ -1,0 +1,360 @@
+# Painel de edição do site (Sveltia CMS): <endereço do site>/admin/
+# Edita os arquivos content/projetos.json e content/site.json.
+# No computador (localhost), use "Trabalhar com repositório local" e escolha a pasta edson-site.
+
+backend:
+  name: github
+  repo: ednaves/edson-site          # ajuste se o repositório tiver outro nome
+  branch: main
+  # Mesmo serviço de login com GitHub usado no painel da Goya (Cloudflare Worker).
+  # Antes de usar no site publicado, inclua o domínio deste site em ALLOWED_DOMAINS do worker.
+  base_url: https://sveltia-cms-auth.edsonnaves09.workers.dev
+
+logo_url: ../assets/marca/favicon.svg
+media_folder: assets/uploads
+public_folder: assets/uploads
+
+collections:
+  - name: conteudo
+    label: Conteúdo do site
+    files:
+      # ---------------- PROJETOS ----------------
+      - name: projetos
+        label: Projetos (portfólio)
+        description: Os projetos aparecem no site na mesma ordem desta lista. Arraste para reordenar.
+        file: content/projetos.json
+        format: json
+        fields:
+          - name: projetos
+            label: Projetos
+            label_singular: Projeto
+            widget: list
+            summary: "{{fields.nome}} · {{fields.ano}}"
+            fields:
+              - { name: nome, label: Nome do projeto, widget: string }
+              - { name: slug, label: Endereço da página, widget: string, hint: "Só letras minúsculas, números e hífen. Ex.: lisbonne-bistro → projeto.html?p=lisbonne-bistro", pattern: ['^[a-z0-9-]+$', 'Use só letras minúsculas, números e hífen'] }
+              - { name: segmento, label: Segmento, widget: string, required: false, hint: "Ex.: Gastronomia" }
+              - { name: local, label: Local, widget: string, required: false, hint: "Ex.: Belo Horizonte, Brasil" }
+              - { name: ano, label: Ano, widget: string, required: false }
+              - { name: servicos, label: Escopo, widget: list, required: false, hint: "Ex.: Estratégia, Naming, Identidade visual. Aparece embaixo da capa, na página inicial." }
+              - { name: resumo, label: Resumo (card), widget: text, required: false, hint: "Uma ou duas frases. Usado na descrição da página do projeto." }
+              - { name: frase, label: Frase do projeto, widget: string, required: false, hint: "Aparece em cinza abaixo do nome, no topo da página do projeto." }
+              - { name: capa, label: Capa, widget: image, hint: "Imagem horizontal (16:10). Aparece no card enquanto o motion carrega." }
+              - { name: video_vimeo, label: Vídeo do Vimeo (opcional), widget: string, required: false, hint: "Só o número do vídeo. Ex.: em vimeo.com/1143216711, use 1143216711. Roda sem som no card da página inicial e no topo da página do projeto." }
+              - { name: video_card, label: Motion do card em MP4 (opcional), widget: file, required: false, hint: "Se enviar um MP4 curto aqui, ele roda no card no lugar do Vimeo (carrega mais rápido)." }
+              - name: textos
+                label: Textos do projeto
+                label_singular: Bloco de texto
+                widget: list
+                required: false
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { name: titulo, label: Título, widget: string }
+                  - { name: texto, label: Texto, widget: text, hint: "Deixe uma linha em branco entre os parágrafos." }
+              - name: galeria
+                label: Galeria
+                label_singular: Imagem ou vídeo
+                widget: list
+                required: false
+                summary: "{{fields.arquivo}} · {{fields.largura}}"
+                fields:
+                  - { name: arquivo, label: Arquivo, widget: file, hint: "Imagem (jpg, png, webp) ou vídeo curto (mp4). Prefira imagens com até 2000 px de largura." }
+                  - name: largura
+                    label: Largura
+                    widget: select
+                    default: inteira
+                    options:
+                      - { label: "Inteira", value: inteira }
+                      - { label: "Metade (fica lado a lado com a próxima metade)", value: metade }
+                  - { name: legenda, label: Legenda (opcional), widget: string, required: false }
+              - name: creditos
+                label: Ficha técnica
+                label_singular: Crédito
+                widget: list
+                required: false
+                summary: "{{fields.funcao}}: {{fields.nome}}"
+                fields:
+                  - { name: funcao, label: Função, widget: string }
+                  - { name: nome, label: Nome, widget: string }
+              - { name: link_externo, label: Link externo (Behance etc.), widget: string, required: false }
+
+      # ---------------- TEXTOS GERAIS ----------------
+      - name: site
+        label: Página inicial, contato e FAQ
+        file: content/site.json
+        format: json
+        description: "Textos da página inicial, contato e FAQ."
+        fields:
+          - name: contato
+            label: Contato e redes
+            widget: object
+            fields:
+              - { name: whatsapp, label: WhatsApp, widget: string, required: false, hint: "Com DDD. Ex.: 62 99999-9999. O formulário de orçamento envia a mensagem pronta para este número." }
+              - { name: email, label: E-mail, widget: string, required: false }
+              - { name: web3forms_chave, label: Chave Web3Forms (opcional), widget: string, required: false, hint: "Se preenchida, o formulário envia direto para o seu e-mail (web3forms.com), sem abrir o WhatsApp." }
+              - { name: instagram, label: Instagram (link), widget: string, required: false }
+              - { name: behance, label: Behance (link), widget: string, required: false }
+              - { name: linkedin, label: LinkedIn (link), widget: string, required: false }
+              - { name: cidade, label: Cidade, widget: string, required: false, hint: "Use → para a setinha (ex.: Goiânia → Worldwide). Vale para os dois idiomas." }
+          - name: hero
+            label: 1. Topo da página
+            widget: object
+            fields:
+              - { name: etiqueta, label: Linha acima da frase, widget: string, hint: "Ex.: Branding para negócios que já entregam valor" }
+              - { name: titulo, label: Frase principal, widget: text, hint: "*texto entre asteriscos* fica em cinza (a segunda voz)." }
+              - { name: subtitulo, label: Texto abaixo da frase, widget: text }
+          - name: clientes
+            label: 2. Marcas atendidas (faixa que desliza)
+            widget: object
+            fields:
+              - { name: titulo, label: Título pequeno, widget: string }
+              - { name: nomes, label: Marcas, widget: list, hint: "Só os nomes. Sem nenhum nome, a faixa some do site." }
+          - name: projetos
+            label: 3. Projetos (cabeçalho da seção)
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: texto, label: Texto, widget: text }
+          - name: numeros
+            label: 4. Números
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: texto, label: Texto, widget: text }
+              - name: itens
+                label: Números
+                widget: list
+                summary: "{{fields.valor}}"
+                fields:
+                  - { name: valor, label: Valor, widget: string }
+                  - { name: legenda, label: Legenda, widget: string }
+          - name: servicos
+            label: 5. Serviços
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: texto, label: Texto, widget: text }
+              - name: itens
+                label: Serviços
+                widget: list
+                summary: "{{fields.nome}}"
+                fields:
+                  - { name: nome, label: Nome, widget: string }
+                  - { name: frase, label: Frase, widget: string }
+                  - { name: texto, label: Texto, widget: text }
+                  - { name: entregas, label: O que o cliente recebe, widget: list }
+          - name: metodo
+            label: 6. Método
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: texto, label: Texto, widget: text }
+              - name: etapas
+                label: Etapas
+                widget: list
+                summary: "{{fields.nome}}"
+                fields:
+                  - { name: nome, label: Nome, widget: string }
+                  - { name: frase, label: Frase, widget: string }
+                  - { name: texto, label: Texto, widget: text }
+                  - { name: formato, label: Formato, widget: string }
+          - name: sobre
+            label: 7. Sobre
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: foto, label: Sua foto, widget: image, hint: "Vertical (4:5), com pelo menos 1000 px de altura." }
+              - { name: cargo, label: Legenda da foto, widget: string }
+              - { name: texto, label: Texto, widget: text, hint: "Linha em branco separa os parágrafos." }
+          - name: depoimentos
+            label: 8. Depoimentos
+            widget: object
+            fields:
+              - { name: mostrar, label: Mostrar no site, widget: boolean, default: false, required: false, hint: "Deixe desligado enquanto os depoimentos não forem reais." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: texto, label: Texto, widget: string, required: false }
+              - name: itens
+                label: Depoimentos
+                label_singular: Depoimento
+                widget: list
+                required: false
+                hint: "Os 3 depoimentos atuais são FICTÍCIOS (pessoas e fotos inventadas): troque pelos reais antes de publicar. Sem nenhum depoimento, a seção some do site."
+                summary: "{{fields.nome}}"
+                fields:
+                  - { name: texto, label: Depoimento, widget: text }
+                  - { name: nome, label: Nome, widget: string }
+                  - { name: cargo, label: Cargo e empresa, widget: string, required: false }
+                  - { name: foto, label: Foto (opcional), widget: image, required: false, hint: "Sem foto, aparecem as iniciais." }
+          - name: faq
+            label: 9. Dúvidas frequentes
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+              - name: itens
+                label: Perguntas
+                label_singular: Pergunta
+                widget: list
+                summary: "{{fields.pergunta}}"
+                fields:
+                  - { name: pergunta, label: Pergunta, widget: string }
+                  - { name: resposta, label: Resposta, widget: text }
+          - name: orcamento
+            label: 10. Orçamento
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: texto, label: Texto, widget: text }
+
+      # ---------------- VERSÃO EM INGLÊS ----------------
+      # Só os textos. Fotos, vídeos e contatos vêm dos arquivos em português.
+      # Campo vazio aqui = o site em inglês usa o texto em português.
+      - name: site_en
+        label: "English: página inicial e FAQ"
+        file: content/site.en.json
+        format: json
+        description: "Textos da versão em inglês (site?lang=en). Mesma estrutura da versão em português."
+        fields:
+          - name: hero
+            label: 1. Topo da página
+            widget: object
+            fields:
+              - { name: etiqueta, label: Linha acima da frase, widget: string, hint: "Ex.: Branding para negócios que já entregam valor" }
+              - { name: titulo, label: Frase principal, widget: text, hint: "*texto entre asteriscos* fica em cinza (a segunda voz)." }
+              - { name: subtitulo, label: Texto abaixo da frase, widget: text }
+          - name: clientes
+            label: 2. Marcas atendidas (faixa que desliza)
+            widget: object
+            fields:
+              - { name: titulo, label: Título pequeno, widget: string }
+          - name: projetos
+            label: 3. Projetos (cabeçalho da seção)
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: texto, label: Texto, widget: text }
+          - name: numeros
+            label: 4. Números
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: texto, label: Texto, widget: text }
+              - name: itens
+                label: Números
+                widget: list
+                summary: "{{fields.valor}}"
+                fields:
+                  - { name: valor, label: Valor, widget: string }
+                  - { name: legenda, label: Legenda, widget: string }
+          - name: servicos
+            label: 5. Serviços
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: texto, label: Texto, widget: text }
+              - name: itens
+                label: Serviços
+                widget: list
+                summary: "{{fields.nome}}"
+                fields:
+                  - { name: nome, label: Nome, widget: string }
+                  - { name: frase, label: Frase, widget: string }
+                  - { name: texto, label: Texto, widget: text }
+                  - { name: entregas, label: O que o cliente recebe, widget: list }
+          - name: metodo
+            label: 6. Método
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: texto, label: Texto, widget: text }
+              - name: etapas
+                label: Etapas
+                widget: list
+                summary: "{{fields.nome}}"
+                fields:
+                  - { name: nome, label: Nome, widget: string }
+                  - { name: frase, label: Frase, widget: string }
+                  - { name: texto, label: Texto, widget: text }
+                  - { name: formato, label: Formato, widget: string }
+          - name: sobre
+            label: 7. Sobre
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: cargo, label: Legenda da foto, widget: string }
+              - { name: texto, label: Texto, widget: text, hint: "Linha em branco separa os parágrafos." }
+          - name: depoimentos
+            label: 8. Depoimentos
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: texto, label: Texto, widget: string, required: false }
+              - name: itens
+                label: Depoimentos
+                label_singular: Depoimento
+                widget: list
+                required: false
+                hint: "Se preencher aqui, substitui a lista em português na versão em inglês (repita a foto)."
+                summary: "{{fields.nome}}"
+                fields:
+                  - { name: texto, label: Depoimento, widget: text }
+                  - { name: nome, label: Nome, widget: string }
+                  - { name: cargo, label: Cargo e empresa, widget: string, required: false }
+                  - { name: foto, label: Foto (opcional), widget: image, required: false, hint: "Sem foto, aparecem as iniciais." }
+          - name: faq
+            label: 9. Dúvidas frequentes
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+              - name: itens
+                label: Perguntas
+                label_singular: Pergunta
+                widget: list
+                summary: "{{fields.pergunta}}"
+                fields:
+                  - { name: pergunta, label: Pergunta, widget: string }
+                  - { name: resposta, label: Resposta, widget: text }
+          - name: orcamento
+            label: 10. Orçamento
+            widget: object
+            fields:
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: texto, label: Texto, widget: text }
+      - name: projetos_en
+        label: "English: projetos"
+        file: content/projetos.en.json
+        format: json
+        description: "Tradução dos textos de cada projeto. A ordem, as imagens e os vídeos seguem a lista em português."
+        fields:
+          - name: projetos
+            label: Projetos
+            label_singular: Projeto
+            widget: list
+            summary: "{{fields.slug}}"
+            fields:
+              - { name: slug, label: Endereço da página, widget: string, hint: "Igual ao do projeto em português (ex.: lisbonne-bistro)." }
+              - { name: nome, label: Nome (se mudar em inglês), widget: string, required: false }
+              - { name: segmento, label: Segmento, widget: string, required: false }
+              - { name: local, label: Local, widget: string, required: false }
+              - { name: servicos, label: Escopo, widget: list, required: false }
+              - { name: resumo, label: Resumo, widget: text, required: false }
+              - { name: frase, label: Frase do projeto, widget: string, required: false }
+              - name: textos
+                label: Textos do projeto
+                label_singular: Bloco de texto
+                widget: list
+                required: false
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { name: titulo, label: Título, widget: string }
+                  - { name: texto, label: Texto, widget: text }
+              - name: creditos
+                label: Ficha técnica
+                label_singular: Crédito
+                widget: list
+                required: false
+                summary: "{{fields.funcao}}"
+                fields:
+                  - { name: funcao, label: Função, widget: string }
+                  - { name: nome, label: Nome, widget: string }

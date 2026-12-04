@@ -1,0 +1,69 @@
+{
+  "projetos": [
+    {
+      "slug": "alvura-filmes",
+      "segmento": "Video production for architecture",
+      "local": "São Paulo, Brazil",
+      "servicos": [
+        "Branding",
+        "Visual identity",
+        "Type design"
+      ],
+      "resumo": "A production company that makes the process of architecture studios visible, everything that happens between concept and delivery.",
+      "frase": "We make your process visible.",
+      "textos": [
+        {
+          "titulo": "The challenge",
+          "texto": "Architecture firms face a specific communication problem. Projects take months to finish, and what they show the world is only the final result. The process, where the expertise lives and what sets one studio apart from another, stays invisible."
+        },
+        {
+          "titulo": "The positioning",
+          "texto": "The diagnosis and positioning work pinpointed exactly that gap and built a clear path to own it. Alvura Filmes was positioned to document what happens between concept and delivery: work in progress, technical decisions, behind the scenes at the studio. An ongoing video service that creates a constant digital presence for architecture studios that do great work but don't yet show how."
+        },
+        {
+          "titulo": "The identity",
+          "texto": "The visual identity was developed to reflect that positioning: every aesthetic choice answers a strategic need."
+        }
+      ],
+      "creditos": [
+        { "funcao": "Brand strategy", "nome": "Gabriel Pio" },
+        { "funcao": "Creative direction", "nome": "Gabriel Pio" },
+        { "funcao": "Design", "nome": "Edson Naves, Gabriel Pio" },
+        { "funcao": "Type design", "nome": "Gabriel Mesoma, Edson Naves" },
+        { "funcao": "Motion", "nome": "Mauricio 7F" }
+      ]
+    },
+    {
+      "slug": "lisbonne-bistro",
+      "segmento": "Food and hospitality",
+      "local": "Belo Horizonte, Brazil",
+      "servicos": [
+        "Branding",
+        "Naming",
+        "Visual identity"
+      ],
+      "resumo": "A seafood bistro where Portuguese tradition meets French refinement, with no hierarchy between the two cultures.",
+      "frase": "Portuguese soul, French touch.",
+      "textos": [
+        {
+          "titulo": "The concept",
+          "texto": "Lisbonne was born from the wish to bring two of the world's strongest food cultures together in a single experience. Located in Savassi, the culinary heart of Belo Horizonte, the bistro was conceived as a meeting place where Portuguese generosity and tradition talk with French refinement and technique.\n\nSpecializing in seafood, the project offers more than a menu: it offers a sensory journey across the Atlantic. Every detail of the brand was designed to honor both cultures without hierarchy, creating an atmosphere where tradition and sophistication coexist."
+        },
+        {
+          "titulo": "The challenge",
+          "texto": "How do you balance the strength of the Portuguese and French identities in a single brand without falling into stereotypes or shallow fusion? The goal was to avoid clichés and find a visual territory where the two powers didn't compete but complemented each other."
+        },
+        {
+          "titulo": "The strategic solution",
+          "texto": "The answer started with the name, which sums up the whole union of the project: Lisbonne is Lisboa, the Portuguese capital, written the French way. A literal fusion of the two cultures, in language and in sound.\n\nThe visual identity grew out of the arabesques found both in historic Portuguese tilework and in classic French ornamentation. Reinterpreted in a contemporary way, they work not as nostalgic quotes but as sophisticated visual translations.\n\nThe tone of voice follows the same duality: copy that carries the poetry and warmth of Portugal, structured with the precision and elegance of France."
+        }
+      ],
+      "creditos": [
+        { "funcao": "Research and strategy", "nome": "Edson Naves" },
+        { "funcao": "Naming", "nome": "Edson Naves" },
+        { "funcao": "Creative direction", "nome": "Edson Naves" },
+        { "funcao": "Motion", "nome": "Mauricio 7F" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+.DS_Store
+# só no computador: referências, versões antigas e servidor local
+ref/
+_versoes/
+servidor.py

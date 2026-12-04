@@ -1,0 +1,375 @@
+/* Edson Naves © — funções comuns às páginas */
+(function () {
+  'use strict';
+
+  const raiz = document.body.dataset.raiz || '';
+  const I = window.EN_I18N;
+  const t = I.t;
+  const versao = Date.now().toString(36);
+
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  const pegar = (obj, caminho) => caminho.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+
+  const url = (c) => {
+    if (!c) return '';
+    if (/^(https?:)?\/\//.test(c) || c.startsWith('data:')) return c;
+    return raiz + c.replace(/^\//, '');
+  };
+
+  /* Texto com *trecho em cinza* (a segunda voz da marca).
+     modo 'palavras': cada palavra vira <span class="p"> para acender ao rolar */
+  function titulo(str, opcoes = {}) {
+    const { modo = 'simples' } = opcoes;
+    if (!str) return '';
+    let html = '';
+    String(str).split('*').forEach((trecho, k) => {
+      if (!trecho) return;
+      const cinza = k % 2 === 1;
+      let miolo = trecho.split(/(\s+)/).map((w) => {
+        if (!w) return '';
+        if (/^\s+$/.test(w)) return ' ';
+        return modo === 'palavras' ? `<span class="p">${esc(w)}</span>` : esc(w);
+      }).join('');
+      html += cinza ? `<em>${miolo}</em>` : miolo;
+    });
+    return html;
+  }
+
+  /* Cidade com a setinha do site deitada para a direita: "Goiânia → Worldwide" */
+  const cidade = (txt) => esc(txt).replace(/\s*(→|-&gt;)\s*/g,
+    ' <svg class="ico-seta ico-lado" aria-hidden="true"><use href="#seta"/></svg> ');
+
+  const paragrafos = (txt) => String(txt || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+    .map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+
+  async function json(caminho) {
+    const r = await fetch(url(caminho) + '?v=' + versao, { cache: 'no-store' });
+    if (!r.ok) throw new Error('Falha ao carregar ' + caminho);
+    return r.json();
+  }
+
+  /* Preenche [data-campo], [data-titulo], [data-src], [data-href], [data-paragrafos] */
+  function preencher(dados, escopo = document) {
+    escopo.querySelectorAll('[data-campo]').forEach((el) => { el.textContent = pegar(dados, el.dataset.campo) || ''; });
+    escopo.querySelectorAll('[data-titulo]').forEach((el) => {
+      el.innerHTML = titulo(pegar(dados, el.dataset.titulo), { modo: el.hasAttribute('data-palavras') ? 'palavras' : 'simples' });
+    });
+    escopo.querySelectorAll('[data-src]').forEach((el) => { const v = pegar(dados, el.dataset.src); if (v) el.src = url(v); });
+    escopo.querySelectorAll('[data-href]').forEach((el) => {
+      const v = pegar(dados, el.dataset.href);
+      if (v) el.href = v; else el.hidden = true;
+    });
+    escopo.querySelectorAll('[data-cidade]').forEach((el) => { el.innerHTML = cidade(pegar(dados, 'contato.cidade')); });
+    escopo.querySelectorAll('[data-paragrafos]').forEach((el) => { el.innerHTML = paragrafos(pegar(dados, el.dataset.paragrafos)); });
+  }
+
+  /* ---------- Contato ---------- */
+  const soDigitos = (s) => String(s || '').replace(/\D/g, '');
+  function linkWhats(numero, msg) {
+    let n = soDigitos(numero);
+    if (!n) return '';
+    if (n.length <= 11) n = '55' + n;
+    return 'https://wa.me/' + n + (msg ? '?text=' + encodeURIComponent(msg) : '');
+  }
+
+  /* ---------- Relógio de Goiânia ---------- */
+  const fmtHora = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  function relogio(el) {
+    const tique = () => { el.textContent = fmtHora.format(new Date()) + ' BRT'; };
+    tique(); setInterval(tique, 1000);
+  }
+
+  /* ---------- Cabeçalho, menu e rodapé ---------- */
+  const NAV = [['Projetos', 'projetos'], ['Serviços', 'servicos'], ['Método', 'metodo'], ['Sobre', 'sobre'], ['Contato', 'orcamento']];
+
+  /* ---------- Chaves de idioma (PT / EN) e de tema (escuro / claro) ----------
+     aparecem no cabeçalho (computador) e dentro do menu (celular) */
+  function ajustes() {
+    const id = I.idioma;
+    return `
+      <div class="ajustes">
+        <div class="idiomas" role="group" aria-label="Idioma">
+          <button type="button" data-idioma="pt" aria-pressed="${id === 'pt'}" lang="pt-BR">PT</button><span aria-hidden="true">/</span><button type="button" data-idioma="en" aria-pressed="${id === 'en'}" lang="en">EN</button>
+        </div>
+        <button type="button" class="chave-tema" role="switch" aria-checked="${I.temaAtual() === 'claro'}" aria-label="Tema claro" title="Tema claro"><i></i></button>
+      </div>`;
+  }
+  function ligarAjustes() {
+    document.querySelectorAll('[data-idioma]').forEach((b) => b.addEventListener('click', () => I.trocarIdioma(b.dataset.idioma)));
+    const chaves = document.querySelectorAll('.chave-tema');
+    const marcar = () => chaves.forEach((c) => c.setAttribute('aria-checked', String(I.temaAtual() === 'claro')));
+    chaves.forEach((c) => c.addEventListener('click', () => { I.trocarTema(I.temaAtual() === 'claro' ? 'escuro' : 'claro'); }));
+    addEventListener('tema', marcar);
+  }
+
+  function montarCabecalho(site) {
+    const home = document.body.dataset.pagina === 'inicio';
+    const href = (id) => (home ? '#' + id : raiz + 'index.html#' + id);
+    const c = site.contato || {};
+    document.getElementById('topo-cabecalho').outerHTML = `
+      <header class="cab" id="cab">
+        <a class="cab-logo" href="${home ? '#inicio' : raiz + 'index.html'}" aria-label="Edson Naves, início">
+          <svg viewBox="0 0 1009 96" fill="currentColor" aria-hidden="true"><use href="#logo"/></svg>
+        </a>
+        <a class="cab-simb" href="${home ? '#inicio' : raiz + 'index.html'}" aria-label="Edson Naves, início">
+          <svg viewBox="0 0 507 422" fill="currentColor" aria-hidden="true"><use href="#simbolo"/></svg>
+        </a>
+        <div class="cab-dir">
+          <nav class="cab-nav" aria-label="Principal">
+            ${NAV.map(([n, id]) => `<a href="${href(id)}" data-sec="${id}">${n}</a>`).join('')}
+          </nav>
+          ${ajustes()}
+          <button class="cab-menu" type="button" aria-expanded="false" aria-controls="menu-movel">Menu</button>
+        </div>
+      </header>
+      <div class="menu-movel" id="menu-movel">
+        <nav aria-label="Menu">
+          ${NAV.map(([n, id], k) => `<a href="${href(id)}">${n}<span>0${k + 1}</span></a>`).join('')}
+        </nav>
+        ${ajustes()}
+        <div class="menu-pe meta">
+          ${c.instagram ? `<a href="${esc(c.instagram)}" target="_blank" rel="noopener">Instagram <svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></a>` : ''}
+          ${c.behance ? `<a href="${esc(c.behance)}" target="_blank" rel="noopener">Behance <svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></a>` : ''}
+          <span>${cidade(c.cidade || '')}</span>
+        </div>
+      </div>`;
+
+    const cab = document.getElementById('cab');
+    const botao = cab.querySelector('.cab-menu');
+    const fechar = () => { document.body.classList.remove('menu-aberto'); botao.setAttribute('aria-expanded', 'false'); botao.textContent = 'Menu'; };
+    ligarAjustes();
+    botao.addEventListener('click', () => {
+      const abre = !document.body.classList.contains('menu-aberto');
+      document.body.classList.toggle('menu-aberto', abre);
+      cab.classList.remove('escondido');
+      botao.setAttribute('aria-expanded', String(abre));
+      botao.textContent = abre ? t('Fechar') : 'Menu';
+    });
+    document.querySelectorAll('#menu-movel a').forEach((a) => a.addEventListener('click', fechar));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
+
+    // Esconde ao rolar para baixo, mostra ao subir
+    let ultimo = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (document.body.classList.contains('menu-aberto')) return;
+      cab.classList.toggle('rolado', y > 40);
+      if (y > 300 && y > ultimo + 4) cab.classList.add('escondido');
+      else if (y < ultimo - 4 || y < 300) cab.classList.remove('escondido');
+      ultimo = y;
+    }, { passive: true });
+
+    // Link ativo conforme a seção visível
+    if (home) {
+      const links = cab.querySelectorAll('.cab-nav a');
+      const obs = new IntersectionObserver((ents) => {
+        ents.forEach((en) => {
+          if (!en.isIntersecting) return;
+          links.forEach((l) => {
+            const eh = l.dataset.sec === en.target.id;
+            l.classList.toggle('ativo', eh);
+            if (!eh) l.classList.remove('clicado');
+          });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      NAV.forEach(([, id]) => { const s = document.getElementById(id); if (s) obs.observe(s); });
+      // o laranja aparece só no link clicado (e sai quando a pessoa rola para outra seção)
+      links.forEach((l) => l.addEventListener('click', () => {
+        links.forEach((o) => o.classList.toggle('clicado', o === l));
+      }));
+    }
+  }
+
+  function montarRodape(site) {
+    const c = site.contato || {};
+    const home = document.body.dataset.pagina === 'inicio';
+    const href = (id) => (home ? '#' + id : raiz + 'index.html#' + id);
+    const zap = linkWhats(c.whatsapp, t('Olá, Edson! Vim pelo site.'));
+    const comDepoimentos = (site.depoimentos || {}).mostrar === true;
+    const navegar = [['Projetos', 'projetos'], ['Serviços', 'servicos'], ['Método', 'metodo'], ['Sobre', 'sobre'], ['Depoimentos', 'depoimentos'], ['Dúvidas', 'faq']]
+      .filter(([, id]) => id !== 'depoimentos' || comDepoimentos);
+    const contato = [
+      zap && `<a href="${zap}" target="_blank" rel="noopener">WhatsApp</a>`,
+      c.email && `<a href="mailto:${esc(c.email)}">E-mail</a>`,
+      `<a href="${href('orcamento')}">Orçamento</a>`,
+    ].filter(Boolean).join('');
+    const redes = [
+      c.instagram && `<a href="${esc(c.instagram)}" target="_blank" rel="noopener">Instagram</a>`,
+      c.behance && `<a href="${esc(c.behance)}" target="_blank" rel="noopener">Behance</a>`,
+      c.linkedin && `<a href="${esc(c.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
+    ].filter(Boolean).join('');
+    document.getElementById('rodape').outerHTML = `
+      <footer class="rodape">
+        <div class="moldura rod-topo">
+          <div class="rod-chamada">
+            <h3>Pronto para construir uma marca que sustenta o que promete?</h3>
+            <a class="btn principal" href="${href('orcamento')}">Solicitar orçamento <span class="seta"><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></a>
+          </div>
+          <div class="rod-cols">
+            <div class="rod-col"><small class="meta">Navegar</small>${navegar.map(([t, id]) => `<a href="${href(id)}">${t}</a>`).join('')}</div>
+            <div class="rod-col"><small class="meta">Contato</small>${contato}</div>
+            <div class="rod-col"><small class="meta">Redes</small>${redes}</div>
+          </div>
+        </div>
+        <div class="moldura rod-base meta">
+          <span>© ${new Date().getFullYear()} Edson Naves</span>
+          <span>${cidade(c.cidade || 'Goiânia → Worldwide')}</span>
+          <span data-relogio></span>
+          <a href="#" data-topo>Voltar ao topo ↑</a>
+        </div>
+        <div class="moldura rod-logo" aria-hidden="true"><svg viewBox="0 0 1009 96" fill="currentColor"><use href="#logo"/></svg></div>
+      </footer>`;
+  }
+
+  /* ---------- Rolagem suave até a seção (menu, botões e links internos) ---------- */
+  const reduzirMov = matchMedia('(prefers-reduced-motion: reduce)');
+  const curva = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let rolando = 0;
+  function rolarAte(alvoY) {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const destino = Math.max(0, Math.min(max, alvoY));
+    const inicio = scrollY, dist = destino - inicio;
+    cancelAnimationFrame(rolando);
+    if (reduzirMov.matches || Math.abs(dist) < 2) { scrollTo(0, destino); return; }
+    const dur = Math.min(1500, Math.max(650, Math.abs(dist) * 0.32));
+    const t0 = performance.now();
+    document.documentElement.style.scrollBehavior = 'auto';
+    const passo = (agora) => {
+      const t = Math.min(1, (agora - t0) / dur);
+      scrollTo(0, inicio + dist * curva(t));
+      if (t < 1) rolando = requestAnimationFrame(passo);
+      else document.documentElement.style.scrollBehavior = '';
+    };
+    rolando = requestAnimationFrame(passo);
+    // a pessoa rolou com a roda ou o dedo: para de puxar
+    const parar = () => { cancelAnimationFrame(rolando); document.documentElement.style.scrollBehavior = ''; };
+    addEventListener('wheel', parar, { once: true, passive: true });
+    addEventListener('touchstart', parar, { once: true, passive: true });
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || u.search !== location.search || u.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) return;
+    const topo = a.hasAttribute('data-topo');
+    if (!topo && !u.hash) return;
+    const alvo = topo ? null : document.getElementById(decodeURIComponent(u.hash.slice(1)));
+    if (!topo && !alvo) return;
+    e.preventDefault();
+    rolarAte(topo ? 0 : alvo.getBoundingClientRect().top + scrollY);
+    if (!topo) history.replaceState(null, '', u.hash);
+  });
+
+  /* ---------- Revelar ao rolar ---------- */
+  function observarRevelar(escopo = document) {
+    const obs = new IntersectionObserver((ents) => {
+      ents.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        el.classList.add('visivel'); obs.unobserve(el);
+        // depois de aparecer, o atraso escalonado não deve atrasar o hover
+        if (el.style.transitionDelay) setTimeout(() => { el.style.transitionDelay = ''; }, 1600);
+      });
+    }, { rootMargin: '0px 0px 4% 0px', threshold: 0 });
+    escopo.querySelectorAll('.revelar:not(.visivel)').forEach((el) => obs.observe(el));
+  }
+
+  /* ---------- Cursor: bolinha laranja que segue o mouse ----------
+     · ponto pequeno em todo o site
+     · só cresce sobre os projetos, com o rótulo ("Ver projeto")
+     · fica preta sobre o que vira laranja (botões), para continuar visível
+     · some nos campos de texto (lá fica o cursor de digitar) */
+  function iniciarCursor() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || reduzirMov.matches) return;
+    const c = document.createElement('div');
+    c.className = 'cursor';
+    c.setAttribute('aria-hidden', 'true');
+    c.innerHTML = '<div class="cursor-bola"><span class="cursor-rotulo"></span></div>';
+    document.body.appendChild(c);
+    document.documentElement.classList.add('com-cursor');
+    const rotulo = c.querySelector('.cursor-rotulo');
+    let x = 0, y = 0, cx = 0, cy = 0, estado = '', rodando = false, visto = false;
+
+    const anima = () => {
+      cx += (x - cx) * 0.24; cy += (y - cy) * 0.24;
+      c.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+      if (Math.abs(x - cx) + Math.abs(y - cy) > 0.2) requestAnimationFrame(anima); else rodando = false;
+    };
+    const mudar = (novo, texto) => {
+      if (novo === estado && (!texto || rotulo.textContent === texto)) return;
+      c.classList.remove('e-' + estado);
+      estado = novo;
+      if (novo) c.classList.add('e-' + novo);
+      if (texto) rotulo.textContent = texto;
+    };
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      x = e.clientX; y = e.clientY;
+      if (!visto) { cx = x; cy = y; visto = true; }
+      c.classList.add('on');
+      if (!rodando) { rodando = true; requestAnimationFrame(anima); }
+      const t = e.target.closest ? e.target : null;
+      const rot = t && t.closest('[data-cursor]');
+      if (rot) mudar('rotulo', rot.dataset.cursor);
+      else if (t && t.closest('input, textarea, select')) mudar('oculto');
+      // sobre algo que fica laranja (botões), a bolinha troca de cor para não sumir
+      else if (t && t.closest('.btn:not(:disabled), .cta-flutuante, .cab-simb')) mudar('contraste');
+      else mudar('');
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => c.classList.remove('on'));
+    addEventListener('pointerdown', () => c.classList.add('apertado'));
+    addEventListener('pointerup', () => c.classList.remove('apertado'));
+
+    // Botões "magnéticos": acompanham o mouse alguns pixels
+    document.addEventListener('pointermove', (e) => {
+      const b = e.target.closest && e.target.closest('.btn, .cta-flutuante');
+      if (ultimoBotao && ultimoBotao !== b) { ultimoBotao.style.transform = ''; ultimoBotao = null; }
+      if (!b || b.disabled) return;
+      const r = b.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / r.width, dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+      b.style.transform = `translate(${(dx * 10).toFixed(1)}px,${(dy * 8).toFixed(1)}px)`;
+      ultimoBotao = b;
+    }, { passive: true });
+    let ultimoBotao = null;
+  }
+  iniciarCursor();
+
+  /* ---------- Início comum ---------- */
+  async function iniciar() {
+    const en = I.idioma === 'en';
+    const vazio = () => ({});
+    let [site, projetos, siteEn, projEn] = await Promise.all([
+      json('content/site.json'), json('content/projetos.json'),
+      en ? json('content/site.en.json').catch(vazio) : {}, en ? json('content/projetos.en.json').catch(vazio) : {},
+    ]);
+    if (en) {
+      // o inglês só traz os textos: contatos, fotos e vídeos vêm do arquivo em português
+      Object.keys(siteEn).forEach((k) => { if (k !== 'contato') site[k] = Object.assign({}, site[k], siteEn[k]); });
+      const traducoes = Object.fromEntries((projEn.projetos || []).map((p) => [p.slug, p]));
+      (projetos.projetos || []).forEach((p, k) => {
+        const tr = traducoes[p.slug] || {};
+        Object.keys(tr).forEach((c) => {
+          const v = tr[c];
+          if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) projetos.projetos[k][c] = v;
+        });
+      });
+    }
+    montarCabecalho(site);
+    montarRodape(site);
+    I.traduzir(document.getElementById('cab').parentElement);
+    document.querySelectorAll('[data-relogio]').forEach(relogio);
+    return { site, projetos: projetos.projetos || [] };
+  }
+
+  document.addEventListener('carregou', () => {
+    document.body.classList.add('carregado');
+    observarRevelar();
+  });
+
+  // texto fixo que já está na página (tela de carregamento etc.)
+  I.traduzir(document);
+
+  window.EN = { t, traduzir: I.traduzir, idioma: I.idioma, esc, url, titulo, cidade, paragrafos, preencher, linkWhats, soDigitos, observarRevelar, iniciar, pegar, relogio, rolarAte };
+})();

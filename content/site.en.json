@@ -1,0 +1,188 @@
+{
+  "hero": {
+    "etiqueta": "Branding for businesses that already deliver value",
+    "titulo": "Your business is better than your brand *makes it look.*",
+    "subtitulo": "Strategy, verbal identity and visual identity for those who already deliver quality and need to be seen, remembered and chosen for it."
+  },
+  "clientes": {
+    "titulo": "Brands that went through the process"
+  },
+  "projetos": {
+    "titulo": "Brands with substance. *Not just looks.*",
+    "texto": "Every project starts with the business: positioning first, form second. That is why the brand holds up when it reaches the customer."
+  },
+  "numeros": {
+    "titulo": "A track record built *brand by brand.*",
+    "texto": "A few milestones from someone who lives to build brands with substance.",
+    "itens": [
+      {
+        "valor": "+7 years",
+        "legenda": "Of experience in brand projects"
+      },
+      {
+        "valor": "+50 brands",
+        "legenda": "Built, from positioning to identity"
+      },
+      {
+        "valor": "+4 countries",
+        "legenda": "With brand projects delivered"
+      }
+    ]
+  },
+  "servicos": {
+    "titulo": "Strategy, words and image *pointing the same way.*",
+    "texto": "Services you can hire together or separately. Together, each one supports the other.",
+    "itens": [
+      {
+        "nome": "Branding",
+        "frase": "Defines who the brand is, what it believes in and which territory it owns.",
+        "texto": "I study the business, the market, the audience and the competition to find the space where purpose, difference and audience meet. That is positioning: consciously choosing where to be and, above all, where not to be.",
+        "entregas": [
+          "Brand purpose",
+          "Brand personality",
+          "Brand attributes",
+          "Competitor analysis",
+          "Competitive edge",
+          "Unique positioning",
+          "Audience analysis"
+        ]
+      },
+      {
+        "nome": "Visual identity",
+        "frase": "Makes all of it visible, perceptible and memorable.",
+        "texto": "With the foundation in place, visual identity stops being decoration and becomes strategic communication. The visuals reveal an essence that already exists instead of trying to invent one.",
+        "entregas": [
+          "Logo",
+          "Colors",
+          "Typography",
+          "Supporting graphics",
+          "Social media templates",
+          "Brand mockups",
+          "Core materials",
+          "File library",
+          "Brandbook"
+        ]
+      },
+      {
+        "nome": "Verbal identity",
+        "frase": "Only a brand that knows what to say, and how to say it, can hold its ground.",
+        "texto": "Tone of voice, vocabulary and narrative build the brand's verbal identity. When communication is clear and consistent, it connects. When it isn't, it only makes noise.",
+        "entregas": [
+          "Tone of voice",
+          "Verbal territory",
+          "What it says",
+          "What it doesn't say",
+          "Brand essence lines",
+          "Brand manifesto",
+          "Trained AI"
+        ]
+      },
+      {
+        "nome": "Naming",
+        "frase": "The name is the first thing a brand says.",
+        "texto": "I create names based on positioning: easy to say, easy to remember and possible to register. Every proposal comes with the reasoning behind it and an availability check.",
+        "entregas": [
+          "Name concept",
+          "Creative routes",
+          "Availability research",
+          "Domain and social handle check",
+          "Rationale for the chosen name"
+        ]
+      },
+      {
+        "nome": "Motion",
+        "frase": "The brand gains movement and rhythm.",
+        "texto": "I animate the logo and identity elements for videos, social media and presentations. The motion follows the brand's personality, not the trend of the moment.",
+        "entregas": [
+          "Animated logo",
+          "Intro and outro bumpers",
+          "Social media animations",
+          "Motion guide"
+        ]
+      },
+      {
+        "nome": "Web design",
+        "frase": "A website that shows the value before the first conversation.",
+        "texto": "I design websites that take strategy and identity into the digital space: a structure built for buyers, clear copy and visuals consistent with the brand.",
+        "entregas": [
+          "Content architecture",
+          "Page design",
+          "Mobile version",
+          "Website copy",
+          "Launch support"
+        ]
+      }
+    ]
+  },
+  "metodo": {
+    "titulo": "A clear path, *from the first meeting to the finished brand.*",
+    "texto": "Dynamic and collaborative, to build brands with strategic clarity that communicate consistently and support real growth.",
+    "etapas": [
+      {
+        "nome": "Immersion",
+        "frase": "Understanding the business from the inside.",
+        "texto": "Strategic meetings to map essence, strengths, audience, competition and expectations. It is the basis for every decision.",
+        "formato": "3 meetings"
+      },
+      {
+        "nome": "Diagnosis",
+        "frase": "From information to strategy.",
+        "texto": "I refine the immersion into clear direction: market, positioning and naming, documented in a way you can put to use.",
+        "formato": "1 meeting"
+      },
+      {
+        "nome": "Expression",
+        "frase": "From strategy to form.",
+        "texto": "I translate the positioning into verbal and visual identity. The brand gets a voice and a look.",
+        "formato": "1 review + final presentation"
+      }
+    ]
+  },
+  "sobre": {
+    "titulo": "Design is translation, *not invention.*",
+    "cargo": "Brand strategist and advertiser",
+    "texto": "I'm Edson Naves, a brand strategist and advertiser with a degree in Advertising. I work with businesses that deliver more than they manage to show: people who know them recommend them, people who don't think they're expensive. My job is to close that gap.\n\nBefore designing anything, I get to know the business from the inside: what it does best, for whom, and who it competes with for attention. Then I turn that into positioning, verbal identity and visual identity, so customers see the value before you even have to explain it."
+  },
+  "depoimentos": {
+    "titulo": "Brands that gained substance. *Clients who recommend.*",
+    "texto": "People who went through the process share how it went."
+  },
+  "faq": {
+    "titulo": "Frequently asked questions",
+    "texto": "Steps, investment and what you get at the end. If your question isn't here, reach out.",
+    "itens": [
+      {
+        "pergunta": "How is the project structured?",
+        "resposta": "In three steps: Immersion (3 meetings), Diagnosis (1 meeting) and Expression (1 review and the final presentation). The schedule is agreed in the proposal, based on the scope and where your brand stands."
+      },
+      {
+        "pergunta": "Do I need to hire the full project?",
+        "resposta": "No. Branding, visual identity, verbal identity, naming, motion and web design can be hired separately. The full project delivers the most, because each part supports the others, and it usually costs less than the parts added up."
+      },
+      {
+        "pergunta": "Why not start straight with the logo?",
+        "resposta": "Because visual identity is translation, not invention. Without strategy, visuals become aesthetics without essence: good-looking, but unable to sustain the brand in the long run. A logo doesn't make a business competitive. A strategy does."
+      },
+      {
+        "pergunta": "Do you create brands from scratch or reposition existing ones?",
+        "resposta": "Both. Many clients come with a brand that already works but doesn't show the real value of what they deliver. In those cases, the work is aligning perceived value with real value."
+      },
+      {
+        "pergunta": "Do you work with clients outside Brazil?",
+        "resposta": "Yes. I have delivered brand projects in more than 4 countries. The meeting format is agreed in the proposal, depending on where you are."
+      },
+      {
+        "pergunta": "How does the investment work?",
+        "resposta": "The price depends on the scope. After an initial conversation, I send a proposal with the investment and payment terms, including installment options."
+      },
+      {
+        "pergunta": "What happens after I sign?",
+        "resposta": "Contract signing, payment, access to the project platform and scheduling of the immersion. From there, you follow each step until the brand is finished."
+      }
+    ]
+  },
+  "orcamento": {
+    "titulo": "Your brand can show *what your business already is.*",
+    "texto": "Tell me a little about the business. I'll reply with the next steps and, if it makes sense, we'll set up a call."
+  }
+}
