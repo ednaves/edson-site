@@ -1,7 +1,7 @@
 /* Edson Naves © — página inicial */
 (async function () {
   'use strict';
-  const { esc, url, preencher, linkWhats, observarRevelar, iniciar, t, traduzir, idioma } = window.EN;
+  const { esc, url, preencher, observarRevelar, iniciar, traduzir, cardProjeto, emBreve, videosCards } = window.EN;
   const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let site, projetos;
@@ -20,48 +20,11 @@
     faixa.innerHTML = grupo + grupo.replace('class="grupo"', 'class="grupo" aria-hidden="true"');
   }
 
-  /* ---------- Projetos: motion rodando em cada card ---------- */
+  /* ---------- Projetos: motion rodando em cada card (funções em comum.js) ---------- */
   const cards = document.querySelector('.cards');
-  const vimeo = (id) => `https://player.vimeo.com/video/${id}?background=1&autoplay=1&loop=1&muted=1&dnt=1&quality=720p`;
-  cards.innerHTML = projetos.map((p, k) => {
-    const id = String(p.video_vimeo || '').replace(/\D/g, '');
-    const mp4 = /\.(mp4|webm)$/i.test(p.video_card || '') ? url(p.video_card) : '';
-    return `
-    <a class="card" data-cursor="Ver projeto" href="projeto.html?p=${encodeURIComponent(p.slug)}">
-      <div class="card-midia"${id && !mp4 ? ` data-vimeo="${id}"` : ''}>
-        <img src="${esc(url(p.capa))}" alt="${esc(p.nome)}" loading="lazy" decoding="async">
-        ${mp4 ? `<video src="${esc(mp4)}" muted loop playsinline autoplay preload="metadata"></video>` : ''}
-        <span class="card-ver">Ver projeto <span class="seta"><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></span>
-      </div>
-      <div class="card-info">
-        <div><h3>${esc(p.nome)}</h3>${p.tipo ? `<small class="card-tipo">${esc(p.tipo)}</small>` : ''}</div>
-        <ul class="tags">${(p.servicos || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-      </div>
-    </a>`;
-  }).join('') + emBreve(Number((site.projetos || {}).em_breve) || 0);
+  cards.innerHTML = projetos.map(cardProjeto).join('') + emBreve(Number((site.projetos || {}).em_breve) || 0);
   carrossel(cards, { auto: 5500 });
-  // O vídeo do Vimeo só entra quando o card aparece na tela (e sai quando some)
-  if (!reduzir) {
-    const obsVideo = new IntersectionObserver((ents) => ents.forEach((en) => {
-      const m = en.target;
-      if (en.isIntersecting && !m.querySelector('iframe')) {
-        const f = document.createElement('iframe');
-        f.src = vimeo(m.dataset.vimeo); f.title = ''; f.tabIndex = -1;
-        f.allow = 'autoplay; fullscreen; picture-in-picture';
-        m.insertBefore(f, m.querySelector('.card-ver'));
-      }
-    }), { rootMargin: '200px 0px' });
-    // Só mostra o vídeo quando o player avisa que está tocando (se o Vimeo falhar, a capa continua)
-    addEventListener('message', (e) => {
-      if (!/^https:\/\/player\.vimeo\.com$/.test(e.origin)) return;
-      let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
-      const f = [...cards.querySelectorAll('iframe')].find((x) => x.contentWindow === e.source);
-      if (!f || !d) return;
-      if (d.event === 'ready') f.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'playProgress' }), e.origin);
-      if (d.event === 'playProgress') f.parentElement.classList.add('tocando');
-    });
-    cards.querySelectorAll('[data-vimeo]').forEach((m) => obsVideo.observe(m));
-  }
+  videosCards(cards);
 
   /* ---------- Números ---------- */
   // colunas lado a lado: o número grande, a palavra embaixo e a legenda
@@ -93,6 +56,7 @@
     </article>`).join('');
   servicos.querySelectorAll('.servico-topo').forEach((b) => b.addEventListener('click', () => {
     const item = b.parentElement, abre = !item.classList.contains('aberto');
+    if (abre) window.EN.mostrarAberto(item, item.querySelector('.servico-corpo'));
     item.classList.toggle('aberto', abre);
     b.setAttribute('aria-expanded', String(abre));
   }));
@@ -151,101 +115,15 @@
   lista.querySelectorAll('.pergunta button').forEach((b) => b.addEventListener('click', () => {
     const item = b.parentElement;
     const abre = !item.classList.contains('aberto');
+    if (abre) {
+      // a resposta aberta acima vai fechar: o item sobe esse tanto
+      const acima = [...lista.querySelectorAll('.pergunta.aberto')].filter((o) => o.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING);
+      window.EN.mostrarAberto(item, item.querySelector('.resp'), acima.reduce((t, o) => t + o.querySelector('.resp').getBoundingClientRect().height, 0));
+    }
     lista.querySelectorAll('.pergunta.aberto').forEach((o) => { o.classList.remove('aberto'); o.querySelector('button').setAttribute('aria-expanded', 'false'); });
     item.classList.toggle('aberto', abre);
     b.setAttribute('aria-expanded', String(abre));
   }));
-
-  /* ---------- Contatos diretos (orçamento) ---------- */
-  const zap = linkWhats(c.whatsapp, t('Olá, Edson! Vim pelo site.'));
-  const contatos = [
-    zap && ['WhatsApp', c.whatsapp, zap],
-    c.email && ['E-mail', c.email, 'mailto:' + c.email],
-    c.instagram && ['Instagram', '@' + (c.instagram.replace(/\/+$/, '').split('/').pop() || ''), c.instagram],
-  ].filter(Boolean);
-  document.querySelector('.orc-contatos').innerHTML = contatos.map(([rot, txt, href]) => `
-    <a href="${esc(href)}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}><small class="meta">${rot}</small><span>${esc(txt)} <svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></a>`).join('');
-
-  /* ---------- Formulário de orçamento ---------- */
-  const form = document.getElementById('form-orcamento');
-  const aviso = form.querySelector('.form-aviso');
-  const rotuloEnvio = form.querySelector('.rotulo-envio');
-  if (c.web3forms_chave) rotuloEnvio.textContent = t('Enviar pedido');
-  else if (c.whatsapp) rotuloEnvio.textContent = t('Enviar pelo WhatsApp');
-  else if (c.email) rotuloEnvio.textContent = t('Enviar por e-mail');
-
-  const tel = form.elements.whatsapp;
-  // máscara brasileira só no português; em inglês o número fica livre (+ código do país)
-  if (idioma !== 'en') tel.addEventListener('input', () => {
-    const d = tel.value.replace(/\D/g, '').slice(0, 11);
-    tel.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`
-      : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
-  });
-  form.addEventListener('input', (e) => { const campo = e.target.closest('.campo'); if (campo) campo.classList.remove('erro'); });
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    aviso.className = 'form-aviso'; aviso.textContent = '';
-    const fe = form.elements;
-    const marcar = (el) => { el.closest('.campo').classList.add('erro'); return el; };
-    const erros = [];
-    if (!fe.nome.value.trim()) erros.push(marcar(fe.nome));
-    if (!fe.marca.value.trim()) erros.push(marcar(fe.marca));
-    if (fe.whatsapp.value.replace(/\D/g, '').length < 10) erros.push(marcar(fe.whatsapp));
-    if (fe.email.value && !fe.email.checkValidity()) erros.push(marcar(fe.email));
-    const servicos = [...form.querySelectorAll('input[name="servicos"]:checked')].map((x) => x.value);
-    if (!servicos.length) erros.push(marcar(form.querySelector('input[name="servicos"]')));
-    if (erros.length) {
-      aviso.className = 'form-aviso erro';
-      aviso.textContent = t('Confira os campos marcados.');
-      if (erros[0].type !== 'checkbox') erros[0].focus();
-      return;
-    }
-    const val = (n) => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
-    const mensagem = [
-      t('Olá, Edson! Vim pelo site e quero solicitar um orçamento.'), '',
-      `${t('Nome')}: ${fe.nome.value.trim()}`,
-      `${t('Marca/empresa')}: ${fe.marca.value.trim()}`,
-      `WhatsApp: ${fe.whatsapp.value.trim()}`,
-      fe.email.value && `${t('E-mail')}: ${fe.email.value.trim()}`,
-      `${t('Preciso de')}: ${servicos.join(', ')}`,
-      val('momento') && `${t('Momento')}: ${val('momento')}`,
-      val('inicio') && `${t('Quero começar')}: ${val('inicio')}`,
-      fe.mensagem.value.trim() && `\n${t('Sobre o negócio')}: ${fe.mensagem.value.trim()}`,
-    ].filter(Boolean).join('\n');
-
-    if (c.web3forms_chave) {
-      const botao = form.querySelector('button[type="submit"]');
-      botao.disabled = true; rotuloEnvio.textContent = t('Enviando…');
-      try {
-        const r = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ access_key: c.web3forms_chave, subject: `${t('Pedido de orçamento')}: ${fe.marca.value.trim()}`, from_name: 'Site Edson Naves', replyto: fe.email.value || undefined, message: mensagem }),
-        });
-        const d = await r.json();
-        if (!d.success) throw new Error(d.message);
-        form.reset();
-        aviso.className = 'form-aviso ok';
-        aviso.textContent = t('Recebi seu pedido. Respondo em breve com os próximos passos.');
-      } catch (err) {
-        aviso.className = 'form-aviso erro';
-        aviso.textContent = t('Não consegui enviar agora. Tente de novo em instantes') + (c.whatsapp ? t(' ou me chame no WhatsApp.') : '.');
-      } finally { botao.disabled = false; rotuloEnvio.textContent = t('Enviar pedido'); }
-      return;
-    }
-    if (c.whatsapp) {
-      window.open(linkWhats(c.whatsapp, mensagem), '_blank', 'noopener');
-      aviso.className = 'form-aviso ok';
-      aviso.textContent = t('Abrimos o WhatsApp com sua mensagem pronta. É só enviar.');
-      return;
-    }
-    if (c.email) {
-      location.href = `mailto:${c.email}?subject=${encodeURIComponent(t('Pedido de orçamento') + ': ' + fe.marca.value.trim())}&body=${encodeURIComponent(mensagem)}`;
-      return;
-    }
-    aviso.className = 'form-aviso erro';
-    aviso.textContent = t('O canal de envio ainda não foi configurado. Cadastre o WhatsApp ou o e-mail no painel do site.');
-  });
 
   // inglês: troca o texto fixo que veio do HTML e dos modelos acima
   traduzir(document);
@@ -258,20 +136,18 @@
   window.__conteudoPronto && window.__conteudoPronto();
   observarRevelar();
 
-  // Botão flutuante: aparece depois do topo e some perto do formulário
+  // Botão flutuante: aparece depois do topo e some no rodapé (que já tem o convite)
   const flut = document.querySelector('.cta-flutuante');
-  const orc = document.getElementById('orcamento');
   const hero = document.getElementById('inicio');
   const posicionar = () => {
     const passouTopo = hero.getBoundingClientRect().bottom < innerHeight * 0.35;
-    const pertoForm = orc.getBoundingClientRect().top < innerHeight * 0.9;
     const rod = document.querySelector('.rodape');
     const noRodape = rod && rod.getBoundingClientRect().top < innerHeight;
     // o palco das etapas ocupa a tela toda: o botão sai da frente enquanto ele está preso
     const rm = document.querySelector('.metodo-rolo');
     const r = rm && rm.getBoundingClientRect();
     const noMetodo = r && r.top <= innerHeight * 0.2 && r.bottom >= innerHeight * 0.8;
-    flut.classList.toggle('visivel', passouTopo && !pertoForm && !noRodape && !noMetodo);
+    flut.classList.toggle('visivel', passouTopo && !noRodape && !noMetodo);
   };
   addEventListener('scroll', posicionar, { passive: true }); posicionar();
 
@@ -325,19 +201,6 @@
     if (location.hash) { const alvo = document.querySelector(location.hash); if (alvo) setTimeout(() => alvo.scrollIntoView(), 50); }
   });
 })();
-
-/* ---------- Cards "Em breve" no fim dos projetos ----------
-   lugar reservado para os próximos (quantidade em "projetos.em_breve" no painel; 0 = nenhum) */
-function emBreve(n) {
-  return Array.from({ length: Math.max(0, Math.min(6, n)) }, () => `
-    <div class="card card-breve">
-      <div class="card-midia">
-        <span class="breve-selo">Em breve</span>
-        <svg viewBox="0 0 507 422" aria-hidden="true" vector-effect="non-scaling-stroke"><use href="#simbolo"/></svg>
-      </div>
-      <div class="card-info"><div><h3>Próximo projeto</h3><small class="card-tipo">Em construção</small></div></div>
-    </div>`).join('');
-}
 
 /* ---------- Carrossel (projetos e depoimentos) ----------
    · rola de lado com encaixe por card (scroll-snap)

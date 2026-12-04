@@ -16,7 +16,7 @@
     main.innerHTML = `<section class="secao nao-achou"><div class="moldura">
       <h1 class="titulo">${t('Projeto não')} <em>${t('encontrado.')}</em></h1>
       <p class="sub" style="margin:20px auto 32px">${t('O endereço pode ter mudado.')}</p>
-      <a class="btn branco" href="index.html#projetos">${t('Ver todos os projetos')}</a></div></section>`;
+      <a class="btn branco" href="projetos.html">${t('Ver todos os projetos')}</a></div></section>`;
     window.__conteudoPronto && window.__conteudoPronto();
     return;
   }
@@ -39,7 +39,11 @@
   const vid = String(p.video_vimeo || '').replace(/\D/g, '');
   if (vid) {
     video.hidden = false;
-    video.innerHTML = `<iframe src="https://player.vimeo.com/video/${vid}?background=1&autoplay=1&loop=1&muted=1&dnt=1" title="${esc(p.nome)}" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+    video.innerHTML = `<iframe src="https://player.vimeo.com/video/${vid}?background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1" title="${esc(p.nome)}" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+    // o celular pausa o vídeo quando a aba vai para o fundo: ao voltar, manda tocar de novo
+    const tocar = () => { const f = video.querySelector('iframe'); if (!document.hidden && f && f.contentWindow) f.contentWindow.postMessage('{"method":"play"}', 'https://player.vimeo.com'); };
+    document.addEventListener('visibilitychange', tocar);
+    addEventListener('pageshow', tocar);
   } else if (p.capa) {
     video.hidden = false;
     video.innerHTML = `<img src="${esc(url(p.capa))}" alt="${esc(p.nome)}" style="width:100%;height:100%;object-fit:cover">`;

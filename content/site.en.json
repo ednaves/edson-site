@@ -186,7 +186,7 @@
     ]
   },
   "orcamento": {
-    "titulo": "Your brand can show *what your business already is.*",
-    "texto": "Tell me a little about the business. I'll reply with the next steps and, if it makes sense, we'll set up a call."
+    "titulo": "Your brand can\nshow *what your business\nalready is.*",
+    "texto": "Fill in the application, it takes 1 minute. I'll get back to you with the next steps and, if it makes sense, we'll set up a call."
   }
 }

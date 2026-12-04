@@ -92,7 +92,7 @@ collections:
             fields:
               - { name: whatsapp, label: WhatsApp, widget: string, required: false, hint: "Com DDD. Ex.: 62 99999-9999. O formulário de orçamento envia a mensagem pronta para este número." }
               - { name: email, label: E-mail, widget: string, required: false }
-              - { name: web3forms_chave, label: Chave Web3Forms (opcional), widget: string, required: false, hint: "Se preenchida, o formulário envia direto para o seu e-mail (web3forms.com), sem abrir o WhatsApp." }
+              - { name: web3forms_chave, label: Chave Web3Forms (opcional), widget: string, required: false, hint: "Se preenchida, cada aplicação da página de orçamento chega no seu e-mail (crie a chave grátis em web3forms.com). No fim, a pessoa também pode mandar as respostas pelo WhatsApp. Sem a chave, o envio é só pelo WhatsApp." }
               - { name: instagram, label: Instagram (link), widget: string, required: false }
               - { name: behance, label: Behance (link), widget: string, required: false }
               - { name: linkedin, label: LinkedIn (link), widget: string, required: false }
@@ -114,14 +114,14 @@ collections:
             label: 3. Projetos (cabeçalho da seção)
             widget: object
             fields:
-              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza. Enter quebra a linha." }
               - { name: texto, label: Texto, widget: text }
               - { name: em_breve, label: "Cards \"Em breve\"", widget: number, value_type: int, min: 0, max: 6, default: 0, required: false, hint: "Quantos cards \"Próximo projeto · Em breve\" aparecem depois dos projetos. Use 0 quando já tiver projetos suficientes." }
           - name: numeros
             label: 4. Números
             widget: object
             fields:
-              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza. Enter quebra a linha." }
               - { name: texto, label: Texto, widget: text }
               - name: itens
                 label: Números
@@ -134,7 +134,7 @@ collections:
             label: 5. Serviços
             widget: object
             fields:
-              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza. Enter quebra a linha." }
               - { name: texto, label: Texto, widget: text }
               - name: itens
                 label: Serviços
@@ -149,7 +149,7 @@ collections:
             label: 6. Método
             widget: object
             fields:
-              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza. Enter quebra a linha." }
               - { name: texto, label: Texto, widget: text }
               - name: etapas
                 label: Etapas
@@ -164,7 +164,7 @@ collections:
             label: 7. Sobre
             widget: object
             fields:
-              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza. Enter quebra a linha." }
               - { name: foto, label: Sua foto, widget: image, hint: "Vertical (4:5), com pelo menos 1000 px de altura." }
               - { name: cargo, label: Legenda da foto, widget: string }
               - { name: texto, label: Texto, widget: text, hint: "Linha em branco separa os parágrafos." }
@@ -173,7 +173,7 @@ collections:
             widget: object
             fields:
               - { name: mostrar, label: Mostrar no site, widget: boolean, default: false, required: false, hint: "Deixe desligado enquanto os depoimentos não forem reais." }
-              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza. Enter quebra a linha." }
               - { name: texto, label: Texto, widget: string, required: false }
               - name: itens
                 label: Depoimentos
@@ -205,7 +205,7 @@ collections:
             label: 10. Orçamento
             widget: object
             fields:
-              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza. Enter quebra a linha." }
               - { name: texto, label: Texto, widget: text }
 
       # ---------------- VERSÃO EM INGLÊS ----------------
@@ -233,13 +233,13 @@ collections:
             label: 3. Projetos (cabeçalho da seção)
             widget: object
             fields:
-              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza. Enter quebra a linha." }
               - { name: texto, label: Texto, widget: text }
           - name: numeros
             label: 4. Números
             widget: object
             fields:
-              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza. Enter quebra a linha." }
               - { name: texto, label: Texto, widget: text }
               - name: itens
                 label: Números
@@ -252,7 +252,7 @@ collections:
             label: 5. Serviços
             widget: object
             fields:
-              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza. Enter quebra a linha." }
               - { name: texto, label: Texto, widget: text }
               - name: itens
                 label: Serviços
@@ -267,7 +267,7 @@ collections:
             label: 6. Método
             widget: object
             fields:
-              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza. Enter quebra a linha." }
               - { name: texto, label: Texto, widget: text }
               - name: etapas
                 label: Etapas
@@ -282,14 +282,14 @@ collections:
             label: 7. Sobre
             widget: object
             fields:
-              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza. Enter quebra a linha." }
               - { name: cargo, label: Legenda da foto, widget: string }
               - { name: texto, label: Texto, widget: text, hint: "Linha em branco separa os parágrafos." }
           - name: depoimentos
             label: 8. Depoimentos
             widget: object
             fields:
-              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza. Enter quebra a linha." }
               - { name: texto, label: Texto, widget: string, required: false }
               - name: itens
                 label: Depoimentos
@@ -321,7 +321,7 @@ collections:
             label: 10. Orçamento
             widget: object
             fields:
-              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza." }
+              - { name: titulo, label: Título, widget: text, hint: "*texto entre asteriscos* fica em cinza. Enter quebra a linha." }
               - { name: texto, label: Texto, widget: text }
       - name: projetos_en
         label: "English: projetos"

@@ -18,6 +18,9 @@
     if (m) m.content = COR_TEMA[tema === 'claro' ? 'claro' : 'escuro'];
   }
   aplicarTema(lerSalvo('en-tema'));
+
+  /* ---------- Tela de carregamento: só na primeira página que a pessoa abre na visita ---------- */
+  try { if (sessionStorage.getItem('en-visto') === '1') raiz.classList.add('sem-carregar'); } catch (e) { /* modo privado */ }
   const temaAtual = () => (raiz.dataset.tema === 'claro' ? 'claro' : 'escuro');
   function trocarTema(tema) {
     raiz.classList.add('trocando-tema');
@@ -82,6 +85,11 @@
     'Role para conhecer': 'Scroll to explore',
     'Solicitar orçamento': 'Request a quote',
     'Ver projetos': 'See projects',
+    'Todos os projetos': 'All projects',
+    'Projetos · Edson Naves ©': 'Projects · Edson Naves ©',
+    'Projetos de estratégia e identidade de marca por Edson Naves.': 'Brand strategy and identity projects by Edson Naves.',
+    'Solicitar orçamento · Edson Naves ©': 'Request a quote · Edson Naves ©',
+    'Conte um pouco sobre o seu negócio e peça um orçamento de estratégia e identidade de marca.': 'Tell me a little about your business and request a quote for brand strategy and identity.',
     // seções
     'Marcas atendidas': 'Brands served',
     'Ver projeto': 'View project',
@@ -101,6 +109,10 @@
     'Fazer uma pergunta': 'Ask a question',
     // orçamento
     'Você envia o formulário': 'You send the form',
+    'Você responde a aplicação': 'You fill in the application',
+    '· 1 minuto': '· 1 minute',
+    'Como funciona': 'How it works',
+    'Prefere conversar direto?': 'Rather talk directly?',
     'Conversamos sobre o momento da marca': 'We talk about where your brand stands',
     'Apresento a proposta com escopo e investimento': 'I present a proposal with scope and investment',
     'Seu nome *': 'Your name *',

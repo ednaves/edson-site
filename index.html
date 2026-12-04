@@ -17,12 +17,12 @@
 <meta property="og:image:alt" content="Edson Naves: seu negócio é melhor do que a sua marca faz parecer.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#040404">
-<script src="js/idioma.js?v=202612041141"></script>
+<script src="js/idioma.js?v=202612041454"></script>
 <link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=202612041141">
+<link rel="stylesheet" href="css/estilo.css?v=202612041454">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
@@ -42,7 +42,7 @@
 <div id="carregando" aria-hidden="true">
   <div class="cg-paineis"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="cg-conteudo">
-    <div class="cg-topo"><svg class="cg-logo" viewBox="0 0 1009 96" fill="currentColor"><use href="#logo"/></svg><span>Goiânia <svg class="ico-seta ico-lado" aria-hidden="true"><use href="#seta"/></svg> Worldwide</span></div>
+    <div class="cg-topo"><svg class="cg-logo" viewBox="0 0 1009 96" fill="currentColor"><use href="#logo"/></svg><span><span class="cg-cidade">Goiânia</span><span class="cg-sigla">GYN</span> <svg class="ico-seta ico-lado" aria-hidden="true"><use href="#seta"/></svg> Worldwide</span></div>
     <div class="cg-barra"><span class="cg-fill"></span></div>
     <div class="cg-pe">
       <p class="cg-frase">Marcas com fundamento, não só com visual.</p>
@@ -54,10 +54,14 @@
 // Contador 0–100 enquanto o conteúdo carrega (mín. MIN ms, máx. MAX ms)
 (function(){
   var h=document.documentElement, el=document.getElementById('carregando');
+  // já viu a abertura nesta visita (veio de outra página do site): abre direto, sem a tela de carregamento
+  if(h.classList.contains('sem-carregar')){ el.remove(); var ok=false;
+    window.__conteudoPronto=function(){ if(ok)return; ok=true; h.classList.remove('pre'); document.dispatchEvent(new Event('carregou')); };
+    setTimeout(window.__conteudoPronto,5000); return; }
   var fill=el.querySelector('.cg-fill'), num=el.querySelector('.cg-num');
   var t0=performance.now(), MIN=1800, MAX=6000, pronto=false, v=0, fim=false;
   window.__conteudoPronto=function(){pronto=true};
-  function sair(){ if(fim)return; fim=true; el.classList.add('saindo');
+  function sair(){ if(fim)return; fim=true; el.classList.add('saindo'); try{sessionStorage.setItem('en-visto','1')}catch(e){}
     setTimeout(function(){h.classList.remove('pre'); document.dispatchEvent(new Event('carregou'))},420);
     setTimeout(function(){el.remove()},1700); }
   function passo(now){ var t=now-t0, alvo=(pronto&&t>=MIN)?100:Math.min(90,(t/MIN)*78+(pronto?12:0));
@@ -89,7 +93,7 @@
         <h1 class="hero-titulo" data-titulo="hero.titulo"></h1>
         <p class="hero-sub" data-campo="hero.subtitulo"></p>
         <div class="hero-acoes">
-          <a class="btn principal grande" href="#orcamento">Solicitar orçamento <span class="seta"><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></a>
+          <a class="btn principal grande" href="orcamento.html">Solicitar orçamento <span class="seta"><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></a>
           <a class="btn contorno grande" href="#projetos">Ver projetos</a>
         </div>
       </div>
@@ -131,6 +135,7 @@
           </div>
         </div>
       </div>
+      <div class="ver-todos revelar"><a class="btn contorno" href="projetos.html">Todos os projetos <span class="seta"><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></a></div>
     </div>
   </section>
 
@@ -236,86 +241,21 @@
         </div>
         <div class="faq-dir">
           <div class="faq-lista"></div>
-          <div class="faq-pe revelar"><span>Ficou alguma dúvida?</span><a class="btn contorno" href="#orcamento">Fazer uma pergunta</a></div>
+          <div class="faq-pe revelar"><span>Ficou alguma dúvida?</span><a class="btn contorno" href="orcamento.html">Fazer uma pergunta</a></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 10. ORÇAMENTO ============ -->
-  <section class="secao orcamento" id="orcamento">
-    <div class="moldura">
-      <div class="cabeca revelar">
-        <div>
-          <h2 class="titulo" data-titulo="orcamento.titulo"></h2>
-          <p class="sub" data-campo="orcamento.texto"></p>
-        </div>
-      </div>
-      <div class="orc-grade">
-      <div class="orc-esq revelar">
-        <ol class="orc-passos">
-          <li><span>01</span>Você envia o formulário</li>
-          <li><span>02</span>Conversamos sobre o momento da marca</li>
-          <li><span>03</span>Apresento a proposta com escopo e investimento</li>
-        </ol>
-        <div class="orc-contatos"></div>
-      </div>
-      <form class="form revelar" id="form-orcamento" novalidate>
-        <div class="campos-2">
-          <label class="campo"><span>Seu nome *</span><input name="nome" autocomplete="name" placeholder="Como posso te chamar?"></label>
-          <label class="campo"><span>Marca ou empresa *</span><input name="marca" autocomplete="organization" placeholder="Nome do negócio"></label>
-        </div>
-        <div class="campos-2">
-          <label class="campo"><span>WhatsApp *</span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></label>
-          <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" placeholder="voce@empresa.com"></label>
-        </div>
-        <fieldset class="campo">
-          <legend>O que você precisa? *</legend>
-          <div class="chips">
-            <label><input type="checkbox" name="servicos" value="Projeto completo"><span>Projeto completo</span></label>
-            <label><input type="checkbox" name="servicos" value="Branding"><span>Branding</span></label>
-            <label><input type="checkbox" name="servicos" value="Identidade visual"><span>Identidade visual</span></label>
-            <label><input type="checkbox" name="servicos" value="Identidade verbal"><span>Identidade verbal</span></label>
-            <label><input type="checkbox" name="servicos" value="Naming"><span>Naming</span></label>
-            <label><input type="checkbox" name="servicos" value="Motion"><span>Motion</span></label>
-            <label><input type="checkbox" name="servicos" value="Web design"><span>Web design</span></label>
-            <label><input type="checkbox" name="servicos" value="Ainda não sei"><span>Ainda não sei</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="campo">
-          <legend>Momento da marca</legend>
-          <div class="chips">
-            <label><input type="radio" name="momento" value="Marca nova"><span>Marca nova</span></label>
-            <label><input type="radio" name="momento" value="Reposicionar uma marca existente"><span>Reposicionar uma marca existente</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="campo">
-          <legend>Quando quer começar?</legend>
-          <div class="chips">
-            <label><input type="radio" name="inicio" value="Agora"><span>Agora</span></label>
-            <label><input type="radio" name="inicio" value="Em até 30 dias"><span>Em até 30 dias</span></label>
-            <label><input type="radio" name="inicio" value="Em até 3 meses"><span>Em até 3 meses</span></label>
-            <label><input type="radio" name="inicio" value="Só pesquisando"><span>Só pesquisando</span></label>
-          </div>
-        </fieldset>
-        <label class="campo"><span>Conte sobre o negócio</span><textarea name="mensagem" rows="4" placeholder="O que você vende, para quem e o que te incomoda hoje na marca."></textarea></label>
-        <div class="form-pe">
-          <p class="form-aviso" role="status" aria-live="polite"></p>
-          <button class="btn principal grande" type="submit"><span class="rotulo-envio">Enviar pedido</span> <span class="seta"><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></button>
-        </div>
-      </form>
-      </div>
-    </div>
-  </section>
 </main>
 
-<a class="cta-flutuante" href="#orcamento"><i></i>Solicitar orçamento</a>
+<a class="cta-flutuante" href="orcamento.html"><i></i>Solicitar orçamento</a>
 
 <div id="rodape"></div>
 
-<script src="js/comum.js?v=202612041141"></script>
-<script src="js/aneis.js?v=202612041141"></script>
-<script src="js/inicio.js?v=202612041141"></script>
-<script type="module" src="js/logo3d.js?v=202612041141"></script>
+<script src="js/comum.js?v=202612041454"></script>
+<script src="js/aneis.js?v=202612041454"></script>
+<script src="js/inicio.js?v=202612041454"></script>
+<script type="module" src="js/logo3d.js?v=202612041454"></script>
 </body>
 </html>

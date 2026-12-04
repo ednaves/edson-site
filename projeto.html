@@ -16,12 +16,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Edson Naves: seu negócio é melhor do que a sua marca faz parecer.">
 <meta name="twitter:card" content="summary_large_image">
-<script src="js/idioma.js?v=202612041141"></script>
+<script src="js/idioma.js?v=202612041454"></script>
 <link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=202612041141">
+<link rel="stylesheet" href="css/estilo.css?v=202612041454">
 </head>
 <body data-pagina="projeto">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -45,10 +45,14 @@
 <script>
 (function(){
   var h=document.documentElement, el=document.getElementById('carregando');
+  // já viu a abertura nesta visita (veio de outra página do site): abre direto, sem a tela de carregamento
+  if(h.classList.contains('sem-carregar')){ el.remove(); var ok=false;
+    window.__conteudoPronto=function(){ if(ok)return; ok=true; h.classList.remove('pre'); document.dispatchEvent(new Event('carregou')); };
+    setTimeout(window.__conteudoPronto,5000); return; }
   var fill=el.querySelector('.cg-fill'), num=el.querySelector('.cg-num');
   var t0=performance.now(), MIN=1100, MAX=4000, pronto=false, v=0, fim=false;
   window.__conteudoPronto=function(){pronto=true};
-  function sair(){ if(fim)return; fim=true; el.classList.add('saindo');
+  function sair(){ if(fim)return; fim=true; el.classList.add('saindo'); try{sessionStorage.setItem('en-visto','1')}catch(e){}
     setTimeout(function(){h.classList.remove('pre'); document.dispatchEvent(new Event('carregou'))},420);
     setTimeout(function(){el.remove()},1700); }
   function passo(now){ var t=now-t0, alvo=(pronto&&t>=MIN)?100:Math.min(90,(t/MIN)*78+(pronto?12:0));
@@ -64,7 +68,7 @@
 <main id="conteudo">
   <section class="pj-topo">
     <div class="moldura">
-      <a class="pj-voltar meta" href="index.html#projetos">← Todos os projetos</a>
+      <a class="pj-voltar meta" href="projetos.html">← Todos os projetos</a>
       <h1 class="pj-nome"></h1>
       <p class="pj-frase"></p>
       <div class="pj-meta"></div>
@@ -99,7 +103,7 @@
     </a>
     <div class="pj-cta">
       <h2>Quer uma marca com esse fundamento?</h2>
-      <a class="btn principal" href="index.html#orcamento">Solicitar orçamento <span class="seta"><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></a>
+      <a class="btn principal" href="orcamento.html">Solicitar orçamento <span class="seta"><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></a>
     </div>
   </div>
 </main>
@@ -108,7 +112,7 @@
 
 
 
-<script src="js/comum.js?v=202612041141"></script>
-<script src="js/projeto.js?v=202612041141"></script>
+<script src="js/comum.js?v=202612041454"></script>
+<script src="js/projeto.js?v=202612041454"></script>
 </body>
 </html>

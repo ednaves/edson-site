@@ -233,7 +233,7 @@
     ]
   },
   "orcamento": {
-    "titulo": "Sua marca pode mostrar *o que o seu negócio já é.*",
-    "texto": "Conte um pouco sobre o negócio. Respondo com os próximos passos e, se fizer sentido, marcamos uma conversa."
+    "titulo": "Sua marca pode\nmostrar *o que o seu\nnegócio já é.*",
+    "texto": "Responda a aplicação, leva 1 minuto. Eu retorno com os próximos passos e, se fizer sentido, marcamos uma conversa."
   }
 }

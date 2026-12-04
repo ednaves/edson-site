@@ -20,8 +20,8 @@
   --linha:rgba(var(--fg-rgb),.13);
   --fg-rgb:242,242,242;
   --bg-rgb:4,4,4;
-  --ok:var(--ok);
-  --erro:var(--erro);
+  --ok:#4cc38a;
+  --erro:#ff5c5c;
   --laranja:#fe5536;
   --laranja-2:#e8431f;
   --fonte:"DM Sans","Helvetica Neue",Arial,sans-serif;
@@ -122,6 +122,7 @@ em{font-style:normal;color:var(--cinza)}
    Carregamento
    ========================================================= */
 #carregando{position:fixed;inset:0;z-index:9999;color:var(--preto)}
+html.sem-carregar #carregando{display:none}
 .cg-paineis{position:absolute;inset:0;display:flex}
 .cg-paineis i{flex:1;background:var(--claro);margin-right:-1px;transition:transform 1.05s var(--ease-io)}
 .cg-paineis i:nth-child(2){transition-delay:.06s}
@@ -139,6 +140,9 @@ em{font-style:normal;color:var(--cinza)}
 .cg-frase{font-size:clamp(16px,1.4vw,20px);font-weight:500;line-height:1.25;max-width:16ch}
 .cg-num{font-size:clamp(96px,17vw,280px);font-weight:500;letter-spacing:-.03em;line-height:.76;font-variant-numeric:tabular-nums;margin-bottom:-.02em}
 .cg-projeto{color:rgba(var(--bg-rgb),.5)}
+/* no celular a cidade vira a sigla, para caber ao lado do logo */
+.cg-sigla{display:none}
+@media (max-width:600px){.cg-cidade{display:none}.cg-sigla{display:inline}}
 
 /* =========================================================
    Cabeçalho
@@ -151,7 +155,8 @@ em{font-style:normal;color:var(--cinza)}
 .cab.rolado{background:rgba(var(--bg-rgb),.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .cab.rolado::after{opacity:1}
 .cab.escondido{transform:translateY(-100%)}
-.cab-logo{display:block;width:clamp(128px,10.5vw,152px);justify-self:start}
+.cab-logo{display:block;width:clamp(128px,10.5vw,152px);justify-self:start;color:var(--claro);transition:color .3s}
+.cab-logo:hover{color:var(--laranja)}
 .cab-logo svg{width:100%;height:auto;overflow:visible}
 symbol{overflow:visible}
 .cab-simb{display:block;width:24px;color:var(--claro);transition:color .3s}
@@ -210,19 +215,27 @@ symbol{overflow:visible}
 .menu-movel nav a{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--linha);
   font-size:clamp(34px,9vw,52px);font-weight:500;letter-spacing:-.015em;line-height:1.05}
 .menu-movel nav a span{font-size:13px;font-weight:600;color:var(--cinza);letter-spacing:0}
-/* idioma e tema no menu do celular: rótulo à esquerda, escolha em botões grandes à direita */
-.ajustes-movel{margin-top:auto}
-.aj-linha{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--linha)}
-.aj-linha:last-child{border-bottom:1px solid var(--linha)}
-.aj-rotulo{font-size:12.5px;font-weight:300;text-transform:uppercase;letter-spacing:.09em;color:var(--cinza)}
-.seg{display:inline-flex;padding:3px;border:1px solid rgba(var(--fg-rgb),.22);border-radius:999px}
-.seg button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:112px;height:40px;padding:0 16px;border-radius:999px;
-  font-size:15px;font-weight:400;color:var(--cinza);transition:color .25s,background-color .35s var(--ease)}
-.seg button[aria-pressed="true"]{background:var(--claro);color:var(--preto)}
-.seg button:not([aria-pressed="true"]):hover{color:var(--laranja)}
-.seg svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.seg svg .ch{fill:currentColor;stroke:none}
-@media (max-width:360px){.seg button{min-width:0;padding:0 13px;font-size:14px}}
+/* idioma e tema no menu do celular: as chaves do computador, maiores e com rótulo
+   (idioma à esquerda, tema à direita com o nome escrito ao lado da chave) */
+.ajustes-movel{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-top:18px;border-top:1px solid var(--linha)}
+.aj-bloco{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.aj-bloco:last-child{align-items:flex-end}
+.aj-rotulo{font-size:12px;font-weight:300;text-transform:uppercase;letter-spacing:.09em;color:var(--cinza)}
+.aj-idiomas{display:flex;align-items:center;font-size:24px;font-weight:500;letter-spacing:-.01em}
+.aj-idiomas button{min-height:48px;padding:0 8px;color:var(--cinza);transition:color .25s}
+.aj-idiomas button:first-child{padding-left:0}
+.aj-idiomas button[aria-pressed="true"]{color:var(--claro)}
+.aj-idiomas span{font-weight:300;color:var(--cinza);opacity:.5}
+.aj-tema{display:inline-flex;align-items:center;gap:14px;min-height:48px;font-size:24px;font-weight:500;letter-spacing:-.01em;color:var(--claro)}
+.aj-tema .chave{position:relative;flex:none;width:58px;height:32px;border-radius:999px;border:1px solid rgba(var(--fg-rgb),.3)}
+.aj-tema .chave i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--claro);color:var(--preto);transition:transform .5s var(--ease),background-color .25s}
+.aj-tema[aria-checked="true"] .chave i{transform:translateX(26px)}
+.aj-tema .chave svg{position:absolute;inset:6px;width:12px;height:12px;transition:opacity .35s,transform .5s var(--ease)}
+.aj-tema .ico-lua{fill:currentColor}
+.aj-tema .ico-sol{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:0;transform:rotate(-90deg) scale(.6)}
+.aj-tema .ico-sol circle{fill:currentColor;stroke:none}
+.aj-tema[aria-checked="true"] .ico-lua{opacity:0;transform:rotate(90deg) scale(.6)}
+.aj-tema[aria-checked="true"] .ico-sol{opacity:1;transform:none}
 
 /* Botão de orçamento que acompanha a rolagem */
 .cta-flutuante{position:fixed;right:var(--margem);bottom:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;
@@ -242,6 +255,7 @@ symbol{overflow:visible}
 .cursor.on .cursor-bola{transform:scale(.15)}
 .cursor.on.e-oculto .cursor-bola{transform:scale(0)}
 .cursor.e-contraste .cursor-bola{background:var(--preto)}
+.cursor.e-marca .cursor-bola{background:var(--claro)}
 .cursor.on.e-rotulo .cursor-bola{transform:scale(1)}
 .cursor.on.apertado .cursor-bola{transform:scale(.11)}
 .cursor.on.e-rotulo.apertado .cursor-bola{transform:scale(.9)}
@@ -329,6 +343,14 @@ symbol{overflow:visible}
 .card-info{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-top:20px}
 .card-info h3{font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.01em;line-height:1.1}
 .card-tipo{display:block;margin-top:8px;font-weight:300;text-transform:uppercase;letter-spacing:.09em;font-size:12px;color:var(--cinza)}
+/* botão "Todos os projetos" embaixo do carrossel da página inicial */
+.ver-todos{display:flex;justify-content:center;margin-top:clamp(36px,4vw,56px)}
+/* páginas próprias (Projetos, Orçamento): espaço para o cabeçalho fixo e rótulo pequeno acima do título */
+.pagina-topo{padding-top:calc(var(--cab) + clamp(48px,8vh,110px))}
+.pagina-topo.orcamento{border-top:0}
+.pagina-rotulo{margin-bottom:22px;font-size:12.5px;font-weight:300;letter-spacing:.09em;color:var(--cinza)}
+.cards-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,72px) clamp(14px,1.6vw,24px)}
+@media (max-width:700px){.cards-grade{grid-template-columns:1fr}}
 .tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:46%}
 .tags li{height:28px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--linha);border-radius:999px;font-size:11.5px;color:rgba(var(--fg-rgb),.75);white-space:nowrap}
 
@@ -500,16 +522,23 @@ symbol{overflow:visible}
 /* =========================================================
    Orçamento
    ========================================================= */
-.orcamento{border-top:1px solid var(--linha)}
-.orc-grade{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,110px);align-items:start}
-.orc-esq{position:sticky;top:calc(var(--cab) + 24px)}
+/* Página de orçamento: título e "como funciona" à esquerda (presos ao rolar); a aplicação à direita, em destaque */
+.orc-grade{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,7.4fr);gap:clamp(32px,5vw,96px);align-items:start}
+.orc-esq{position:sticky;top:calc(var(--cab) + 32px);display:flex;flex-direction:column;gap:clamp(36px,4vw,56px)}
+/* as linhas seguem as quebras (Enter) do título no painel */
+.orc-cabeca{container-type:inline-size}
+.orc-titulo{max-width:none;font-size:clamp(32px,3.6vw,56px);font-size:clamp(22px,11cqi,56px)}
+html[lang="en"] .orc-titulo{font-size:clamp(20px,8.6cqi,56px)} /* a linha do meio em inglês é mais longa */
+.orc-titulo em{display:inline}
+.orc-sub{max-width:40ch;margin-top:18px;font-size:16.5px;line-height:1.55;color:var(--texto-2)}
+.orc-rotulo{display:block;margin-bottom:12px;font-size:12px;font-weight:300;text-transform:uppercase;letter-spacing:.09em;color:var(--cinza)}
 .orc-passos{border-top:1px solid var(--linha)}
-.orc-passos li{display:flex;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--linha);font-size:16px}
-.orc-passos span{font-size:12.5px;color:var(--cinza)}
-.orc-contatos{margin-top:40px}
-.orc-contatos a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;font-size:16px;border-bottom:1px solid var(--linha);transition:color .2s}
-.orc-contatos a small{color:var(--cinza)}
-.orc-contatos a:hover{color:var(--texto-2)}
+.orc-passos li{display:flex;gap:18px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--linha);font-size:15.5px}
+.orc-passos span{flex:none;width:22px;font-size:12px;color:var(--cinza)}
+.orc-passos em{font-style:normal;color:var(--cinza)}
+.orc-contatos{display:flex;flex-wrap:wrap;gap:10px}
+.orc-contatos .btn{height:46px;gap:9px;padding:0 18px 0 15px;font-size:15px}
+.orc-ico{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
 .form{display:flex;flex-direction:column;gap:32px}
 .campos-2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
@@ -534,6 +563,97 @@ symbol{overflow:visible}
 .form-aviso{font-size:14.5px;color:var(--cinza);max-width:38ch}
 .form-aviso.ok{color:var(--ok)}
 .form-aviso.erro{color:var(--erro)}
+
+/* ---------- Aplicação passo a passo (página de orçamento) ---------- */
+.apl{display:flex;flex-direction:column;min-height:min(660px,calc(100svh - var(--cab) - 80px));padding:clamp(24px,3.2vw,48px);border:1px solid rgba(var(--fg-rgb),.16);border-radius:10px;background:var(--preto-2)}
+.apl-nome{display:inline-flex;align-items:center;gap:9px;color:var(--claro)}
+.apl-nome i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:aplPulso 2.4s ease-in-out infinite}
+@keyframes aplPulso{50%{opacity:.25}}
+.apl-meta{display:inline-flex;gap:10px;font-variant-numeric:tabular-nums}
+.apl-topo{display:flex;justify-content:space-between;gap:16px;font-size:12px;font-weight:300;text-transform:uppercase;letter-spacing:.09em;color:var(--cinza)}
+.apl-conta{font-variant-numeric:tabular-nums}
+.apl-barra{height:1px;margin:14px 0 clamp(32px,5vw,56px);background:var(--linha);overflow:hidden}
+.apl-barra i{display:block;height:100%;background:var(--claro);transform-origin:left;transform:scaleX(0);transition:transform .6s var(--ease)}
+.apl-passo{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.apl-passo.entra .apl-q{animation:aplEntra .55s var(--ease) both}
+.apl-passo.entra[data-dir="-1"] .apl-q{animation-name:aplVolta}
+@keyframes aplEntra{from{opacity:0;transform:translateY(22px)}}
+@keyframes aplVolta{from{opacity:0;transform:translateY(-22px)}}
+.apl-n{display:flex;align-items:center;gap:6px;margin-bottom:14px;font-size:13px;color:var(--cinza);font-variant-numeric:tabular-nums}
+.apl-n .ico-seta{width:12px;height:12px;transform:rotate(45deg)}
+.apl-titulo{max-width:22ch;font-size:clamp(26px,2.6vw,38px);font-weight:500;letter-spacing:-.015em;line-height:1.15;text-wrap:balance}
+.apl-desc{max-width:46ch;margin-top:12px;font-size:15.5px;line-height:1.5;color:var(--texto-2,var(--cinza))}
+.apl-campo{margin-top:clamp(26px,3vw,40px)}
+.apl-input{width:100%;padding:10px 0;font:inherit;font-size:clamp(20px,1.8vw,24px);color:var(--claro);background:transparent;border:0;border-bottom:1px solid var(--linha);border-radius:0;outline:none;transition:border-color .25s}
+.apl-input:focus{border-color:var(--claro)}
+.apl-input::placeholder{color:rgba(var(--fg-rgb),.3)}
+textarea.apl-input{min-height:3.6em;line-height:1.35;resize:none}
+.com-erro .apl-input{border-color:var(--erro)}
+.apl-ops{display:flex;flex-direction:column;gap:8px;max-width:540px}
+.apl-ops.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+.apl-op{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:11px 14px;text-align:left;font-size:16px;line-height:1.3;color:rgba(var(--fg-rgb),.86);border:1px solid var(--linha);border-radius:6px;transition:background-color .2s,border-color .2s,color .2s}
+.apl-op kbd{flex:none;display:grid;place-items:center;width:24px;height:24px;font:inherit;font-size:12px;color:var(--cinza);border:1px solid var(--linha);border-radius:4px;transition:inherit}
+.apl-op:hover{color:var(--claro);border-color:rgba(var(--fg-rgb),.45)}
+.apl-op[aria-checked="true"],.apl-nota button[aria-checked="true"]{color:var(--preto);background:var(--claro);border-color:var(--claro)}
+.apl-op[aria-checked="true"] kbd{color:var(--preto);border-color:rgba(var(--bg-rgb),.3)}
+.apl-lista{max-width:540px}
+.apl-lista-botao{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:58px;padding:12px 18px;text-align:left;font-size:clamp(17px,1.5vw,19px);line-height:1.3;color:rgba(var(--fg-rgb),.42);border:1px solid rgba(var(--fg-rgb),.28);border-radius:6px;transition:border-color .2s,color .2s,border-radius .2s}
+.apl-lista-botao.cheio{color:var(--claro)}
+.apl-lista-botao:hover,.apl-lista.aberta .apl-lista-botao{border-color:rgba(var(--fg-rgb),.6)}
+.apl-lista.aberta .apl-lista-botao{border-radius:6px 6px 0 0}
+.apl-lista-botao i{flex:none;width:9px;height:9px;margin-top:-5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;color:var(--claro);transform:rotate(45deg);transition:transform .3s,margin .3s,color .2s}
+.apl-lista-botao:hover i{color:var(--laranja)}
+.apl-lista.aberta .apl-lista-botao i{margin-top:5px;transform:rotate(-135deg);color:var(--laranja)}
+.com-erro .apl-lista-botao{border-color:var(--erro)}
+.apl-lista-caixa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.7,.2,1)}
+.apl-lista-caixa>div{min-height:0;overflow:hidden}
+.apl-lista.aberta .apl-lista-caixa{grid-template-rows:1fr}
+.apl-lista-caixa ul{max-height:min(304px,46svh);overflow-y:auto;overscroll-behavior:contain;padding:6px;border:1px solid rgba(var(--fg-rgb),.6);border-top:0;border-radius:0 0 6px 6px;scrollbar-width:thin}
+.apl-lista-op{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:9px 12px;text-align:left;font-size:16px;line-height:1.3;color:rgba(var(--fg-rgb),.8);border-radius:4px;transition:background-color .15s,color .15s}
+.apl-lista-op:hover,.apl-lista-op:focus-visible{color:var(--claro);background:rgba(var(--fg-rgb),.07);outline:none}
+.apl-lista-op[aria-selected="true"]{color:var(--claro)}
+.apl-lista-op[aria-selected="true"]::after{content:"";flex:none;width:5px;height:10px;margin:-3px 4px 0 0;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.apl-lista li:last-child{margin-top:6px;padding-top:6px;border-top:1px solid var(--linha)}
+.apl-outro{margin-top:22px}
+.apl-outro[hidden]{display:none}
+.apl-nota{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:540px}
+.apl-nota button{height:58px;font-size:20px;font-weight:500;color:rgba(var(--fg-rgb),.86);border:1px solid var(--linha);border-radius:6px;transition:background-color .2s,border-color .2s,color .2s}
+.apl-nota button:hover{color:var(--claro);border-color:rgba(var(--fg-rgb),.45)}
+.apl-sem{display:inline-flex;align-items:center;height:36px;margin-top:16px;padding:0 16px;font-size:14px;color:var(--cinza);border:1px solid var(--linha);border-radius:999px;transition:background-color .2s,border-color .2s,color .2s}
+.apl-sem:hover{color:var(--claro);border-color:rgba(var(--fg-rgb),.45)}
+.apl-sem[aria-pressed="true"]{color:var(--preto);background:var(--claro);border-color:var(--claro)}
+.apl-recomecar{font:inherit;color:var(--cinza);text-transform:inherit;letter-spacing:inherit;text-decoration:underline;text-underline-offset:3px;text-align:center}
+.apl-recomecar:hover{color:var(--claro)}
+.apl-legendas{display:flex;justify-content:space-between;gap:12px;max-width:540px;margin-top:10px;font-size:13px;color:var(--cinza)}
+.apl-legendas span:nth-child(2){text-align:center}
+.apl-legendas span:last-child{text-align:right}
+.apl-pe{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.apl-voltar{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;color:var(--cinza);transition:color .2s}
+.apl-voltar:hover{color:var(--claro)}
+.apl-voltar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.apl-aviso{flex:1;font-size:14px;line-height:1.35;color:var(--erro);text-align:right}
+.apl-acoes{display:flex;align-items:center;gap:16px}
+.apl-dica{font-size:12px;color:var(--cinza);white-space:nowrap}
+.apl-fim{display:flex;flex-direction:column;align-items:flex-start}
+.apl-simb{width:44px;height:auto;margin-bottom:28px;fill:var(--claro)}
+.apl-zap{margin-top:28px}
+@media (hover:none){.apl-dica,.apl-op kbd{display:none}}
+/* celular: título → aplicação → como funciona → contato direto */
+@media (max-width:900px){
+  .orc-esq{display:contents}
+  .orc-cabeca{order:0}
+  .orc-grade .apl{order:1}
+  .orc-como{order:2}
+  .orc-direto{order:3}
+}
+@media (max-width:600px){
+  .apl{min-height:0;padding:20px 18px 18px}
+  .apl-ops.grade{grid-template-columns:1fr}
+  .apl-pe{flex-wrap:wrap}
+  .apl-aviso{order:-1;flex-basis:100%;text-align:left}
+  .apl-topo{flex-wrap:wrap}
+  .apl-recomecar{order:3;flex-basis:100%;text-align:left}
+}
 
 /* =========================================================
    Rodapé (termina com o logo grande)
@@ -630,8 +750,7 @@ symbol{overflow:visible}
   .sobre-grade{grid-template-columns:1fr}
   .sobre-foto{max-width:420px}
   .deps{--vis:2.15}
-  .orc-grade{grid-template-columns:1fr}
-  .orc-esq{position:static}
+  .orc-grade{grid-template-columns:1fr;gap:clamp(28px,6vw,44px)}
   .pj-meta{grid-template-columns:1fr 1fr}
   .pj-bloco-texto,.pj-creditos{grid-template-columns:1fr}
 }

@@ -29,7 +29,7 @@
       const cinza = k % 2 === 1;
       let miolo = trecho.split(/(\s+)/).map((w) => {
         if (!w) return '';
-        if (/^\s+$/.test(w)) return ' ';
+        if (/^\s+$/.test(w)) return /\n/.test(w) ? '<br>' : ' ';
         return modo === 'palavras' ? `<span class="p">${esc(w)}</span>` : esc(w);
       }).join('');
       html += cinza ? `<em>${miolo}</em>` : miolo;
@@ -83,6 +83,9 @@
 
   /* ---------- Cabeçalho, menu e rodapé ---------- */
   const NAV = [['Projetos', 'projetos'], ['Serviços', 'servicos'], ['Método', 'metodo'], ['Sobre', 'sobre'], ['Contato', 'orcamento']];
+  // Projetos e Orçamento têm página própria; o resto são seções da página inicial
+  const PAGINAS = { projetos: 'projetos.html', orcamento: 'orcamento.html' };
+  const linkSecao = (id, home) => (PAGINAS[id] ? raiz + PAGINAS[id] : (home ? '#' + id : raiz + 'index.html#' + id));
 
   /* ---------- Chaves de idioma (PT / EN) e de tema (escuro / claro) ----------
      aparecem no cabeçalho (computador) e dentro do menu (celular) */
@@ -99,41 +102,47 @@
         </i></button>
       </div>`;
   }
-  // menu de tela cheia do celular: idioma e tema com nome escrito, em botões grandes
+  // menu de tela cheia do celular: as mesmas chaves do computador (PT / EN e a chave de tema),
+  // maiores, com rótulo e com o nome do tema escrito ao lado, para ninguém precisar adivinhar
   function ajustesMovel() {
-    const id = I.idioma, tema = I.temaAtual();
+    const id = I.idioma, claro = I.temaAtual() === 'claro';
     return `
       <div class="ajustes-movel">
-        <div class="aj-linha">
+        <div class="aj-bloco">
           <span class="aj-rotulo">Idioma</span>
-          <div class="seg" role="group" aria-label="Idioma">
-            <button type="button" data-idioma="pt" aria-pressed="${id === 'pt'}" lang="pt-BR">Português</button><button type="button" data-idioma="en" aria-pressed="${id === 'en'}" lang="en">English</button>
+          <div class="aj-idiomas" role="group" aria-label="Idioma">
+            <button type="button" data-idioma="pt" aria-pressed="${id === 'pt'}" lang="pt-BR">PT</button><span aria-hidden="true">/</span><button type="button" data-idioma="en" aria-pressed="${id === 'en'}" lang="en">EN</button>
           </div>
         </div>
-        <div class="aj-linha">
+        <div class="aj-bloco">
           <span class="aj-rotulo">Tema</span>
-          <div class="seg" role="group" aria-label="Tema">
-            <button type="button" data-tema-op="escuro" aria-pressed="${tema === 'escuro'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ch" d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><span>Escuro</span></button><button type="button" data-tema-op="claro" aria-pressed="${tema === 'claro'}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ch" cx="12" cy="12" r="4.4"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></svg><span>Claro</span></button>
-          </div>
+          <button type="button" class="aj-tema" role="switch" aria-checked="${claro}" aria-label="Tema claro">
+            <span class="aj-tema-nome">${claro ? 'Claro' : 'Escuro'}</span>
+            <span class="chave" aria-hidden="true"><i><svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></svg></i></span>
+          </button>
         </div>
       </div>`;
   }
   function ligarAjustes() {
     document.querySelectorAll('[data-idioma]').forEach((b) => b.addEventListener('click', () => I.trocarIdioma(b.dataset.idioma)));
     const chaves = document.querySelectorAll('.chave-tema');
-    const opcoes = document.querySelectorAll('[data-tema-op]');
+    const temaMovel = document.querySelectorAll('.aj-tema');
     const marcar = () => {
-      chaves.forEach((c) => c.setAttribute('aria-checked', String(I.temaAtual() === 'claro')));
-      opcoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.temaOp === I.temaAtual())));
+      const claro = I.temaAtual() === 'claro';
+      chaves.forEach((c) => c.setAttribute('aria-checked', String(claro)));
+      temaMovel.forEach((b) => {
+        b.setAttribute('aria-checked', String(claro));
+        b.querySelector('.aj-tema-nome').textContent = t(claro ? 'Claro' : 'Escuro');
+      });
     };
-    opcoes.forEach((b) => b.addEventListener('click', () => { if (b.dataset.temaOp !== I.temaAtual()) I.trocarTema(b.dataset.temaOp); }));
     chaves.forEach((c) => c.addEventListener('click', () => { I.trocarTema(I.temaAtual() === 'claro' ? 'escuro' : 'claro'); }));
+    temaMovel.forEach((b) => b.addEventListener('click', () => { I.trocarTema(I.temaAtual() === 'claro' ? 'escuro' : 'claro'); }));
     addEventListener('tema', marcar);
   }
 
   function montarCabecalho(site) {
     const home = document.body.dataset.pagina === 'inicio';
-    const href = (id) => (home ? '#' + id : raiz + 'index.html#' + id);
+    const href = (id) => linkSecao(id, home);
     const c = site.contato || {};
     document.getElementById('topo-cabecalho').outerHTML = `
       <header class="cab" id="cab">
@@ -209,6 +218,10 @@
       ultimo = y;
     }, { passive: true });
 
+    // Página própria (Projetos, Orçamento): o link dela fica aceso no cabeçalho
+    const pagina = document.body.dataset.pagina;
+    cab.querySelectorAll('.cab-lista a').forEach((l) => l.classList.toggle('ativo', Boolean(PAGINAS[l.dataset.sec]) && l.dataset.sec === pagina));
+
     // Link ativo conforme a seção visível
     if (home) {
       const links = cab.querySelectorAll('.cab-lista a');
@@ -233,7 +246,7 @@
   function montarRodape(site) {
     const c = site.contato || {};
     const home = document.body.dataset.pagina === 'inicio';
-    const href = (id) => (home ? '#' + id : raiz + 'index.html#' + id);
+    const href = (id) => linkSecao(id, home);
     const zap = linkWhats(c.whatsapp, t('Olá, Edson! Vim pelo site.'));
     const comDepoimentos = (site.depoimentos || {}).mostrar === true || I.previa;
     const navegar = [['Projetos', 'projetos'], ['Serviços', 'servicos'], ['Método', 'metodo'], ['Sobre', 'sobre'], ['Depoimentos', 'depoimentos'], ['Dúvidas', 'faq']]
@@ -253,7 +266,7 @@
         <div class="moldura rod-topo">
           <div class="rod-chamada">
             <h3>Pronto para construir uma marca que sustenta o que promete?</h3>
-            <a class="btn principal" href="${href('orcamento')}">Solicitar orçamento <span class="seta"><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></a>
+            ${document.body.dataset.pagina === 'orcamento' ? '' : `<a class="btn principal" href="${href('orcamento')}">Solicitar orçamento <span class="seta"><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></a>`}
           </div>
           <div class="rod-cols">
             <div class="rod-col"><small class="meta">Navegar</small>${navegar.map(([t, id]) => `<a href="${href(id)}">${t}</a>`).join('')}</div>
@@ -275,8 +288,9 @@
   const reduzirMov = matchMedia('(prefers-reduced-motion: reduce)');
   const curva = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   let rolando = 0;
-  function rolarAte(alvoY) {
-    const max = document.documentElement.scrollHeight - innerHeight;
+  function rolarAte(alvoY, extra = 0) {
+    // extra: quanto a página ainda vai crescer (um item abrindo), para não parar antes do fim
+    const max = document.documentElement.scrollHeight - innerHeight + extra;
     const destino = Math.max(0, Math.min(max, alvoY));
     const inicio = scrollY, dist = destino - inicio;
     cancelAnimationFrame(rolando);
@@ -309,6 +323,23 @@
     rolarAte(topo ? 0 : alvo.getBoundingClientRect().top + scrollY);
     if (!topo) history.replaceState(null, '', u.hash);
   });
+
+  /* ---------- Acordeão: ao abrir um item, rola só o necessário para ele aparecer inteiro ----------
+     item: o bloco todo · corpo: a parte que abre (grid 0fr → 1fr, com um filho que tem o conteúdo)
+     encolheAcima: quanto os itens que estão fechando acima vão encolher (o item sobe junto)
+     Calcula o tamanho final na hora do clique e rola junto com a abertura. */
+  function mostrarAberto(item, corpo, encolheAcima = 0) {
+    const r = item.getBoundingClientRect();
+    const cresce = Math.max(0, corpo.firstElementChild.scrollHeight - corpo.getBoundingClientRect().height);
+    const topo = r.top - encolheAcima, base = r.bottom - encolheAcima + cresce;
+    const cab = document.getElementById('cab');
+    const livreTopo = (cab ? cab.offsetHeight : 72) + 16;
+    const livreBaixo = innerHeight - (innerWidth <= 700 ? 84 : 92); // o botão flutuante fica no pé da tela
+    let dy = 0;
+    if (base > livreBaixo) dy = base - livreBaixo;           // falta ver o fim: sobe o necessário
+    if (topo - dy < livreTopo) dy = topo - livreTopo;          // maior que a tela: o começo fica logo abaixo do cabeçalho
+    if (Math.abs(dy) > 4) rolarAte(scrollY + dy, cresce);
+  }
 
   /* ---------- Revelar ao rolar ---------- */
   function observarRevelar(escopo = document) {
@@ -363,7 +394,8 @@
       if (rot) mudar('rotulo', rot.dataset.cursor);
       else if (t && t.closest('input, textarea, select')) mudar('oculto');
       // sobre algo que fica laranja (botões), a bolinha troca de cor para não sumir
-      else if (t && t.closest('.btn:not(:disabled), .cta-flutuante, .cab-simb')) mudar('contraste');
+      else if (t && t.closest('.cab-logo, .cab-simb')) mudar('marca'); // nome e símbolo laranja: bolinha na cor do texto (branca no escuro, preta no claro)
+      else if (t && t.closest('.btn:not(:disabled), .cta-flutuante')) mudar('contraste');
       else mudar('');
     }, { passive: true });
     document.documentElement.addEventListener('mouseleave', () => c.classList.remove('on'));
@@ -383,6 +415,86 @@
     let ultimoBotao = null;
   }
   iniciarCursor();
+
+  /* ---------- Cards dos projetos (início e página de projetos) ---------- */
+  const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const VIMEO = 'https://player.vimeo.com';
+  const vimeoUrl = (id) => `${VIMEO}/video/${id}?background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1&quality=720p`;
+  function cardProjeto(p) {
+    const id = String(p.video_vimeo || '').replace(/\D/g, '');
+    const mp4 = /\.(mp4|webm)$/i.test(p.video_card || '') ? url(p.video_card) : '';
+    return `
+    <a class="card" data-cursor="Ver projeto" href="${raiz}projeto.html?p=${encodeURIComponent(p.slug)}">
+      <div class="card-midia"${id && !mp4 ? ` data-vimeo="${id}"` : ''}>
+        <img src="${esc(url(p.capa))}" alt="${esc(p.nome)}" loading="lazy" decoding="async">
+        ${mp4 ? `<video src="${esc(mp4)}" muted loop playsinline autoplay preload="metadata"></video>` : ''}
+        <span class="card-ver">Ver projeto <span class="seta"><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></span>
+      </div>
+      <div class="card-info">
+        <div><h3>${esc(p.nome)}</h3>${p.tipo ? `<small class="card-tipo">${esc(p.tipo)}</small>` : ''}</div>
+        <ul class="tags">${(p.servicos || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+      </div>
+    </a>`;
+  }
+  // lugar reservado para os próximos (quantidade em "projetos.em_breve" no painel; 0 = nenhum)
+  function emBreve(n) {
+    return Array.from({ length: Math.max(0, Math.min(6, n)) }, () => `
+    <div class="card card-breve">
+      <div class="card-midia">
+        <span class="breve-selo">Em breve</span>
+        <svg viewBox="0 0 507 422" aria-hidden="true" vector-effect="non-scaling-stroke"><use href="#simbolo"/></svg>
+      </div>
+      <div class="card-info"><div><h3>Próximo projeto</h3><small class="card-tipo">Em construção</small></div></div>
+    </div>`).join('');
+  }
+  /* Motion dos cards:
+     · o vídeo do Vimeo só entra quando o card aparece na tela, e só aparece quando o player avisa
+       que está tocando (se o Vimeo falhar, a capa continua)
+     · vigia: o celular (e o navegador, com a aba no fundo) pausa vídeos sozinho e nem sempre volta.
+       A cada 2 s, todo card visível cujo vídeo parou de avançar recebe "tocar" de novo. */
+  function videosCards(caixa) {
+    const visiveis = new Set();
+    const ultimoSinal = new WeakMap(); // iframe → quando o player avisou que estava tocando
+    const tocar = (m) => {
+      const v = m.querySelector('video');
+      if (v && v.paused) v.play().catch(() => {});
+      const f = m.querySelector('iframe');
+      if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ method: 'play' }), VIMEO);
+    };
+    const obs = new IntersectionObserver((ents) => ents.forEach((en) => {
+      const m = en.target;
+      if (!en.isIntersecting) { visiveis.delete(m); return; }
+      visiveis.add(m);
+      if (!semMovimento && m.dataset.vimeo && !m.querySelector('iframe')) {
+        const f = document.createElement('iframe');
+        f.src = vimeoUrl(m.dataset.vimeo); f.title = ''; f.tabIndex = -1;
+        f.allow = 'autoplay; fullscreen; picture-in-picture';
+        m.insertBefore(f, m.querySelector('.card-ver'));
+      } else tocar(m);
+    }), { rootMargin: '200px 0px' });
+    caixa.querySelectorAll('.card-midia').forEach((m) => obs.observe(m));
+    if (semMovimento) return;
+    addEventListener('message', (e) => {
+      if (e.origin !== VIMEO) return;
+      let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+      const f = [...caixa.querySelectorAll('iframe')].find((x) => x.contentWindow === e.source);
+      if (!f || !d) return;
+      if (d.event === 'ready') f.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'playProgress' }), VIMEO);
+      if (d.event === 'playProgress') { ultimoSinal.set(f, performance.now()); f.parentElement.classList.add('tocando'); }
+    });
+    setInterval(() => {
+      if (document.hidden) return;
+      const agora = performance.now();
+      visiveis.forEach((m) => {
+        const f = m.querySelector('iframe'), v = m.querySelector('video');
+        if ((f && agora - (ultimoSinal.get(f) || 0) > 3000) || (v && v.paused)) tocar(m);
+      });
+    }, 2000);
+    const retomar = () => { if (!document.hidden) visiveis.forEach(tocar); };
+    document.addEventListener('visibilitychange', retomar);
+    addEventListener('pageshow', retomar);
+    addEventListener('focus', retomar);
+  }
 
   /* ---------- Início comum ---------- */
   async function iniciar() {
@@ -419,5 +531,5 @@
   // texto fixo que já está na página (tela de carregamento etc.)
   I.traduzir(document);
 
-  window.EN = { t, traduzir: I.traduzir, idioma: I.idioma, esc, url, titulo, cidade, paragrafos, preencher, linkWhats, soDigitos, observarRevelar, iniciar, pegar, relogio, rolarAte };
+  window.EN = { t, traduzir: I.traduzir, idioma: I.idioma, esc, url, titulo, cidade, paragrafos, preencher, linkWhats, soDigitos, observarRevelar, iniciar, pegar, relogio, rolarAte, mostrarAberto, cardProjeto, emBreve, videosCards };
 })();
