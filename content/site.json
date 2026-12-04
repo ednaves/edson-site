@@ -195,12 +195,16 @@
     ]
   },
   "faq": {
-    "titulo": "Dúvidas frequentes",
+    "titulo": "Dúvidas *frequentes*",
     "texto": "Etapas, investimento e o que você recebe no final. Se a sua dúvida não estiver aqui, me chame.",
     "itens": [
       {
-        "pergunta": "Como o projeto é dividido?",
-        "resposta": "Em três etapas: Imersão (3 encontros), Diagnóstico (1 encontro) e Expressão (3 encontros: alinhamento inicial, apresentação final e entrega). O cronograma é combinado na proposta, de acordo com o escopo e o momento da sua marca."
+        "pergunta": "Ainda estou crescendo. É hora de investir em marca?",
+        "resposta": "Sim, e costuma ser o melhor momento. Com a marca alinhada ao que o negócio já entrega, cada novo cliente chega entendendo o seu valor, e o crescimento fica mais fácil de sustentar. Começar agora também evita refazer tudo depois, quando a empresa estiver maior e a mudança custar mais."
+      },
+      {
+        "pergunta": "Quanto tempo leva um projeto?",
+        "resposta": "Depende do escopo e do momento da marca. O projeto completo passa por três etapas: Imersão (3 encontros), Diagnóstico (1 encontro) e Expressão (3 encontros: alinhamento inicial, apresentação final e entrega). O cronograma é combinado na proposta, antes de começar."
       },
       {
         "pergunta": "Preciso contratar o projeto completo?",

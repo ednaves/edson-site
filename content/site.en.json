@@ -148,12 +148,16 @@
     "texto": "People who went through the process share how it went."
   },
   "faq": {
-    "titulo": "Frequently asked questions",
+    "titulo": "Frequently asked *questions*",
     "texto": "Steps, investment and what you get at the end. If your question isn't here, reach out.",
     "itens": [
       {
-        "pergunta": "How is the project structured?",
-        "resposta": "In three steps: Immersion (3 meetings), Diagnosis (1 meeting) and Expression (3 meetings: initial alignment, final presentation and delivery). The schedule is agreed in the proposal, based on the scope and where your brand stands."
+        "pergunta": "We're still growing. Is it the right time to invest in a brand?",
+        "resposta": "Yes, and it is often the best time. When the brand matches what the business already delivers, every new customer arrives understanding its value, and growth becomes easier to sustain. Starting now also saves you from redoing everything later, when the company is bigger and change costs more."
+      },
+      {
+        "pergunta": "How long does a project take?",
+        "resposta": "It depends on the scope and where your brand stands. The full project goes through three steps: Immersion (3 meetings), Diagnosis (1 meeting) and Expression (3 meetings: initial alignment, final presentation and delivery). The schedule is agreed in the proposal, before we start."
       },
       {
         "pergunta": "Do I need to hire the full project?",
