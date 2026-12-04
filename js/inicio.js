@@ -123,11 +123,10 @@
   document.querySelector('.sobre-links').innerHTML = links.map(([t, v]) => `<a class="link-seta" href="${esc(v)}" target="_blank" rel="noopener">${t} <span><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></a>`).join('');
 
   /* ---------- Depoimentos ---------- */
-  // no ar, só aparecem com "Mostrar no site" ligado no painel (os atuais são fictícios);
-  // no computador (localhost) aparecem sempre, para conferir o layout
+  // para o público, só aparecem com "Mostrar no site" ligado no painel (os atuais são de exemplo);
+  // no computador e no link de prévia da equipe (?previa=1) aparecem sempre
   const deps = (site.depoimentos || {}).itens || [];
-  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  if (!deps.length || ((site.depoimentos || {}).mostrar !== true && !local)) document.getElementById('depoimentos').remove();
+  if (!deps.length || ((site.depoimentos || {}).mostrar !== true && !window.EN_I18N.previa)) document.getElementById('depoimentos').remove();
   else {
     const iniciais = (n) => String(n || '').split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
     const trilho = document.querySelector('.deps');

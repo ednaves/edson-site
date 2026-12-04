@@ -216,7 +216,7 @@
     const home = document.body.dataset.pagina === 'inicio';
     const href = (id) => (home ? '#' + id : raiz + 'index.html#' + id);
     const zap = linkWhats(c.whatsapp, t('Olá, Edson! Vim pelo site.'));
-    const comDepoimentos = (site.depoimentos || {}).mostrar === true;
+    const comDepoimentos = (site.depoimentos || {}).mostrar === true || I.previa;
     const navegar = [['Projetos', 'projetos'], ['Serviços', 'servicos'], ['Método', 'metodo'], ['Sobre', 'sobre'], ['Depoimentos', 'depoimentos'], ['Dúvidas', 'faq']]
       .filter(([, id]) => id !== 'depoimentos' || comDepoimentos);
     const contato = [
