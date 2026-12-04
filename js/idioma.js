@@ -1,7 +1,8 @@
 /* Edson Naves © — idioma (PT / EN) e tema (escuro / claro)
    Carregado no <head> para a página já abrir no idioma e no tema certos.
    · idioma: ?lang=en|pt no endereço > escolha salva > idioma do navegador (pt → PT, outros → EN)
-   · tema: escolha salva > escuro (o padrão do site)
+   · tema: pelo relógio do aparelho (claro das 6h às 18h, escuro das 18h às 6h);
+     se a pessoa usar a chave, a escolha vale até a próxima virada (6h ou 18h)
    · o texto fixo das páginas (HTML e JS) é traduzido por este dicionário;
      o conteúdo editável vem de content/site.en.json e content/projetos.en.json */
 (function () {
@@ -17,19 +18,39 @@
     const m = document.querySelector('meta[name="theme-color"]');
     if (m) m.content = COR_TEMA[tema === 'claro' ? 'claro' : 'escuro'];
   }
-  aplicarTema(lerSalvo('en-tema'));
+  const DIA = [6, 18]; // claro das 6h às 18h
+  const temaDaHora = (d = new Date()) => (d.getHours() >= DIA[0] && d.getHours() < DIA[1] ? 'claro' : 'escuro');
+  function proximaVirada(d = new Date()) {
+    const v = new Date(d); v.setMinutes(0, 0, 0);
+    const h = d.getHours();
+    if (h < DIA[0]) v.setHours(DIA[0]); else if (h < DIA[1]) v.setHours(DIA[1]); else { v.setDate(v.getDate() + 1); v.setHours(DIA[0]); }
+    return v.getTime();
+  }
+  // escolha feita na chave: vale até a próxima virada de dia/noite
+  function temaEscolhido() {
+    const t = lerSalvo('en-tema'), ate = Number(lerSalvo('en-tema-ate'));
+    return (t === 'claro' || t === 'escuro') && ate > Date.now() ? t : null;
+  }
+  aplicarTema(temaEscolhido() || temaDaHora());
 
   /* ---------- Tela de carregamento: só na primeira página que a pessoa abre na visita ---------- */
   try { if (sessionStorage.getItem('en-visto') === '1') raiz.classList.add('sem-carregar'); } catch (e) { /* modo privado */ }
   const temaAtual = () => (raiz.dataset.tema === 'claro' ? 'claro' : 'escuro');
-  function trocarTema(tema) {
+  function trocarTema(tema, salvar = true) {
     raiz.classList.add('trocando-tema');
     aplicarTema(tema);
-    guardar('en-tema', tema);
+    if (salvar) { guardar('en-tema', tema); guardar('en-tema-ate', String(proximaVirada())); }
     dispatchEvent(new Event('tema'));
     clearTimeout(trocarTema.t);
     trocarTema.t = setTimeout(() => raiz.classList.remove('trocando-tema'), 520);
   }
+  // com a página aberta: na virada do horário (ou ao voltar para a aba), troca sozinho
+  function conferirHora() {
+    const certo = temaEscolhido() || temaDaHora();
+    if (certo !== temaAtual()) trocarTema(certo, false);
+  }
+  setInterval(conferirHora, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) conferirHora(); });
 
   /* ---------- Idioma ---------- */
   const doEndereco = new URLSearchParams(location.search).get('lang');
