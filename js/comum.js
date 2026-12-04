@@ -93,7 +93,10 @@
         <div class="idiomas" role="group" aria-label="Idioma">
           <button type="button" data-idioma="pt" aria-pressed="${id === 'pt'}" lang="pt-BR">PT</button><span aria-hidden="true">/</span><button type="button" data-idioma="en" aria-pressed="${id === 'en'}" lang="en">EN</button>
         </div>
-        <button type="button" class="chave-tema" role="switch" aria-checked="${I.temaAtual() === 'claro'}" aria-label="Tema claro" title="Tema claro"><i></i></button>
+        <button type="button" class="chave-tema" role="switch" aria-checked="${I.temaAtual() === 'claro'}" aria-label="Tema claro" title="Tema claro"><i>
+          <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+          <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></svg>
+        </i></button>
       </div>`;
   }
   function ligarAjustes() {
@@ -117,11 +120,13 @@
           <svg viewBox="0 0 507 422" fill="currentColor" aria-hidden="true"><use href="#simbolo"/></svg>
         </a>
         <div class="cab-dir">
-          <nav class="cab-nav" aria-label="Principal">
-            ${NAV.map(([n, id]) => `<a href="${href(id)}" data-sec="${id}">${n}</a>`).join('')}
-          </nav>
           ${ajustes()}
-          <button class="cab-menu" type="button" aria-expanded="false" aria-controls="menu-movel">Menu</button>
+          <div class="cab-menu-caixa">
+            <button class="cab-menu" type="button" aria-expanded="false" aria-controls="cab-lista"><span class="cab-menu-ico" aria-hidden="true"><i></i><i></i></span><span class="cab-menu-txt">Menu</span></button>
+            <nav class="cab-lista" id="cab-lista" aria-label="Principal">
+              ${NAV.map(([n, id], k) => `<a href="${href(id)}" data-sec="${id}" style="--k:${k}">${n}<span>0${k + 1}</span></a>`).join('')}
+            </nav>
+          </div>
         </div>
       </header>
       <div class="menu-movel" id="menu-movel">
@@ -138,17 +143,41 @@
 
     const cab = document.getElementById('cab');
     const botao = cab.querySelector('.cab-menu');
-    const fechar = () => { document.body.classList.remove('menu-aberto'); botao.setAttribute('aria-expanded', 'false'); botao.textContent = 'Menu'; };
+    const txt = botao.querySelector('.cab-menu-txt');
+    const caixa = cab.querySelector('.cab-menu-caixa');
+    // computador: lista que abre ao passar o mouse ou clicar · celular: menu de tela cheia
+    const telaCheia = matchMedia('(max-width:900px)');
+    const comMouse = matchMedia('(hover:hover) and (pointer:fine)');
+    const estado = (aberto) => {
+      botao.setAttribute('aria-expanded', String(aberto));
+      botao.setAttribute('aria-controls', telaCheia.matches ? 'menu-movel' : 'cab-lista');
+      botao.classList.toggle('aberto', aberto);
+      txt.textContent = aberto && telaCheia.matches ? t('Fechar') : 'Menu';
+    };
+    let espera = 0;
+    const abrirLista = () => { clearTimeout(espera); caixa.classList.add('aberta'); estado(true); };
+    const fecharLista = (logo) => {
+      clearTimeout(espera);
+      espera = setTimeout(() => { caixa.classList.remove('aberta'); estado(false); }, logo ? 0 : 220);
+    };
+    const fechar = () => { document.body.classList.remove('menu-aberto'); fecharLista(true); };
     ligarAjustes();
     botao.addEventListener('click', () => {
-      const abre = !document.body.classList.contains('menu-aberto');
-      document.body.classList.toggle('menu-aberto', abre);
-      cab.classList.remove('escondido');
-      botao.setAttribute('aria-expanded', String(abre));
-      botao.textContent = abre ? t('Fechar') : 'Menu';
+      if (telaCheia.matches) {
+        const abre = !document.body.classList.contains('menu-aberto');
+        document.body.classList.toggle('menu-aberto', abre);
+        cab.classList.remove('escondido');
+        estado(abre);
+      } else if (caixa.classList.contains('aberta') && !comMouse.matches) fecharLista(true);
+      else abrirLista();
     });
-    document.querySelectorAll('#menu-movel a').forEach((a) => a.addEventListener('click', fechar));
-    addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
+    caixa.addEventListener('mouseenter', () => { if (comMouse.matches && !telaCheia.matches) abrirLista(); });
+    caixa.addEventListener('mouseleave', () => { if (comMouse.matches && !telaCheia.matches) fecharLista(); });
+    caixa.addEventListener('focusout', (e) => { if (!caixa.contains(e.relatedTarget)) fecharLista(true); });
+    document.addEventListener('pointerdown', (e) => { if (!caixa.contains(e.target)) fecharLista(true); });
+    telaCheia.addEventListener('change', fechar);
+    document.querySelectorAll('#menu-movel a, #cab-lista a').forEach((a) => a.addEventListener('click', fechar));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') { fechar(); } });
 
     // Esconde ao rolar para baixo, mostra ao subir
     let ultimo = scrollY;
@@ -156,14 +185,14 @@
       const y = scrollY;
       if (document.body.classList.contains('menu-aberto')) return;
       cab.classList.toggle('rolado', y > 40);
-      if (y > 300 && y > ultimo + 4) cab.classList.add('escondido');
+      if (y > 300 && y > ultimo + 4) { cab.classList.add('escondido'); fecharLista(true); }
       else if (y < ultimo - 4 || y < 300) cab.classList.remove('escondido');
       ultimo = y;
     }, { passive: true });
 
     // Link ativo conforme a seção visível
     if (home) {
-      const links = cab.querySelectorAll('.cab-nav a');
+      const links = cab.querySelectorAll('.cab-lista a');
       const obs = new IntersectionObserver((ents) => {
         ents.forEach((en) => {
           if (!en.isIntersecting) return;

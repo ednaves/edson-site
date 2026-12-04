@@ -122,19 +122,23 @@
   document.querySelector('.sobre-links').innerHTML = links.map(([t, v]) => `<a class="link-seta" href="${esc(v)}" target="_blank" rel="noopener">${t} <span><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></a>`).join('');
 
   /* ---------- Depoimentos ---------- */
-  // só aparecem quando "Mostrar no site" estiver ligado no painel (os atuais são fictícios)
+  // no ar, só aparecem com "Mostrar no site" ligado no painel (os atuais são fictícios);
+  // no computador (localhost) aparecem sempre, para conferir o layout
   const deps = (site.depoimentos || {}).itens || [];
-  if (!deps.length || (site.depoimentos || {}).mostrar !== true) document.getElementById('depoimentos').remove();
+  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  if (!deps.length || ((site.depoimentos || {}).mostrar !== true && !local)) document.getElementById('depoimentos').remove();
   else {
     const iniciais = (n) => String(n || '').split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
-    document.querySelector('.deps').innerHTML = deps.map((d, k) => `
-      <figure class="dep revelar" style="transition-delay:${k * 90}ms">
+    const trilho = document.querySelector('.deps');
+    trilho.innerHTML = deps.map((d) => `
+      <figure class="dep">
         <blockquote>“${esc(d.texto)}”</blockquote>
         <figcaption class="dep-autor">
-          <span class="dep-av">${d.foto ? `<img src="${esc(url(d.foto))}" alt="">` : esc(iniciais(d.nome))}</span>
+          <span class="dep-av">${d.foto ? `<img src="${esc(url(d.foto))}" alt="" draggable="false">` : esc(iniciais(d.nome))}</span>
           <span><b>${esc(d.nome)}</b><small>${esc(d.cargo || '')}</small></span>
         </figcaption>
       </figure>`).join('');
+    carrossel(trilho);
   }
 
   /* ---------- FAQ ---------- */
@@ -321,3 +325,79 @@
     if (location.hash) { const alvo = document.querySelector(location.hash); if (alvo) setTimeout(() => alvo.scrollIntoView(), 50); }
   });
 })();
+
+/* ---------- Carrossel dos depoimentos ----------
+   · rola de lado com encaixe por card (scroll-snap)
+   · mouse: segura e arrasta, com embalo ao soltar · dedo: rolagem nativa
+   · setas e teclado (← →) andam um card · a linha mostra o trecho visível */
+function carrossel(trilho) {
+  const caixa = trilho.closest('.deps-caixa');
+  const barra = caixa.querySelector('.deps-barra i');
+  const setas = caixa.querySelectorAll('.deps-seta');
+  const cards = () => [...trilho.children];
+  const passo = () => { const c = cards(); return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : trilho.clientWidth; };
+  const maxX = () => trilho.scrollWidth - trilho.clientWidth;
+
+  function atualizar() {
+    const max = maxX();
+    caixa.classList.toggle('sem-rolagem', max <= 2);
+    const tam = trilho.clientWidth / trilho.scrollWidth;
+    const pos = max > 0 ? trilho.scrollLeft / max : 0;
+    barra.style.setProperty('--tam', `${tam * 100}%`);
+    barra.style.setProperty('--pos', `${pos * (1 - tam) / tam * 100}%`);
+    setas[0].disabled = trilho.scrollLeft <= 2;
+    setas[1].disabled = trilho.scrollLeft >= max - 2;
+  }
+  // vai até o card mais perto de x (respeitando os limites)
+  const irPara = (x) => {
+    const p = passo();
+    trilho.scrollTo({ left: Math.max(0, Math.min(maxX(), Math.round(x / p) * p)) });
+  };
+  setas.forEach((b) => b.addEventListener('click', () => irPara(trilho.scrollLeft + passo() * Number(b.dataset.dir))));
+  trilho.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    irPara(trilho.scrollLeft + passo() * (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  trilho.addEventListener('scroll', atualizar, { passive: true });
+  addEventListener('resize', atualizar);
+  cards().forEach((c) => c.querySelectorAll('img').forEach((i) => i.addEventListener('load', atualizar)));
+
+  // arrastar com o mouse
+  let x0 = 0, s0 = 0, ultX = 0, ultT = 0, vel = 0, ativo = false, moveu = false;
+  trilho.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || maxX() <= 2) return;
+    ativo = true; moveu = false;
+    x0 = ultX = e.clientX; s0 = trilho.scrollLeft; ultT = performance.now(); vel = 0;
+  });
+  addEventListener('pointermove', (e) => {
+    if (!ativo) return;
+    const dx = e.clientX - x0;
+    if (!moveu) {
+      if (Math.abs(dx) < 4) return;
+      moveu = true; trilho.classList.add('arrastando');
+      try { trilho.setPointerCapture(e.pointerId); } catch (er) { /* ok */ }
+    }
+    const t = performance.now(), dt = Math.max(1, t - ultT);
+    vel = vel * 0.6 + ((e.clientX - ultX) / dt) * 0.4; // px por ms, suavizado
+    ultX = e.clientX; ultT = t;
+    trilho.scrollLeft = s0 - dx;
+  });
+  const soltar = () => {
+    if (!ativo) return;
+    ativo = false;
+    if (!moveu) return;
+    const parado = performance.now() - ultT > 90; // segurou parado: sem embalo
+    const embalo = parado ? 0 : Math.max(-1.6, Math.min(1.6, vel)) * 260;
+    const alvo = trilho.scrollLeft - embalo;
+    trilho.classList.remove('arrastando');
+    irPara(alvo);
+  };
+  addEventListener('pointerup', soltar);
+  addEventListener('pointercancel', soltar);
+  // não deixa o arraste virar clique nem arrastar a imagem
+  trilho.addEventListener('click', (e) => { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
+  trilho.addEventListener('dragstart', (e) => e.preventDefault());
+
+  atualizar();
+}

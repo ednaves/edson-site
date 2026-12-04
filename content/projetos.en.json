@@ -7,6 +7,7 @@
       "servicos": [
         "Branding",
         "Visual identity",
+        "Naming",
         "Type design"
       ],
       "resumo": "A production company that makes the process of architecture studios visible, everything that happens between concept and delivery.",
@@ -26,11 +27,26 @@
         }
       ],
       "creditos": [
-        { "funcao": "Brand strategy", "nome": "Gabriel Pio" },
-        { "funcao": "Creative direction", "nome": "Gabriel Pio" },
-        { "funcao": "Design", "nome": "Edson Naves, Gabriel Pio" },
-        { "funcao": "Type design", "nome": "Gabriel Mesoma, Edson Naves" },
-        { "funcao": "Motion", "nome": "Mauricio 7F" }
+        {
+          "funcao": "Brand strategy",
+          "nome": "Gabriel Pio"
+        },
+        {
+          "funcao": "Creative direction",
+          "nome": "Gabriel Pio"
+        },
+        {
+          "funcao": "Design",
+          "nome": "Edson Naves, Gabriel Pio"
+        },
+        {
+          "funcao": "Type design",
+          "nome": "Gabriel Mesoma, Edson Naves"
+        },
+        {
+          "funcao": "Motion",
+          "nome": "Mauricio 7F"
+        }
       ]
     },
     {
@@ -39,8 +55,9 @@
       "local": "Belo Horizonte, Brazil",
       "servicos": [
         "Branding",
-        "Naming",
-        "Visual identity"
+        "Visual identity",
+        "Verbal identity",
+        "Naming"
       ],
       "resumo": "A seafood bistro where Portuguese tradition meets French refinement, with no hierarchy between the two cultures.",
       "frase": "Portuguese soul, French touch.",
@@ -59,10 +76,22 @@
         }
       ],
       "creditos": [
-        { "funcao": "Research and strategy", "nome": "Edson Naves" },
-        { "funcao": "Naming", "nome": "Edson Naves" },
-        { "funcao": "Creative direction", "nome": "Edson Naves" },
-        { "funcao": "Motion", "nome": "Mauricio 7F" }
+        {
+          "funcao": "Research and strategy",
+          "nome": "Edson Naves"
+        },
+        {
+          "funcao": "Naming",
+          "nome": "Edson Naves"
+        },
+        {
+          "funcao": "Creative direction",
+          "nome": "Edson Naves"
+        },
+        {
+          "funcao": "Motion",
+          "nome": "Mauricio 7F"
+        }
       ]
     }
   ]

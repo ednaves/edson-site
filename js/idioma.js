@@ -87,6 +87,10 @@
     'Etapa': 'Step',
     'Formato ·': 'Format ·',
     'Ficou alguma dúvida?': 'Still have a question?',
+    'Arraste para ver mais': 'Drag to see more',
+    'Depoimento anterior': 'Previous testimonial',
+    'Próximo depoimento': 'Next testimonial',
+    'carrossel': 'carousel',
     'Fazer uma pergunta': 'Ask a question',
     // orçamento
     'Você envia o formulário': 'You send the form',
@@ -163,7 +167,7 @@
   };
 
   // traduz o texto fixo de um trecho da página (texto e atributos visíveis)
-  const ATRIBUTOS = ['placeholder', 'aria-label', 'alt', 'title', 'data-cursor'];
+  const ATRIBUTOS = ['placeholder', 'aria-label', 'aria-roledescription', 'alt', 'title', 'data-cursor'];
   function traduzir(escopo = document) {
     if (idioma !== 'en') return;
     if (escopo === document) {
@@ -179,7 +183,7 @@
       const novo = t(n.nodeValue);
       if (novo !== n.nodeValue) n.nodeValue = novo;
     }
-    raizNo.querySelectorAll('[placeholder],[aria-label],[alt],[title],[data-cursor],input[type=checkbox],input[type=radio]').forEach((el) => {
+    raizNo.querySelectorAll('[placeholder],[aria-label],[aria-roledescription],[alt],[title],[data-cursor],input[type=checkbox],input[type=radio]').forEach((el) => {
       ATRIBUTOS.forEach((a) => { if (el.hasAttribute(a)) el.setAttribute(a, t(el.getAttribute(a))); });
       if (el.type === 'checkbox' || el.type === 'radio') el.value = t(el.value);
     });

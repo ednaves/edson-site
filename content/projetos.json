@@ -9,6 +9,7 @@
       "servicos": [
         "Branding",
         "Identidade visual",
+        "Naming",
         "Type design"
       ],
       "resumo": "Uma produtora que torna visível o processo dos estúdios de arquitetura, aquilo que acontece entre o conceito e a entrega.",
@@ -163,8 +164,9 @@
       "ano": "2025",
       "servicos": [
         "Branding",
-        "Naming",
-        "Identidade visual"
+        "Identidade visual",
+        "Identidade verbal",
+        "Naming"
       ],
       "resumo": "Um bistrô de frutos do mar onde a tradição portuguesa conversa com o refinamento francês, sem hierarquia entre as duas culturas.",
       "frase": "Alma portuguesa, toque francês.",

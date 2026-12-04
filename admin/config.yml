@@ -178,7 +178,7 @@ collections:
                 label_singular: Depoimento
                 widget: list
                 required: false
-                hint: "Os 3 depoimentos atuais são FICTÍCIOS (pessoas e fotos inventadas): troque pelos reais antes de publicar. Sem nenhum depoimento, a seção some do site."
+                hint: "Os depoimentos atuais são FICTÍCIOS (pessoas e fotos inventadas): troque pelos reais antes de ligar 'Mostrar no site'. Pode adicionar quantos quiser: eles entram no carrossel, que se arrasta de lado. Sem nenhum depoimento, a seção some do site."
                 summary: "{{fields.nome}}"
                 fields:
                   - { name: texto, label: Depoimento, widget: text }

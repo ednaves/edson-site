@@ -152,7 +152,7 @@
         "nome": "Expressão",
         "frase": "Da estratégia à forma.",
         "texto": "Traduzo o posicionamento em identidade verbal e visual. A marca ganha voz e aparência.",
-        "formato": "1 alinhamento + apresentação final"
+        "formato": "3 encontros"
       }
     ]
   },
@@ -184,6 +184,12 @@
         "nome": "Juliana Prado",
         "cargo": "Diretora, escritório de arquitetura",
         "foto": "assets/depoimentos/juliana.jpg"
+      },
+      {
+        "texto": "A empresa cresceu e a marca ficou para trás. Depois do projeto, o cliente novo chega entendendo por que o nosso café custa o que custa, e a conversa de preço quase sumiu.",
+        "nome": "Lucas Ferreira",
+        "cargo": "Sócio, torrefação de café especial",
+        "foto": ""
       }
     ]
   },
@@ -193,7 +199,7 @@
     "itens": [
       {
         "pergunta": "Como o projeto é dividido?",
-        "resposta": "Em três etapas: Imersão (3 encontros), Diagnóstico (1 encontro) e Expressão (1 alinhamento e a apresentação final). O cronograma é combinado na proposta, de acordo com o escopo e o momento da sua marca."
+        "resposta": "Em três etapas: Imersão (3 encontros), Diagnóstico (1 encontro) e Expressão (3 encontros: alinhamento inicial, apresentação final e entrega). O cronograma é combinado na proposta, de acordo com o escopo e o momento da sua marca."
       },
       {
         "pergunta": "Preciso contratar o projeto completo?",
