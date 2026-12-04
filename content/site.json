@@ -164,7 +164,7 @@
     "texto": "Sou Edson Naves, estrategista de marca e publicitário, formado em Publicidade e Propaganda. Trabalho com negócios que entregam mais do que conseguem mostrar: quem conhece indica, quem não conhece acha caro. O meu trabalho é fechar essa distância.\n\nAntes de desenhar qualquer coisa, entendo o negócio por dentro: o que ele faz de melhor, para quem e contra quem disputa atenção. Depois transformo isso em posicionamento, identidade verbal e identidade visual, para que o cliente perceba o valor antes mesmo de você explicar."
   },
   "depoimentos": {
-    "mostrar": false,
+    "mostrar": true,
     "titulo": "Marcas que ganharam fundamento. *Clientes que recomendam.*",
     "texto": "Quem passou pelo processo conta como foi.",
     "itens": [
