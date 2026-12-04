@@ -137,7 +137,6 @@
         <div class="menu-pe meta">
           ${c.instagram ? `<a href="${esc(c.instagram)}" target="_blank" rel="noopener">Instagram <svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></a>` : ''}
           ${c.behance ? `<a href="${esc(c.behance)}" target="_blank" rel="noopener">Behance <svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></a>` : ''}
-          <span>${cidade(c.cidade || '')}</span>
         </div>
       </div>`;
 

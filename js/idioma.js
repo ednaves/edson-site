@@ -195,12 +195,13 @@
 
   /* ---------- Prévia interna ----------
      ?previa=1 no endereço mostra o que ainda não está liberado para o público (ex.: depoimentos
-     de exemplo). Vale para a aba toda depois de aberto; no computador (localhost) vale sempre. */
+     de exemplo). O aparelho guarda a escolha (abre de novo sem o ?previa e continua vendo);
+     ?previa=0 desliga. No computador (localhost) vale sempre. */
   let previa = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  try {
-    if (new URLSearchParams(location.search).has('previa')) sessionStorage.setItem('en-previa', '1');
-    previa = previa || sessionStorage.getItem('en-previa') === '1';
-  } catch (e) { /* modo privado */ }
+  const pedido = new URLSearchParams(location.search).get('previa');
+  if (pedido === '0') guardar('en-previa', '0');
+  else if (pedido !== null) guardar('en-previa', '1');
+  previa = previa || lerSalvo('en-previa') === '1';
 
   window.EN_I18N = { idioma, t, traduzir, trocarIdioma, trocarTema, temaAtual, previa };
 })();
