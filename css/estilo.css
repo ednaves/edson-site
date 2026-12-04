@@ -34,15 +34,15 @@
 }
 /* Versão clara: as mesmas variáveis com os tons invertidos (a chave fica no cabeçalho) */
 :root[data-tema="claro"]{
-  --preto:#f2f2f2;
-  --preto-2:#eaeaea;
-  --preto-3:#e0e0e0;
+  --preto:#ffffff;
+  --preto-2:#f5f5f5;
+  --preto-3:#ececec;
   --claro:#040404;
   --cinza:#6b6b6b;
   --texto-2:rgba(4,4,4,.66);
   --linha:rgba(4,4,4,.14);
   --fg-rgb:4,4,4;
-  --bg-rgb:242,242,242;
+  --bg-rgb:255,255,255;
   --ok:#1d8a4b;
   --erro:#d6391c;
   color-scheme:light;
@@ -290,13 +290,15 @@ symbol{overflow:visible}
    ========================================================= */
 .cards{--vis:2.25}
 /* card "Em breve": lugar reservado para os próximos projetos */
-.card-breve .card-midia{display:grid;place-items:center;background:var(--preto-2);border:1px solid var(--linha)}
+.card-breve .card-midia{display:grid;place-items:center;background:var(--preto-2)}
 .card-breve .card-midia svg{width:24%;height:auto;fill:none;stroke:rgba(var(--fg-rgb),.38);stroke-width:4.5}
 .breve-selo{position:absolute;left:18px;top:16px;font-weight:300;text-transform:uppercase;letter-spacing:.09em;font-size:12px;color:var(--cinza)}
 .card-breve .card-info h3{color:var(--texto-2)}
 .card-breve:hover .card-info h3{transform:none}
 .card{display:block}
 .card-midia{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--preto-3);border-radius:6px}
+/* borda por cima da imagem e do vídeo: separa capas claras do fundo branco (tema claro) */
+.card-midia::after{content:"";position:absolute;inset:0;z-index:1;border:1px solid rgba(var(--fg-rgb),.2);border-radius:inherit;pointer-events:none}
 .card-midia img,.card-midia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .card-midia iframe{position:absolute;top:50%;left:50%;width:111.2%;height:100%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .8s}
 .card-midia.tocando iframe{opacity:1}
@@ -310,7 +312,7 @@ symbol{overflow:visible}
 .card:hover .card-ver{opacity:1;transform:none}
 .card-info{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-top:20px}
 .card-info h3{font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.025em;line-height:1.1}
-.card-info p{margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--texto-2);max-width:44ch}
+.card-tipo{display:block;margin-top:8px;font-weight:300;text-transform:uppercase;letter-spacing:.09em;font-size:12px;color:var(--cinza)}
 .tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:46%}
 .tags li{height:28px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--linha);border-radius:999px;font-size:11.5px;color:rgba(var(--fg-rgb),.75);white-space:nowrap}
 
@@ -358,10 +360,11 @@ symbol{overflow:visible}
 .servico-grade .entregas{padding-left:clamp(8px,calc(4vw - 16px),56px)}
 .desc strong{display:block;font-size:clamp(19px,1.5vw,22px);font-weight:500;line-height:1.35;letter-spacing:-.01em}
 .desc p{margin-top:14px;font-size:16px;line-height:1.6;color:var(--texto-2);max-width:46ch}
-.entregas small{display:block;color:var(--cinza);margin-bottom:10px}
-.entregas ul{columns:2;column-gap:28px}
-.entregas li{break-inside:avoid;display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--linha);font-size:15.5px}
-.entregas li::before{content:"";flex:none;width:10px;height:1px;background:var(--cinza)}
+.entregas small{display:block;color:var(--cinza);margin-bottom:14px}
+/* entregas em pílulas: ocupam menos espaço e leem como uma lista de itens */
+.entregas ul{display:flex;flex-wrap:wrap;gap:8px}
+.entregas li{display:inline-flex;align-items:center;height:38px;padding:0 16px;border:1px solid rgba(var(--fg-rgb),.2);border-radius:999px;font-size:15px;line-height:1;white-space:nowrap;transition:border-color .3s,color .3s}
+.entregas li:hover{border-color:rgba(var(--fg-rgb),.5)}
 
 /* =========================================================
    6. Método
@@ -541,6 +544,7 @@ symbol{overflow:visible}
 .pj-meta span{font-size:16px}
 .pj-video{position:relative;border-radius:6px;margin-top:clamp(40px,5vw,72px);aspect-ratio:16/9;overflow:hidden;background:var(--preto-3)}
 .pj-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pj-video::after{content:"";position:absolute;inset:0;border:1px solid rgba(var(--fg-rgb),.2);border-radius:inherit;pointer-events:none}
 .pj-textos{display:flex;flex-direction:column;gap:clamp(48px,5vw,80px)}
 .pj-bloco-texto{display:grid;grid-template-columns:4fr 7fr;gap:clamp(24px,5vw,80px);padding-top:24px;border-top:1px solid var(--linha)}
 .pj-bloco-texto h2{font-size:clamp(22px,1.9vw,28px);font-weight:500;letter-spacing:-.025em;line-height:1.1}
@@ -552,6 +556,8 @@ symbol{overflow:visible}
 .pj-galeria figure.metade img,.pj-galeria figure.metade video{width:100%;height:100%;object-fit:cover}
 .pj-galeria img,.pj-galeria video{width:100%;height:auto}
 .pj-galeria figcaption{padding:10px 0;font-size:13.5px;color:var(--cinza);background:var(--preto)}
+/* no tema claro, imagens de fundo branco ganham um contorno fino para não sumir na página */
+:root[data-tema="claro"] .pj-galeria img,:root[data-tema="claro"] .pj-galeria video{outline:1px solid rgba(4,4,4,.12);outline-offset:-1px}
 .pj-creditos{display:grid;grid-template-columns:4fr 7fr;gap:clamp(24px,5vw,80px);padding-block:clamp(40px,5vw,72px);border-top:1px solid var(--linha)}
 .pj-creditos h2{font-size:clamp(22px,1.9vw,28px);font-weight:500;letter-spacing:-.025em}
 .pj-creditos dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 40px}
@@ -642,7 +648,8 @@ symbol{overflow:visible}
   .servico-topo .mais{grid-column:2;grid-row:1 / span 2}
   .servico-grade{grid-template-columns:1fr}
   .servico-grade .desc,.servico-grade .entregas{grid-column:1}
-  .entregas ul{columns:1}
+  .entregas ul{gap:6px}
+  .entregas li{height:32px;padding:0 12px;font-size:13px}
   .card-ver{opacity:1;transform:none}
   .resp p{padding-right:0}
   .campos-2{grid-template-columns:1fr}

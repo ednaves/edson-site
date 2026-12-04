@@ -2,6 +2,7 @@
   "projetos": [
     {
       "slug": "alvura-filmes",
+      "tipo": "Video production company",
       "segmento": "Video production for architecture",
       "local": "São Paulo, Brazil",
       "servicos": [
@@ -51,6 +52,7 @@
     },
     {
       "slug": "lisbonne-bistro",
+      "tipo": "Bistro",
       "segmento": "Food and hospitality",
       "local": "Belo Horizonte, Brazil",
       "servicos": [

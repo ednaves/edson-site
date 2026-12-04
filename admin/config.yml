@@ -33,6 +33,7 @@ collections:
             fields:
               - { name: nome, label: Nome do projeto, widget: string }
               - { name: slug, label: Endereço da página, widget: string, hint: "Só letras minúsculas, números e hífen. Ex.: lisbonne-bistro → projeto.html?p=lisbonne-bistro", pattern: ['^[a-z0-9-]+$', 'Use só letras minúsculas, números e hífen'] }
+              - { name: tipo, label: "Tipo (aparece pequeno embaixo do nome no card)", widget: string, required: false, hint: "Ex.: Produtora audiovisual, Bistrô" }
               - { name: segmento, label: Segmento, widget: string, required: false, hint: "Ex.: Gastronomia" }
               - { name: local, label: Local, widget: string, required: false, hint: "Ex.: Belo Horizonte, Brasil" }
               - { name: ano, label: Ano, widget: string, required: false }
@@ -336,6 +337,7 @@ collections:
             fields:
               - { name: slug, label: Endereço da página, widget: string, hint: "Igual ao do projeto em português (ex.: lisbonne-bistro)." }
               - { name: nome, label: Nome (se mudar em inglês), widget: string, required: false }
+              - { name: tipo, label: "Tipo (aparece pequeno embaixo do nome no card)", widget: string, required: false, hint: "Ex.: Produtora audiovisual, Bistrô" }
               - { name: segmento, label: Segmento, widget: string, required: false }
               - { name: local, label: Local, widget: string, required: false }
               - { name: servicos, label: Escopo, widget: list, required: false }

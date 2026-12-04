@@ -11,7 +11,7 @@
   const lerSalvo = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 
   /* ---------- Tema ---------- */
-  const COR_TEMA = { escuro: '#040404', claro: '#f2f2f2' };
+  const COR_TEMA = { escuro: '#040404', claro: '#ffffff' };
   function aplicarTema(tema) {
     if (tema === 'claro') raiz.dataset.tema = 'claro'; else delete raiz.dataset.tema;
     const m = document.querySelector('meta[name="theme-color"]');
@@ -89,7 +89,7 @@
     'Ficou alguma dúvida?': 'Still have a question?',
     'Arraste para ver mais': 'Drag to see more',
     'Em breve': 'Coming soon',
-    'Uma nova marca em construção. Em breve por aqui.': 'A new brand in the making. Coming soon.',
+    'Em construção': 'In progress',
     'Projeto anterior': 'Previous project',
     'Próximo projeto do carrossel': 'Next project',
     'Depoimento anterior': 'Previous testimonial',

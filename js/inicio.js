@@ -34,7 +34,7 @@
         <span class="card-ver">Ver projeto <span class="seta"><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></span>
       </div>
       <div class="card-info">
-        <div><h3>${esc(p.nome)}</h3><p>${esc(p.resumo || p.frase || '')}</p></div>
+        <div><h3>${esc(p.nome)}</h3>${p.tipo ? `<small class="card-tipo">${esc(p.tipo)}</small>` : ''}</div>
         <ul class="tags">${(p.servicos || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       </div>
     </a>`;
@@ -336,7 +336,7 @@ function emBreve(n) {
         <span class="breve-selo">Em breve</span>
         <svg viewBox="0 0 507 422" aria-hidden="true" vector-effect="non-scaling-stroke"><use href="#simbolo"/></svg>
       </div>
-      <div class="card-info"><div><h3>Próximo projeto</h3><p>Uma nova marca em construção. Em breve por aqui.</p></div></div>
+      <div class="card-info"><div><h3>Próximo projeto</h3><small class="card-tipo">Em construção</small></div></div>
     </div>`).join('');
 }
 
