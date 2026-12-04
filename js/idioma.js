@@ -99,7 +99,7 @@
     // orçamento
     'Você envia o formulário': 'You send the form',
     'Conversamos sobre o momento da marca': 'We talk about where your brand stands',
-    'Envio a proposta com escopo e investimento': 'I send a proposal with scope and investment',
+    'Apresento a proposta com escopo e investimento': 'I present a proposal with scope and investment',
     'Seu nome *': 'Your name *',
     'Como posso te chamar?': 'What should I call you?',
     'Marca ou empresa *': 'Brand or company *',
