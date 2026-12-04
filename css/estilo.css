@@ -176,8 +176,6 @@ symbol{overflow:visible}
 .chave-tema[aria-checked="true"] .ico-lua{opacity:0;transform:rotate(90deg) scale(.6)}
 .chave-tema[aria-checked="true"] .ico-sol{opacity:1;transform:none}
 .chave-tema:hover{border-color:rgba(var(--fg-rgb),.6)}
-.menu-movel .ajustes{margin-top:auto;margin-bottom:-12px;gap:22px}
-.menu-movel .idiomas{font-size:14px;gap:8px}
 
 /* botão Menu: ícone de duas linhas que vira X + lista que abre no hover ou no clique */
 .cab-menu-caixa{position:relative}
@@ -212,7 +210,19 @@ symbol{overflow:visible}
 .menu-movel nav a{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--linha);
   font-size:clamp(34px,9vw,52px);font-weight:500;letter-spacing:-.015em;line-height:1.05}
 .menu-movel nav a span{font-size:13px;font-weight:600;color:var(--cinza);letter-spacing:0}
-.menu-pe{display:flex;flex-wrap:wrap;gap:12px 24px;color:var(--texto-2)}
+/* idioma e tema no menu do celular: rótulo à esquerda, escolha em botões grandes à direita */
+.ajustes-movel{margin-top:auto}
+.aj-linha{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--linha)}
+.aj-linha:last-child{border-bottom:1px solid var(--linha)}
+.aj-rotulo{font-size:12.5px;font-weight:300;text-transform:uppercase;letter-spacing:.09em;color:var(--cinza)}
+.seg{display:inline-flex;padding:3px;border:1px solid rgba(var(--fg-rgb),.22);border-radius:999px}
+.seg button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:112px;height:40px;padding:0 16px;border-radius:999px;
+  font-size:15px;font-weight:400;color:var(--cinza);transition:color .25s,background-color .35s var(--ease)}
+.seg button[aria-pressed="true"]{background:var(--claro);color:var(--preto)}
+.seg button:not([aria-pressed="true"]):hover{color:var(--laranja)}
+.seg svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.seg svg .ch{fill:currentColor;stroke:none}
+@media (max-width:360px){.seg button{min-width:0;padding:0 13px;font-size:14px}}
 
 /* Botão de orçamento que acompanha a rolagem */
 .cta-flutuante{position:fixed;right:var(--margem);bottom:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;

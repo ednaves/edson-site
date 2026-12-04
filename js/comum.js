@@ -99,10 +99,34 @@
         </i></button>
       </div>`;
   }
+  // menu de tela cheia do celular: idioma e tema com nome escrito, em botões grandes
+  function ajustesMovel() {
+    const id = I.idioma, tema = I.temaAtual();
+    return `
+      <div class="ajustes-movel">
+        <div class="aj-linha">
+          <span class="aj-rotulo">Idioma</span>
+          <div class="seg" role="group" aria-label="Idioma">
+            <button type="button" data-idioma="pt" aria-pressed="${id === 'pt'}" lang="pt-BR">Português</button><button type="button" data-idioma="en" aria-pressed="${id === 'en'}" lang="en">English</button>
+          </div>
+        </div>
+        <div class="aj-linha">
+          <span class="aj-rotulo">Tema</span>
+          <div class="seg" role="group" aria-label="Tema">
+            <button type="button" data-tema-op="escuro" aria-pressed="${tema === 'escuro'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ch" d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><span>Escuro</span></button><button type="button" data-tema-op="claro" aria-pressed="${tema === 'claro'}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ch" cx="12" cy="12" r="4.4"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></svg><span>Claro</span></button>
+          </div>
+        </div>
+      </div>`;
+  }
   function ligarAjustes() {
     document.querySelectorAll('[data-idioma]').forEach((b) => b.addEventListener('click', () => I.trocarIdioma(b.dataset.idioma)));
     const chaves = document.querySelectorAll('.chave-tema');
-    const marcar = () => chaves.forEach((c) => c.setAttribute('aria-checked', String(I.temaAtual() === 'claro')));
+    const opcoes = document.querySelectorAll('[data-tema-op]');
+    const marcar = () => {
+      chaves.forEach((c) => c.setAttribute('aria-checked', String(I.temaAtual() === 'claro')));
+      opcoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.temaOp === I.temaAtual())));
+    };
+    opcoes.forEach((b) => b.addEventListener('click', () => { if (b.dataset.temaOp !== I.temaAtual()) I.trocarTema(b.dataset.temaOp); }));
     chaves.forEach((c) => c.addEventListener('click', () => { I.trocarTema(I.temaAtual() === 'claro' ? 'escuro' : 'claro'); }));
     addEventListener('tema', marcar);
   }
@@ -133,11 +157,7 @@
         <nav aria-label="Menu">
           ${NAV.map(([n, id], k) => `<a href="${href(id)}">${n}<span>0${k + 1}</span></a>`).join('')}
         </nav>
-        ${ajustes()}
-        <div class="menu-pe meta">
-          ${c.instagram ? `<a href="${esc(c.instagram)}" target="_blank" rel="noopener">Instagram <svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></a>` : ''}
-          ${c.behance ? `<a href="${esc(c.behance)}" target="_blank" rel="noopener">Behance <svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></a>` : ''}
-        </div>
+        ${ajustesMovel()}
       </div>`;
 
     const cab = document.getElementById('cab');

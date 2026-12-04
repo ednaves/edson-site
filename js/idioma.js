@@ -69,6 +69,9 @@
     'Pronto para construir uma marca que sustenta o que promete?': 'Ready to build a brand that lives up to its promise?',
     'Idioma': 'Language',
     'Tema claro': 'Light mode',
+    'Tema': 'Theme',
+    'Escuro': 'Dark',
+    'Claro': 'Light',
     // carregamento
     'Marcas com fundamento, não só com visual.': 'Brands with substance, not just looks.',
     'Projeto': 'Project',
