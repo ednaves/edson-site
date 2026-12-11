@@ -111,7 +111,7 @@ em{font-style:normal;color:var(--cinza)}
    A própria DM Sans, fina e sempre em maiúsculas, com respiro entre as letras.
    Só em toques (números de ordem, etiquetas técnicas, rodapés de seção);
    nunca em título, texto corrido ou informação principal. */
-.detalhe,.hero-rotulos li,.etiqueta,.hero-base,.tags li,.numero-n,.servico-topo .n,.etapa-conta,.etapa .formato,.metodo-regua button,.orc-passos span,.rod-base,.cg-topo span,.pj-meta small,.entregas small{
+.detalhe,.hero-rotulos li,.etiqueta,.hero-base,.tags li,.numero-n,.etapa-conta,.etapa .formato,.metodo-regua button,.orc-passos span,.rod-base,.cg-topo span,.pj-meta small,.entregas small{
   font-family:var(--fonte);font-weight:300;text-transform:uppercase;letter-spacing:.09em}
 
 /* ---------- Revelar ao rolar ---------- */
@@ -370,34 +370,26 @@ symbol{overflow:visible}
 .numero:hover p{color:var(--claro)}
 
 /* =========================================================
-   5. Serviços (acordeão)
+   5. Serviços (pilha de títulos ao rolar)
    ========================================================= */
-.servicos{display:flex;flex-direction:column;gap:12px}
-.servico{border:1px solid var(--linha);border-radius:6px;background:var(--preto-2);transition:border-color .3s,background-color .3s}
-.servico.aberto{border-color:rgba(var(--fg-rgb),.32);background:var(--preto-2)}
-.servico-topo{width:100%;display:grid;grid-template-columns:clamp(56px,6vw,96px) 1fr auto;align-items:center;gap:16px;padding:clamp(22px,2.2vw,32px) clamp(20px,2.4vw,36px);text-align:left}
-.servico-topo .n{font-size:12.5px;color:var(--cinza)}
-.servico.aberto .servico-topo .n{color:var(--claro)}
-.servico-topo h3{font-size:clamp(22px,2.2vw,32px);font-weight:500;letter-spacing:-.01em;line-height:1.1}
-.mais{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--linha);transition:background-color .3s,border-color .3s,transform .4s var(--ease)}
-.mais::before,.mais::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
-.mais::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
-.servico-topo:hover .mais{border-color:var(--claro)}
-.servico-topo h3{transition:transform .5s var(--ease)}
-.servico-topo:hover h3{transform:translateX(8px)}
-.servico.aberto .mais{background:var(--claro);border-color:var(--claro);color:var(--preto)}
-.servico.aberto .mais::after{transform:translate(-50%,-50%) rotate(0)}
-/* o + (ou −) fica laranja só com o mouse em cima da frente */
-@media (hover:hover){.servico-topo:hover .mais{background:var(--laranja);border-color:var(--laranja);color:var(--branco)}}
-.servico-corpo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
-.servico.aberto .servico-corpo{grid-template-rows:1fr}
-.servico-corpo > div{overflow:hidden}
-/* o texto começa na mesma linha do título: mesma coluna do número e mesmo espaço (16px) do topo */
-.servico-grade{display:grid;grid-template-columns:clamp(56px,6vw,96px) 1fr 1fr;gap:28px 16px;padding:0 clamp(20px,2.4vw,36px) clamp(28px,3vw,44px)}
-.servico-grade .desc{grid-column:2}
-.servico-grade .entregas{padding-left:clamp(8px,calc(4vw - 16px),56px)}
-.desc strong{display:block;font-size:clamp(19px,1.5vw,22px);font-weight:500;line-height:1.35;letter-spacing:-.01em}
-.desc p{margin-top:14px;font-size:16px;line-height:1.6;color:var(--texto-2);max-width:46ch}
+/* Serviços: cada linha gruda abaixo do cabeçalho e a seguinte sobe por cima, deixando só a faixa do título.
+   No fim sobra a pilha de títulos, que sai junta (--lift, calculado em inicio.js) */
+.servicos{--t:clamp(28px,3.4vw,52px);--p:clamp(18px,1.7vw,26px);--strip:calc(var(--t) * 1.08 + var(--p) * 2);--h:clamp(380px,50svh,470px)}
+/* espaço extra no fim: a pilha completa fica parada um instante antes de sair junta */
+.servicos::after{content:"";display:block;height:10vh}
+#servicos{padding-bottom:calc(var(--sec) * .45)}
+.servico{position:sticky;top:calc(var(--cab) + var(--i) * var(--strip) - var(--lift, 0px));display:grid;grid-template-columns:clamp(56px,6vw,96px) minmax(0,1.25fr) minmax(0,1fr) 44px;column-gap:16px;align-items:start;min-height:var(--h);padding:var(--p) 0 clamp(36px,4vw,56px);background:var(--preto);border-top:1px solid var(--linha);transition:background-color .35s}
+.servico .n{font-size:12.5px;line-height:calc(var(--t) * 1.08);color:var(--cinza);transition:color .3s}
+.servico.aberta .n{color:var(--claro)}
+.servico h3{font-size:var(--t);font-weight:500;letter-spacing:-.025em;line-height:1.08}
+.servico .desc{margin-top:calc(var(--p) * 1.4)}
+.servico .entregas{padding-top:calc(var(--t) * 1.08 + var(--p) * 1.4);padding-left:clamp(8px,calc(4vw - 16px),56px)}
+.servico-seta{display:grid;place-items:center;width:44px;height:44px;margin-top:calc((var(--t) * 1.08 - 44px) / 2);border:1px solid var(--linha);border-radius:50%;color:var(--claro);transition:background-color .3s,border-color .3s,color .3s}
+.servico-seta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
+.servico.aberta .servico-seta svg{transform:rotate(180deg)}
+@media (hover:hover){.servico-seta:hover{background:var(--laranja);border-color:var(--laranja);color:var(--branco)}}
+@media (prefers-reduced-motion:reduce){.servico{position:relative;top:auto;min-height:0}.servicos::after{display:none}}
+.desc p{font-size:clamp(16px,1.2vw,18px);line-height:1.6;color:rgba(var(--fg-rgb),.74);max-width:44ch}
 .entregas small{display:block;color:var(--cinza);margin-bottom:14px}
 /* entregas em pílulas: ocupam menos espaço e leem como uma lista de itens */
 .entregas ul{display:flex;flex-wrap:wrap;gap:8px}
@@ -722,8 +714,9 @@ textarea.apl-input{min-height:3.6em;line-height:1.35;resize:none}
    Responsivo
    ========================================================= */
 @media (max-width:1100px){
-  .servico-grade{grid-template-columns:clamp(56px,6vw,96px) 1fr}
-  .servico-grade .desc,.servico-grade .entregas{grid-column:2;padding-left:0}
+  .servico{grid-template-columns:clamp(56px,6vw,96px) minmax(0,1fr) 44px}
+  .servico .entregas{grid-column:2;grid-row:2;padding:28px 0 0}
+  .servico-seta{grid-column:3;grid-row:1}
   .rod-topo{grid-template-columns:1fr}
   .tags{max-width:none;justify-content:flex-start}
   .card-info{flex-direction:column;gap:14px}
@@ -792,12 +785,10 @@ textarea.apl-input{min-height:3.6em;line-height:1.35;resize:none}
   .numero strong b{font-size:clamp(48px,15vw,60px)}
   .numero strong span{margin-top:4px;font-size:17px}
   .numero p{grid-area:l;margin-top:0;max-width:20ch;font-size:14.5px;line-height:1.4;padding-bottom:2px}
-  .servico-topo{grid-template-columns:1fr auto;row-gap:6px}
-  .servico-topo .n{grid-column:1}
-  .servico-topo h3{grid-column:1}
-  .servico-topo .mais{grid-column:2;grid-row:1 / span 2}
-  .servico-grade{grid-template-columns:1fr}
-  .servico-grade .desc,.servico-grade .entregas{grid-column:1}
+  .servicos{--t:clamp(24px,7vw,30px);--p:16px;--h:auto}
+  .servico{grid-template-columns:30px minmax(0,1fr) 40px;column-gap:8px;padding-bottom:36px}
+  .servico .n{font-size:11.5px}
+  .servico-seta{width:40px;height:40px;margin-top:calc((var(--t) * 1.08 - 40px) / 2)}
   .entregas ul{gap:6px}
   .entregas li{height:32px;padding:0 12px;font-size:13px}
   .card-ver{opacity:1;transform:none}

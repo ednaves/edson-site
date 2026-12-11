@@ -39,27 +39,86 @@
       <p>${esc(n.legenda)}</p>
     </li>`).join('');
 
-  /* ---------- Serviços (acordeão, o primeiro aberto) ---------- */
+  /* ---------- Serviços: cada um gruda no topo e o seguinte sobe por cima, até sobrar só a pilha de títulos ---------- */
   const servicos = document.querySelector('.servicos');
-  servicos.innerHTML = ((site.servicos || {}).itens || []).map((s, k) => `
-    <article class="servico revelar${k === 0 ? ' aberto' : ''}">
-      <button type="button" class="servico-topo" aria-expanded="${k === 0}" aria-controls="serv-${k}">
-        <span class="n">0${k + 1}</span>
+  const itensServ = (site.servicos || {}).itens || [];
+  servicos.innerHTML = itensServ.map((s, k) => `
+    <li class="servico" style="--i:${k}">
+      <span class="n">${String(k + 1).padStart(2, '0')}</span>
+      <div class="servico-main">
         <h3>${esc(s.nome)}</h3>
-        <i class="mais" aria-hidden="true"></i>
-      </button>
-      <div class="servico-corpo" id="serv-${k}"><div><div class="servico-grade">
-        <div class="desc"><strong>${esc(s.frase)}</strong><p>${esc(s.texto)}</p></div>
-        <div class="entregas"><small class="meta">O que você recebe</small>
-          <ul>${(s.entregas || []).map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>
-      </div></div></div>
-    </article>`).join('');
-  servicos.querySelectorAll('.servico-topo').forEach((b) => b.addEventListener('click', () => {
-    const item = b.parentElement, abre = !item.classList.contains('aberto');
-    if (abre) window.EN.mostrarAberto(item, item.querySelector('.servico-corpo'));
-    item.classList.toggle('aberto', abre);
-    b.setAttribute('aria-expanded', String(abre));
-  }));
+        <div class="desc"><p>${esc(s.texto)}</p></div>
+      </div>
+      <div class="entregas"><small class="meta">O que você recebe</small>
+        <ul>${(s.entregas || []).map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>
+      <button type="button" class="servico-seta" aria-label="${esc(window.EN.t('Ver serviço'))}: ${esc(s.nome)}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+    </li>`).join('');
+  pilhaServicos(servicos);
+
+  function pilhaServicos(lista) {
+    const linhas = [...lista.children];
+    if (!linhas.length) return;
+    const ultima = linhas[linhas.length - 1];
+    const empilha = () => !reduzir && getComputedStyle(ultima).position === 'sticky';
+    const lift = () => parseFloat(lista.style.getPropertyValue('--lift')) || 0;
+    // aberta = já chegou à sua posição na pilha e mostra mais do que a faixa do título (a seguinte ainda não a cobriu)
+    const marcar = () => {
+      const faixa = linhas[1] ? parseFloat(getComputedStyle(linhas[1]).top) - parseFloat(getComputedStyle(linhas[0]).top) : 0;
+      linhas.forEach((l, i) => {
+        const prox = linhas[i + 1], r = l.getBoundingClientRect();
+        const chegou = !empilha() || r.top <= parseFloat(getComputedStyle(l).top) + 2;
+        const visivel = (prox ? prox.getBoundingClientRect().top : Infinity) - r.top;
+        l.classList.toggle('aberta', empilha() ? chegou && r.bottom > 0 && visivel > faixa * 1.6 : false);
+      });
+    };
+    // no fim da lista a pilha inteira sobe junta (sem isso o navegador soltaria cada linha num momento)
+    let pedido = false;
+    const atualizar = () => {
+      pedido = false;
+      if (empilha()) {
+        const antes = lift();
+        const fimParada = parseFloat(getComputedStyle(ultima).top) + antes + ultima.offsetHeight;
+        const novo = Math.max(0, Math.round(fimParada - lista.getBoundingClientRect().bottom));
+        if (novo !== antes) lista.style.setProperty('--lift', `${novo}px`);
+      } else lista.style.removeProperty('--lift');
+      // enquanto a pilha está montada, o cabeçalho fica à vista (se sumisse, abriria um vão acima dos títulos)
+      const cab = document.getElementById('cab'), rl = lista.getBoundingClientRect();
+      const montada = empilha() && rl.top < (cab ? cab.offsetHeight : 72) + 1 && rl.bottom > innerHeight * 0.35;
+      document.documentElement.classList.toggle('pilha-servicos', montada);
+      if (montada && cab) cab.classList.remove('escondido');
+      marcar();
+    };
+    const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } };
+    // a última linha termina na mesma altura da penúltima parada: assim a pilha sai inteira, junta
+    const medir = () => {
+      ultima.style.minHeight = '';
+      const pen = linhas[linhas.length - 2];
+      if (empilha() && pen) {
+        const faixa = parseFloat(getComputedStyle(ultima).top) - parseFloat(getComputedStyle(pen).top);
+        ultima.style.minHeight = `${Math.max(0, pen.offsetHeight - faixa)}px`;
+      }
+      pedir();
+    };
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', medir);
+    if (document.fonts) document.fonts.ready.then(medir);
+    medir();
+
+    // posição de rolagem em que a linha i está parada na pilha, inteira à vista
+    const abrirEm = (i) => {
+      const topoLista = lista.getBoundingClientRect().top + scrollY;
+      const natural = linhas.slice(0, i).reduce((soma, el) => soma + el.offsetHeight, 0);
+      const parada = empilha() ? parseFloat(getComputedStyle(linhas[i]).top) + lift() : (document.getElementById('cab')?.offsetHeight || 72) + 16;
+      return Math.round(topoLista + natural - parada);
+    };
+    // seta para baixo: traz o serviço. Seta para cima: passa para o seguinte; no último, volta ao início da lista
+    linhas.forEach((l, i) => l.querySelector('.servico-seta').addEventListener('click', () => {
+      const aberta = l.classList.contains('aberta');
+      const alvo = !aberta ? abrirEm(i) : (i < linhas.length - 1 ? abrirEm(i + 1) : abrirEm(0));
+      window.EN.rolarAte(alvo);
+    }));
+  }
 
   /* ---------- Método ---------- */
   const listaEtapas = (site.metodo || {}).etapas || [];

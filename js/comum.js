@@ -213,7 +213,7 @@
       const y = scrollY;
       if (document.body.classList.contains('menu-aberto')) return;
       cab.classList.toggle('rolado', y > 40);
-      if (y > 300 && y > ultimo + 4) { cab.classList.add('escondido'); fecharLista(true); }
+      if (y > 300 && y > ultimo + 4 && !document.documentElement.classList.contains('pilha-servicos')) { cab.classList.add('escondido'); fecharLista(true); }
       else if (y < ultimo - 4 || y < 300) cab.classList.remove('escondido');
       ultimo = y;
     }, { passive: true });

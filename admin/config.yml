@@ -142,8 +142,7 @@ collections:
                 summary: "{{fields.nome}}"
                 fields:
                   - { name: nome, label: Nome, widget: string }
-                  - { name: frase, label: Frase, widget: string }
-                  - { name: texto, label: Texto, widget: text }
+                  - { name: texto, label: Texto, widget: text, hint: "O que é o serviço, em 2 ou 3 frases." }
                   - { name: entregas, label: O que o cliente recebe, widget: list }
           - name: metodo
             label: 6. Método
@@ -260,8 +259,7 @@ collections:
                 summary: "{{fields.nome}}"
                 fields:
                   - { name: nome, label: Nome, widget: string }
-                  - { name: frase, label: Frase, widget: string }
-                  - { name: texto, label: Texto, widget: text }
+                  - { name: texto, label: Texto, widget: text, hint: "O que é o serviço, em 2 ou 3 frases." }
                   - { name: entregas, label: O que o cliente recebe, widget: list }
           - name: metodo
             label: 6. Método

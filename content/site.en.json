@@ -35,8 +35,7 @@
     "itens": [
       {
         "nome": "Branding",
-        "frase": "Defines who the brand is, what it believes in and which territory it owns.",
-        "texto": "I study the business, the market, the audience and the competition to find the space where purpose, difference and audience meet. That is positioning: consciously choosing where to be and, above all, where not to be.",
+        "texto": "Defines who the brand is, what it believes in and which territory it owns. I study the business, the market, the audience and the competition to consciously choose where to be and, above all, where not to be.",
         "entregas": [
           "Brand purpose",
           "Brand personality",
@@ -49,8 +48,7 @@
       },
       {
         "nome": "Visual identity",
-        "frase": "Makes all of it visible, perceptible and memorable.",
-        "texto": "With the foundation in place, visual identity stops being decoration and becomes strategic communication. The visuals reveal an essence that already exists instead of trying to invent one.",
+        "texto": "Logo, colors, typography and graphics that make the brand visible and memorable. With the strategy in place, the visuals stop being decoration and reveal an essence that already exists.",
         "entregas": [
           "Logo",
           "Colors",
@@ -65,8 +63,7 @@
       },
       {
         "nome": "Verbal identity",
-        "frase": "Only a brand that knows what to say, and how to say it, can hold its ground.",
-        "texto": "Tone of voice, vocabulary and narrative build the brand's verbal identity. When communication is clear and consistent, it connects. When it isn't, it only makes noise.",
+        "texto": "Defines what the brand says and how it says it: tone of voice, vocabulary and narrative. When communication is clear and consistent, it connects. When it isn't, it only makes noise.",
         "entregas": [
           "Tone of voice",
           "Verbal territory",
@@ -79,7 +76,6 @@
       },
       {
         "nome": "Naming",
-        "frase": "The name is the first thing a brand says.",
         "texto": "I create names based on positioning: easy to say, easy to remember and possible to register. Every proposal comes with the reasoning behind it and an availability check.",
         "entregas": [
           "Name concept",
@@ -91,7 +87,6 @@
       },
       {
         "nome": "Motion",
-        "frase": "The brand gains movement and rhythm.",
         "texto": "I animate the logo and identity elements for videos, social media and presentations. The motion follows the brand's personality, not the trend of the moment.",
         "entregas": [
           "Animated logo",
@@ -102,7 +97,6 @@
       },
       {
         "nome": "Web design",
-        "frase": "A website that shows the value before the first conversation.",
         "texto": "I design websites that take strategy and identity into the digital space: a structure built for buyers, clear copy and visuals consistent with the brand.",
         "entregas": [
           "Content architecture",

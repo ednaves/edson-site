@@ -54,8 +54,7 @@
     "itens": [
       {
         "nome": "Branding",
-        "frase": "Define quem a marca é, no que acredita e qual território ocupa.",
-        "texto": "Investigo o negócio, o mercado, o público e a concorrência para encontrar o espaço onde propósito, diferencial e público se encontram. Isso é posicionamento: escolher conscientemente onde estar e, principalmente, onde não estar.",
+        "texto": "Define quem a marca é, no que acredita e qual território ocupa. Investigo o negócio, o mercado, o público e a concorrência para escolher com consciência onde estar e, principalmente, onde não estar.",
         "entregas": [
           "Propósito de marca",
           "Personalidade de marca",
@@ -68,8 +67,7 @@
       },
       {
         "nome": "Identidade visual",
-        "frase": "Torna tudo isso visível, percebível e memorável.",
-        "texto": "Com fundamento definido, a identidade visual deixa de ser decoração e se torna comunicação estratégica. O visual revela a essência que já existe, não tenta inventá-la.",
+        "texto": "Logotipo, cores, tipografia e grafismos que tornam a marca visível e memorável. Com a estratégia definida, o visual deixa de ser decoração e revela a essência que já existe.",
         "entregas": [
           "Logotipo",
           "Cores",
@@ -84,8 +82,7 @@
       },
       {
         "nome": "Identidade verbal",
-        "frase": "Só sustenta marca quem sabe o que dizer e como dizer.",
-        "texto": "Tom de voz, vocabulário e narrativa constroem a identidade verbal da marca. Quando a comunicação é clara e consistente, ela conecta. Quando não é, só gera ruído.",
+        "texto": "Define o que a marca diz e como diz: tom de voz, vocabulário e narrativa. Quando a comunicação é clara e consistente, ela conecta. Quando não é, só gera ruído.",
         "entregas": [
           "Tom de voz",
           "Território verbal",
@@ -98,7 +95,6 @@
       },
       {
         "nome": "Naming",
-        "frase": "O nome é a primeira coisa que a marca diz.",
         "texto": "Crio nomes a partir do posicionamento: fáceis de falar, de lembrar e de registrar. Cada proposta vem com o raciocínio por trás e a checagem de disponibilidade.",
         "entregas": [
           "Conceito do nome",
@@ -110,7 +106,6 @@
       },
       {
         "nome": "Motion",
-        "frase": "A marca ganha movimento e ritmo.",
         "texto": "Animo o logotipo e os elementos da identidade para vídeos, redes sociais e apresentações. O movimento segue a personalidade da marca, não a moda do momento.",
         "entregas": [
           "Logo animado",
@@ -121,7 +116,6 @@
       },
       {
         "nome": "Web design",
-        "frase": "Um site que mostra o valor antes da conversa.",
         "texto": "Desenho sites que levam a estratégia e a identidade para o digital: estrutura pensada para quem compra, texto claro e visual coerente com a marca.",
         "entregas": [
           "Arquitetura de conteúdo",

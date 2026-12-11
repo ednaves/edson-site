@@ -115,6 +115,7 @@
     'Marcas atendidas': 'Brands served',
     'Ver projeto': 'View project',
     'O que você recebe': 'What you get',
+    'Ver serviço': 'View service',
     'Etapas do método': 'Method steps',
     'Etapa': 'Step',
     'Formato ·': 'Format ·',
