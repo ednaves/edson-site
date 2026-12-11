@@ -34,16 +34,16 @@
     "texto": "Services you can hire together or separately. Together, each one supports the other.",
     "itens": [
       {
-        "nome": "Branding",
-        "texto": "Defines who the brand is, what it believes in and which territory it owns. I study the business, the market, the audience and the competition to consciously choose where to be and, above all, where not to be.",
+        "nome": "Strategy",
+        "texto": "Defines who the brand is, what it believes in and which territory it owns. I study the business, the market, the audience and the competition to consciously choose where to be and, above all, where not to be. It is the foundation for everything that follows.",
         "entregas": [
-          "Brand purpose",
-          "Brand personality",
-          "Brand attributes",
+          "Audience analysis",
           "Competitor analysis",
+          "Purpose",
+          "Personality",
+          "Attributes",
           "Competitive edge",
-          "Unique positioning",
-          "Audience analysis"
+          "Positioning"
         ]
       },
       {
@@ -56,7 +56,6 @@
           "Supporting graphics",
           "Social media templates",
           "Brand mockups",
-          "Core materials",
           "File library",
           "Brandbook"
         ]
@@ -69,9 +68,9 @@
           "Verbal territory",
           "What it says",
           "What it doesn't say",
-          "Brand essence lines",
-          "Brand manifesto",
-          "Trained AI"
+          "Essence lines",
+          "Manifesto",
+          "AI in the brand voice"
         ]
       },
       {
@@ -80,9 +79,9 @@
         "entregas": [
           "Name concept",
           "Creative routes",
-          "Availability research",
-          "Domain and social handle check",
-          "Rationale for the chosen name"
+          "Trademark search",
+          "Domain and handles",
+          "Name rationale"
         ]
       },
       {
@@ -90,27 +89,28 @@
         "texto": "I animate the logo and identity elements for videos, social media and presentations. The motion follows the brand's personality, not the trend of the moment.",
         "entregas": [
           "Animated logo",
-          "Intro and outro bumpers",
-          "Social media animations",
+          "Intro",
+          "Outro",
+          "Animated posts",
           "Motion guide"
         ]
       },
       {
-        "nome": "Web design",
-        "texto": "I design websites that take strategy and identity into the digital space: a structure built for buyers, clear copy and visuals consistent with the brand.",
+        "nome": "Website",
+        "texto": "The website is where clients check whether the brand lives up to its promise. I design pages that show your value before the first conversation: a structure built for buyers, clear copy and visuals consistent with the identity.",
         "entregas": [
           "Content architecture",
           "Page design",
           "Mobile version",
           "Website copy",
-          "Launch support"
+          "Implementation"
         ]
       }
     ]
   },
   "metodo": {
     "titulo": "A clear path, *from the first meeting to the finished brand.*",
-    "texto": "Dynamic and collaborative, to build brands with strategic clarity that communicate consistently and support real growth.",
+    "texto": "Three stages, seven meetings. You take part in the key decisions and know what happens at each step, from the first meeting to delivery.",
     "etapas": [
       {
         "nome": "Immersion",
@@ -121,7 +121,7 @@
       {
         "nome": "Diagnosis",
         "frase": "From information to strategy.",
-        "texto": "I refine the immersion into clear direction: market, positioning and naming, documented in a way you can put to use.",
+        "texto": "I organize everything that came up in the immersion into clear direction: market, positioning and, when needed, naming. It is all documented to guide every decision that follows.",
         "formato": "1 meeting"
       },
       {
@@ -135,7 +135,7 @@
   "sobre": {
     "titulo": "Design is translation, *not invention.*",
     "cargo": "Brand strategist and advertiser",
-    "texto": "I'm Edson Naves, a brand strategist and advertiser with a degree in Advertising. I work with businesses that deliver more than they manage to show: people who know them recommend them, people who don't think they're expensive. My job is to close that gap.\n\nBefore designing anything, I get to know the business from the inside: what it does best, for whom, and who it competes with for attention. Then I turn that into positioning, verbal identity and visual identity, so customers see the value before you even have to explain it."
+    "texto": "I'm Edson Naves, a brand strategist with a degree in Advertising. I work with businesses that deliver more than they manage to show: people who know them recommend them, people who don't think they're expensive. My job is to close that gap.\n\nBefore designing anything, I get to know the business from the inside: what it does best, for whom, and who it competes with for attention. Then I turn that into positioning, verbal identity and visual identity, so customers see the value before you even have to explain it."
   },
   "depoimentos": {
     "titulo": "Brands that gained substance. *Clients who recommend.*",
@@ -155,7 +155,7 @@
       },
       {
         "pergunta": "Do I need to hire the full project?",
-        "resposta": "No. Branding, visual identity, verbal identity, naming, motion and web design can be hired separately. The full project delivers the most, because each part supports the others, and it usually costs less than the parts added up."
+        "resposta": "No. Strategy, visual identity, verbal identity, naming, motion and website can be hired separately. The full project delivers the most, because each part supports the others, and it usually costs less than the parts added up."
       },
       {
         "pergunta": "Why not start straight with the logo?",

@@ -72,8 +72,8 @@
   const EN = {
     // cabeçalho, menu e rodapé
     'Edson Naves © · Estratégia e identidade de marca': 'Edson Naves © · Brand strategy and identity',
-    'Edson Naves, estrategista de marca e publicitário em Goiânia. Branding, naming, identidade verbal e visual, motion e web design para negócios que já entregam valor e precisam ser percebidos assim.':
-      'Edson Naves, brand strategist and advertiser based in Goiânia, Brazil. Branding, naming, verbal and visual identity, motion and web design for businesses that already deliver value and need to be seen that way.',
+    'Edson Naves, estrategista de marca em Goiânia. Estratégia, naming, identidade verbal e visual, motion e sites para negócios que já entregam valor e precisam ser percebidos assim.':
+      'Edson Naves, brand strategist based in Goiânia, Brazil. Strategy, naming, verbal and visual identity, motion and websites for businesses that already deliver value and need to be seen that way.',
     'Seu negócio é melhor do que a sua marca faz parecer.': 'Your business is better than your brand makes it look.',
     'Edson Naves, início': 'Edson Naves, home',
     'Principal': 'Main',
