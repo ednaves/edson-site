@@ -374,27 +374,28 @@ symbol{overflow:visible}
    ========================================================= */
 /* Serviços: cada linha gruda abaixo do cabeçalho e a seguinte sobe por cima, deixando só a faixa do título.
    No fim sobra a pilha de títulos, que sai junta (--lift, calculado em inicio.js) */
-.servicos{--t:clamp(28px,3.4vw,52px);--p:clamp(18px,1.7vw,26px);--strip:calc(var(--t) * 1.08 + var(--p) * 2);--h:clamp(380px,50svh,470px)}
+.servicos{--t:clamp(28px,3.4vw,52px);--p:clamp(18px,1.7vw,26px);--strip:calc(var(--t) * 1.08 + var(--p) * 2);--h:clamp(420px,56svh,540px);margin-top:clamp(72px,12.5vw,210px)}
 /* espaço extra no fim: a pilha completa fica parada um instante antes de sair junta */
 .servicos::after{content:"";display:block;height:10vh}
 #servicos{padding-bottom:calc(var(--sec) * .45)}
-.servico{position:sticky;top:calc(var(--cab) + var(--i) * var(--strip) - var(--lift, 0px));display:grid;grid-template-columns:clamp(56px,6vw,96px) minmax(0,1.25fr) minmax(0,1fr) 44px;column-gap:16px;align-items:start;min-height:var(--h);padding:var(--p) 0 clamp(36px,4vw,56px);background:var(--preto);border-top:1px solid var(--linha);transition:background-color .35s}
+.servico{position:sticky;top:calc(var(--cab) + var(--i) * var(--strip) - var(--lift, 0px));display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,3fr);column-gap:24px;align-items:start;min-height:var(--h);padding:var(--p) 0 clamp(36px,4vw,56px);background:var(--preto);border-top:1px solid var(--linha);transition:background-color .35s}
 .servico .n{font-size:12.5px;line-height:calc(var(--t) * 1.08);color:var(--cinza);transition:color .3s}
 .servico.aberta .n{color:var(--claro)}
 .servico h3{font-size:var(--t);font-weight:500;letter-spacing:-.025em;line-height:1.08}
-.servico .desc{margin-top:calc(var(--p) * 1.4)}
-.servico .entregas{padding-top:calc(var(--t) * 1.08 + var(--p) * 1.4);padding-left:clamp(8px,calc(4vw - 16px),56px)}
-.servico-seta{display:grid;place-items:center;width:44px;height:44px;margin-top:calc((var(--t) * 1.08 - 44px) / 2);border:1px solid var(--linha);border-radius:50%;color:var(--claro);transition:background-color .3s,border-color .3s,color .3s}
+.servico .desc{margin-top:calc(var(--p) * 1.1)}
+.servico-main{padding-right:24px}
+.servico .entregas{padding:calc(var(--t) * 1.08 + var(--p) * 1.1) 64px 0 0}
+.servico-seta{position:absolute;right:0;top:calc(var(--p) + (var(--t) * 1.08 - 44px) / 2);display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--linha);border-radius:50%;color:var(--claro);transition:background-color .3s,border-color .3s,color .3s}
 .servico-seta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
 .servico.aberta .servico-seta svg{transform:rotate(180deg)}
 @media (hover:hover){.servico-seta:hover{background:var(--laranja);border-color:var(--laranja);color:var(--branco)}}
 @media (prefers-reduced-motion:reduce){.servico{position:relative;top:auto;min-height:0}.servicos::after{display:none}}
-.desc p{font-size:clamp(16px,1.2vw,18px);line-height:1.6;color:rgba(var(--fg-rgb),.74);max-width:44ch}
-.entregas small{display:block;color:var(--cinza);margin-bottom:14px}
+@media (min-width:901px) and (max-width:1250px){.servico{grid-template-columns:minmax(0,1.1fr) minmax(0,4.6fr) minmax(0,3.3fr)}.servico .entregas{padding-right:56px}}
+.desc p{font-size:clamp(15.5px,1.1vw,17px);line-height:1.55;color:rgba(var(--fg-rgb),.72);max-width:42ch}
+.entregas small{display:block;color:var(--cinza);margin-bottom:12px}
 /* entregas em pílulas: ocupam menos espaço e leem como uma lista de itens */
-.entregas ul{display:flex;flex-wrap:wrap;gap:8px}
-.entregas li{display:inline-flex;align-items:center;height:38px;padding:0 16px;border:1px solid rgba(var(--fg-rgb),.2);border-radius:999px;font-size:15px;line-height:1;white-space:nowrap;transition:border-color .3s,color .3s}
-.entregas li:hover{border-color:rgba(var(--fg-rgb),.5)}
+.entregas ul{display:flex;flex-direction:column;gap:5px}
+.entregas li{font-size:15.5px;line-height:1.3;color:var(--cinza)}
 
 /* =========================================================
    6. Método
@@ -632,6 +633,9 @@ textarea.apl-input{min-height:3.6em;line-height:1.35;resize:none}
 @media (hover:none){.apl-dica,.apl-op kbd{display:none}}
 /* celular: título → aplicação → como funciona → contato direto */
 @media (max-width:900px){
+  .servico{grid-template-columns:minmax(0,1.2fr) minmax(0,4fr)}
+  .servico-main{padding-right:64px}
+  .servico .entregas{grid-column:2;grid-row:2;padding:28px 0 0}
   .orc-esq{display:contents}
   .orc-cabeca{order:0}
   .orc-grade .apl{order:1}
@@ -714,9 +718,6 @@ textarea.apl-input{min-height:3.6em;line-height:1.35;resize:none}
    Responsivo
    ========================================================= */
 @media (max-width:1100px){
-  .servico{grid-template-columns:clamp(56px,6vw,96px) minmax(0,1fr) 44px}
-  .servico .entregas{grid-column:2;grid-row:2;padding:28px 0 0}
-  .servico-seta{grid-column:3;grid-row:1}
   .rod-topo{grid-template-columns:1fr}
   .tags{max-width:none;justify-content:flex-start}
   .card-info{flex-direction:column;gap:14px}
@@ -785,12 +786,13 @@ textarea.apl-input{min-height:3.6em;line-height:1.35;resize:none}
   .numero strong b{font-size:clamp(48px,15vw,60px)}
   .numero strong span{margin-top:4px;font-size:17px}
   .numero p{grid-area:l;margin-top:0;max-width:20ch;font-size:14.5px;line-height:1.4;padding-bottom:2px}
-  .servicos{--t:clamp(24px,7vw,30px);--p:16px;--h:auto}
-  .servico{grid-template-columns:30px minmax(0,1fr) 40px;column-gap:8px;padding-bottom:36px}
+  .servicos{--t:clamp(24px,7vw,30px);--p:16px;--h:clamp(460px,66svh,560px);margin-top:56px}
+  .servico{grid-template-columns:34px minmax(0,1fr);column-gap:8px;padding-bottom:40px}
+  .servico-main{padding-right:48px}
   .servico .n{font-size:11.5px}
-  .servico-seta{width:40px;height:40px;margin-top:calc((var(--t) * 1.08 - 40px) / 2)}
-  .entregas ul{gap:6px}
-  .entregas li{height:32px;padding:0 12px;font-size:13px}
+  .servico .entregas{padding-top:24px}
+  .servico-seta{width:40px;height:40px;top:calc(var(--p) + (var(--t) * 1.08 - 40px) / 2)}
+  .entregas li{font-size:14.5px}
   .card-ver{opacity:1;transform:none}
   .resp p{padding-right:0}
   .campos-2{grid-template-columns:1fr}
