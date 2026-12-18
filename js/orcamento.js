@@ -3,7 +3,9 @@
    · escolha única e nota avançam sozinhas; texto avança com Enter ou OK; letras A, B, C… marcam opções
    · as respostas ficam guardadas na aba até o envio (a pessoa pode sair para ver um projeto e voltar)
    · envio: com a chave do Web3Forms no painel, as respostas chegam no e-mail; no fim, a pessoa
-     ainda tem o botão para mandar as mesmas respostas pelo WhatsApp. Sem a chave, o WhatsApp é o envio. */
+     ainda tem o botão para mandar as mesmas respostas pelo WhatsApp. Sem a chave, o WhatsApp é o envio.
+   · as respostas também entram no CRM do portal (tabela contatos_site no Supabase). A chave abaixo é
+     a pública ("publishable"): o banco só deixa o site GRAVAR, nunca ler o que já chegou. */
 (async function () {
   'use strict';
   const { esc, preencher, linkWhats, iniciar, t, traduzir, idioma, rolarAte } = window.EN;
@@ -341,6 +343,10 @@
   });
 
   /* ---------- Envio ---------- */
+  const PORTAL = {
+    url: 'https://yelvjsendzjetjtdjvcm.supabase.co/rest/v1/contatos_site',
+    chave: 'sb_publishable_DO2h1xTtQiL-A8lae4HlLw_7QkfGSi1',
+  };
   // no e-mail e no WhatsApp: sem o ponto final das opções e várias escolhas separadas por " / "
   const limpar = (x) => String(x).replace(/\.$/, '');
   const valor = (p) => { const v = resp[p.id]; return Array.isArray(v) ? v.map(limpar).join(' / ') : (v == null ? '' : (p.ops ? limpar(v) : String(v))); };
@@ -349,9 +355,29 @@
       ...PERGUNTAS.filter((p) => valor(p)).map((p) => `${p.rotulo}: ${valor(p)}`)].join('\n');
   }
 
+  // grava uma cópia no CRM do portal (se falhar, nada muda para quem preenche)
+  async function gravarNoPortal() {
+    const curto = (x, n) => (x == null || x === '' ? null : String(x).slice(0, n));
+    const campos = Object.fromEntries(PERGUNTAS.filter((p) => valor(p)).map((p) => [p.rotulo, valor(p)]));
+    try {
+      const r = await fetch(PORTAL.url, {
+        method: 'POST',
+        keepalive: true, // termina de gravar mesmo se a pessoa sair da página
+        headers: { apikey: PORTAL.chave, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({
+          nome: curto(resp.nome, 120) || '?', empresa: curto(resp.empresa, 160), whatsapp: curto(resp.whatsapp, 40),
+          email: curto(resp.email, 200), instagram: curto(resp.instagram, 120), segmento: curto(resp.segmento, 120),
+          origem: curto(valor(PERGUNTAS.find((p) => p.id === 'origem')), 120), idioma: en ? 'en' : 'pt', respostas: campos,
+        }),
+      });
+      if (!r.ok) throw new Error('portal ' + r.status);
+    } catch (err) { console.error(err); }
+  }
+
   async function enviar() {
     const botao = passo.querySelector('button[type="submit"]');
     let porEmail = false, falhou = false;
+    gravarNoPortal(); // em silêncio: não muda nada do que a pessoa vê
     if (c.web3forms_chave) {
       botao.disabled = true; botao.querySelector('.apl-ok').textContent = L('Enviando…', 'Sending…');
       try {
