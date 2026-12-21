@@ -1,6 +1,6 @@
 {
   "hero": {
-    "etiqueta": "Branding for businesses that already deliver value",
+    "etiqueta": "Brand strategy for businesses that already deliver value",
     "titulo": "Your business is better than your brand *makes it look.*",
     "subtitulo": "Strategy, verbal identity and visual identity for those who already deliver quality and need to be seen, remembered and chosen for it."
   },
@@ -34,7 +34,7 @@
     "texto": "Services you can hire together or separately. Together, each one supports the other.",
     "itens": [
       {
-        "nome": "Strategy",
+        "nome": "Brand strategy",
         "texto": "Defines who the brand is, what it believes in and which territory it owns. I study the business, the market, the audience and the competition to consciously choose where to be and, above all, where not to be. It is the foundation for everything that follows.",
         "entregas": [
           "Audience analysis",
@@ -109,7 +109,7 @@
     ]
   },
   "metodo": {
-    "titulo": "A clear path, *from the first meeting to the finished brand.*",
+    "titulo": "A clear method, from the first *meeting to the finished brand.*",
     "texto": "Three stages, seven meetings. You take part in the key decisions and know what happens at each step, from the first meeting to delivery.",
     "etapas": [
       {
@@ -143,8 +143,12 @@
   },
   "faq": {
     "titulo": "Frequently asked *questions*",
-    "texto": "Steps, investment and what you get at the end. If your question isn't here, reach out.",
+    "texto": "Steps, investment and what you get at the end.\nIf your question isn't here, reach out.",
     "itens": [
+      {
+        "pergunta": "How much does it cost?",
+        "resposta": "The price depends on the scope. After an initial conversation, I present a proposal with the investment and payment terms."
+      },
       {
         "pergunta": "We're still growing. Is it the right time to invest in a brand?",
         "resposta": "Yes, and it is often the best time. When the brand matches what the business already delivers, every new customer arrives understanding its value, and growth becomes easier to sustain. Starting now also saves you from redoing everything later, when the company is bigger and change costs more."
@@ -154,8 +158,12 @@
         "resposta": "It depends on the scope and where your brand stands. The full project goes through three steps: Immersion (3 meetings), Diagnosis (1 meeting) and Expression (3 meetings: initial alignment, final presentation and delivery). The schedule is agreed in the proposal, before we start."
       },
       {
+        "pergunta": "Will I take part in the process?",
+        "resposta": "Yes, and your input is essential. No one knows your business like you do. It matters most during the immersion, when we map essence, differentiators, audience and competition, and in the presentations, when we validate each decision. Between meetings, the heavy lifting is on me: research, strategy and creation."
+      },
+      {
         "pergunta": "Do I need to hire the full project?",
-        "resposta": "No. Strategy, visual identity, verbal identity, naming, motion and website can be hired separately. The full project delivers the most, because each part supports the others, and it usually costs less than the parts added up."
+        "resposta": "No. Brand strategy, visual identity, verbal identity, naming, motion and website can be hired separately. The full project delivers the most, because each part supports the others, and it usually costs less than the parts added up."
       },
       {
         "pergunta": "Why not start straight with the logo?",
@@ -164,14 +172,6 @@
       {
         "pergunta": "Do you create brands from scratch or reposition existing ones?",
         "resposta": "Both. Many clients come with a brand that already works but doesn't show the real value of what they deliver. In those cases, the work is aligning perceived value with real value."
-      },
-      {
-        "pergunta": "Do you work with clients outside Brazil?",
-        "resposta": "Yes. I have delivered brand projects in more than 4 countries. The meeting format is agreed in the proposal, depending on where you are."
-      },
-      {
-        "pergunta": "How does the investment work?",
-        "resposta": "The price depends on the scope. After an initial conversation, I present a proposal with the investment and payment terms, including installment options."
       },
       {
         "pergunta": "What happens after I sign?",

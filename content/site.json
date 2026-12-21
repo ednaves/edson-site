@@ -9,7 +9,7 @@
     "cidade": "Goiânia → Worldwide"
   },
   "hero": {
-    "etiqueta": "Branding para negócios que já entregam valor",
+    "etiqueta": "Estratégia de marca para negócios que já entregam valor",
     "titulo": "Seu negócio é melhor do que a sua marca *faz parecer.*",
     "subtitulo": "Estratégia, identidade verbal e identidade visual para quem já entrega qualidade e precisa ser percebido, lembrado e escolhido por isso."
   },
@@ -53,7 +53,7 @@
     "texto": "Frentes que podem ser contratadas juntas ou separadas. Juntas, uma sustenta a outra.",
     "itens": [
       {
-        "nome": "Estratégia",
+        "nome": "Estratégia de marca",
         "texto": "Define quem a marca é, no que acredita e qual território ocupa. Investigo o negócio, o mercado, o público e a concorrência para escolher com consciência onde estar e, principalmente, onde não estar. É a base de tudo o que vem depois.",
         "entregas": [
           "Análise de público",
@@ -128,7 +128,7 @@
     ]
   },
   "metodo": {
-    "titulo": "Um caminho claro, *do primeiro encontro à marca pronta.*",
+    "titulo": "Método claro, do primeiro *encontro à marca pronta.*",
     "texto": "Três etapas e sete encontros. Você participa das decisões importantes e sabe o que acontece em cada fase, do primeiro encontro à entrega.",
     "etapas": [
       {
@@ -190,8 +190,12 @@
   },
   "faq": {
     "titulo": "Dúvidas *frequentes*",
-    "texto": "Etapas, investimento e o que você recebe no final. Se a sua dúvida não estiver aqui, me chame.",
+    "texto": "Etapas, investimento e o que você recebe no final.\nSe a sua dúvida não estiver aqui, me chame.",
     "itens": [
+      {
+        "pergunta": "Quanto custa?",
+        "resposta": "O valor depende do escopo. Depois de uma conversa inicial, apresento uma proposta com o investimento e as condições de pagamento."
+      },
       {
         "pergunta": "Ainda estou crescendo. É hora de investir em marca?",
         "resposta": "Sim, e costuma ser o melhor momento. Com a marca alinhada ao que o negócio já entrega, cada novo cliente chega entendendo o seu valor, e o crescimento fica mais fácil de sustentar. Começar agora também evita refazer tudo depois, quando a empresa estiver maior e a mudança custar mais."
@@ -201,8 +205,12 @@
         "resposta": "Depende do escopo e do momento da marca. O projeto completo passa por três etapas: Imersão (3 encontros), Diagnóstico (1 encontro) e Expressão (3 encontros: alinhamento inicial, apresentação final e entrega). O cronograma é combinado na proposta, antes de começar."
       },
       {
+        "pergunta": "Vou participar do processo?",
+        "resposta": "Sim, e a sua participação é essencial. Ninguém conhece o seu negócio como você. Ela é mais intensa na imersão, quando mapeamos essência, diferenciais, público e concorrência, e nas apresentações, quando validamos cada decisão. Entre os encontros, a parte pesada fica comigo: pesquisa, estratégia e criação."
+      },
+      {
         "pergunta": "Preciso contratar o projeto completo?",
-        "resposta": "Não. Estratégia, identidade visual, identidade verbal, naming, motion e site podem ser contratados separadamente. O projeto completo é o que entrega mais, porque cada frente sustenta a outra, e costuma sair mais em conta do que as partes somadas."
+        "resposta": "Não. Estratégia de marca, identidade visual, identidade verbal, naming, motion e site podem ser contratados separadamente. O projeto completo é o que entrega mais, porque cada frente sustenta a outra, e costuma sair mais em conta do que as partes somadas."
       },
       {
         "pergunta": "Por que não começar direto pelo logo?",
@@ -211,14 +219,6 @@
       {
         "pergunta": "Você cria marcas do zero ou reposiciona marcas existentes?",
         "resposta": "Os dois. Muitos clientes chegam com uma marca que já funciona, mas que não mostra o valor real do que entregam. Nesses casos, o trabalho é alinhar o valor percebido ao valor real."
-      },
-      {
-        "pergunta": "Atende fora de Goiânia?",
-        "resposta": "Sim. Já entreguei projetos de marca em mais de 4 países. O formato dos encontros é combinado na proposta, de acordo com onde você está."
-      },
-      {
-        "pergunta": "Como funciona o investimento?",
-        "resposta": "O valor depende do escopo. Depois de uma conversa inicial, apresento uma proposta com o investimento e as condições de pagamento, com opção de parcelamento."
       },
       {
         "pergunta": "O que acontece depois que eu fecho o projeto?",

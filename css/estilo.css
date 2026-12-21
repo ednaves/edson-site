@@ -82,6 +82,9 @@ em{font-style:normal;color:var(--cinza)}
   #servicos .cabeca .sub{max-width:none}
 }
 .sub{margin-top:20px;max-width:46ch;font-size:clamp(16px,1.2vw,18px);line-height:1.55;color:var(--texto-2)}
+/* parágrafos sem palavra sozinha na última linha */
+p,li,blockquote,figcaption,.sub{text-wrap:pretty}
+.sub{white-space:pre-line}
 .cabeca{display:flex;flex-direction:column;align-items:center;text-align:center;gap:32px;margin-bottom:clamp(44px,5vw,80px)}
 
 /* ---------- Botões e links ---------- */
@@ -365,7 +368,7 @@ symbol{overflow:visible}
 .numero strong{display:flex;flex-direction:column;margin-top:clamp(28px,4vw,72px);font-weight:500;color:var(--texto-2);transition:transform .6s var(--ease),color .4s}
 .numero strong b{font-size:clamp(56px,7.6vw,132px);font-weight:500;letter-spacing:-.03em;line-height:.9;color:var(--claro)}
 .numero strong span{margin-top:.35em;font-size:clamp(20px,2vw,32px);letter-spacing:-.01em;line-height:1.1}
-.numero p{margin-top:clamp(12px,1.2vw,18px);max-width:24ch;font-size:clamp(15px,1.1vw,17px);line-height:1.45;color:var(--texto-2);transition:color .4s}
+.numero p{margin-top:clamp(12px,1.2vw,18px);max-width:24ch;font-size:clamp(15px,1.1vw,17px);line-height:1.45;color:var(--texto-2);transition:color .4s;text-wrap:wrap}
 .numero:hover strong{transform:translateY(-8px);color:var(--claro)}
 .numero:hover p{color:var(--claro)}
 
@@ -756,7 +759,13 @@ textarea.apl-input{min-height:3.6em;line-height:1.35;resize:none}
   .faq-grade .cabeca{align-items:center;text-align:center;margin-bottom:clamp(36px,6vw,56px)}
   .faq-grade .cabeca .titulo,.faq-grade .cabeca .sub{margin-inline:auto}
   .faq-pe{justify-content:center}
-  .faq-grade .titulo{max-width:none;white-space:nowrap;font-size:min(32px,8.4vw)}
+  .faq-grade .titulo{max-width:none;font-size:min(32px,8.4vw)}
+}
+/* celular: títulos e frases das seções alinhados à esquerda (o topo da home continua centralizado) */
+@media (max-width:600px){
+  .cabeca,.faq-grade .cabeca{align-items:flex-start;text-align:left}
+  .cabeca .titulo,.cabeca .sub,.faq-grade .cabeca .titulo,.faq-grade .cabeca .sub{margin-inline:0}
+  .faq-pe{justify-content:flex-start}
 }
 @media (max-width:600px){
   .deps{--vis:1.18}

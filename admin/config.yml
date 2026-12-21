@@ -37,7 +37,7 @@ collections:
               - { name: segmento, label: Segmento, widget: string, required: false, hint: "Ex.: Gastronomia" }
               - { name: local, label: Local, widget: string, required: false, hint: "Ex.: Belo Horizonte, Brasil" }
               - { name: ano, label: Ano, widget: string, required: false }
-              - { name: servicos, label: Escopo, widget: list, required: false, hint: "Ex.: Estratégia, Naming, Identidade visual. Aparece embaixo da capa, na página inicial." }
+              - { name: servicos, label: Escopo, widget: list, required: false, hint: "Ex.: Estratégia de marca, Naming, Identidade visual. Aparece embaixo da capa, na página inicial." }
               - { name: resumo, label: Resumo (card), widget: text, required: false, hint: "Uma ou duas frases. Usado na descrição da página do projeto." }
               - { name: frase, label: Frase do projeto, widget: string, required: false, hint: "Aparece em cinza abaixo do nome, no topo da página do projeto." }
               - { name: capa, label: Capa, widget: image, hint: "Imagem horizontal (16:10). Aparece no card enquanto o motion carrega." }
@@ -101,7 +101,7 @@ collections:
             label: 1. Topo da página
             widget: object
             fields:
-              - { name: etiqueta, label: Linha acima da frase, widget: string, hint: "Ex.: Branding para negócios que já entregam valor" }
+              - { name: etiqueta, label: Linha acima da frase, widget: string, hint: "Ex.: Estratégia de marca para negócios que já entregam valor" }
               - { name: titulo, label: Frase principal, widget: text, hint: "*texto entre asteriscos* fica em cinza (a segunda voz)." }
               - { name: subtitulo, label: Texto abaixo da frase, widget: text }
           - name: clientes
@@ -220,7 +220,7 @@ collections:
             label: 1. Topo da página
             widget: object
             fields:
-              - { name: etiqueta, label: Linha acima da frase, widget: string, hint: "Ex.: Branding para negócios que já entregam valor" }
+              - { name: etiqueta, label: Linha acima da frase, widget: string, hint: "Ex.: Estratégia de marca para negócios que já entregam valor" }
               - { name: titulo, label: Frase principal, widget: text, hint: "*texto entre asteriscos* fica em cinza (a segunda voz)." }
               - { name: subtitulo, label: Texto abaixo da frase, widget: text }
           - name: clientes

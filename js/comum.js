@@ -531,5 +531,64 @@
   // texto fixo que já está na página (tela de carregamento etc.)
   I.traduzir(document);
 
+  /* ---------- Sem viúvas: palavras curtas (de, à, a, em, se, of, the…) não ficam soltas no fim da linha.
+     O espaço depois delas vira espaço que não quebra, e a palavra desce junto com a seguinte.
+     Vale para todo texto que entra na página, inclusive o montado depois e a troca de idioma. ---------- */
+  const NBSP = ' ';
+  const CURTA = /(^|[\s (“"])([^\s ]{1,3}) (?=\S)/g;
+  const PULAR = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'CODE', 'PRE']);
+  const ultimaCurta = (txt) => { const w = (txt || '').trim().split(/[\s ]+/).pop(); return !!w && w.length <= 3; };
+  function colarNo(no) {
+    const pai = no.parentElement;
+    // o título do topo fica de fora: ele se equilibra sozinho e juntar palavras ali o deixaria com uma linha a mais
+    if (!pai || PULAR.has(pai.nodeName) || pai.closest('svg,[contenteditable],.hero-titulo')) return;
+    const v = no.data;
+    if (!v || !v.includes(' ')) return;
+    let novo;
+    if (/^ +$/.test(v)) {
+      // espaço sozinho entre duas palavras em <span> (títulos que acendem palavra por palavra)
+      novo = no.previousSibling && no.nextSibling && ultimaCurta(no.previousSibling.textContent) ? NBSP : v;
+    } else {
+      // duas passadas: pega também curtas seguidas ("se a sua")
+      novo = v.replace(CURTA, (m, a, w) => a + w + NBSP).replace(CURTA, (m, a, w) => a + w + NBSP);
+      // palavra curta no fim deste pedaço, antes de outro elemento ("… do primeiro <em>")
+      if (/ $/.test(novo) && no.nextSibling && ultimaCurta(novo)) novo = novo.replace(/ $/, NBSP);
+    }
+    if (novo !== v) no.data = novo;
+  }
+  function semViuvas(raiz) {
+    if (raiz.nodeType === 3) { colarNo(raiz); return; }
+    if (raiz.nodeType !== 1 || PULAR.has(raiz.nodeName)) return;
+    const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) colarNo(n);
+  }
+  /* e a última palavra de um parágrafo nunca fica sozinha na linha: desce junto com a anterior */
+  const BLOCO = 'p,li,dd,blockquote,figcaption,.sub,.pergunta button,h3,h4';
+  function colarFim(el) {
+    if (el.closest('svg,[contenteditable]') || el.querySelector(BLOCO)) return;
+    const txt = el.textContent.trim();
+    if (txt.split(/[\s\u00a0]+/).length < 4) return;
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let ultimo = null;
+    for (let n = w.nextNode(); n; n = w.nextNode()) if (/\S/.test(n.data)) ultimo = n;
+    if (!ultimo) return;
+    const v = ultimo.data.replace(/\s+$/, '');
+    const i = v.lastIndexOf(' ');
+    // se o fim já está colado ("de marca", "à identidade"), não cola mais uma palavra
+    if (i < 0 || v.length - i > 14 || v.slice(i + 1).includes(NBSP)) return;
+    ultimo.data = v.slice(0, i) + NBSP + v.slice(i + 1) + ultimo.data.slice(v.length);
+  }
+  function arrumar(no) {
+    semViuvas(no);
+    const el = no.nodeType === 1 ? no : no.parentElement;
+    if (!el) return;
+    const dono = el.closest(BLOCO);
+    if (dono) colarFim(dono);
+    if (no.nodeType === 1) no.querySelectorAll(BLOCO).forEach(colarFim);
+  }
+  arrumar(document.body);
+  new MutationObserver((muds) => muds.forEach((m) => m.addedNodes.forEach(arrumar)))
+    .observe(document.body, { childList: true, subtree: true });
+
   window.EN = { t, traduzir: I.traduzir, idioma: I.idioma, esc, url, titulo, cidade, paragrafos, preencher, linkWhats, soDigitos, observarRevelar, iniciar, pegar, relogio, rolarAte, mostrarAberto, cardProjeto, emBreve, videosCards };
 })();
