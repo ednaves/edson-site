@@ -43,6 +43,7 @@ collections:
               - { name: capa, label: Capa, widget: image, hint: "Imagem horizontal (16:10). Aparece no card enquanto o motion carrega." }
               - { name: video_vimeo, label: Vídeo do Vimeo (opcional), widget: string, required: false, hint: "Só o número do vídeo. Ex.: em vimeo.com/1143216711, use 1143216711. Roda sem som no card da página inicial e no topo da página do projeto." }
               - { name: video_card, label: Motion do card em MP4 (opcional), widget: file, required: false, hint: "Se enviar um MP4 curto aqui, ele roda no card no lugar do Vimeo (carrega mais rápido)." }
+              - { name: video_topo, label: Motion do topo da página em MP4 (opcional), widget: file, required: false, hint: "Se enviar um MP4 horizontal (16:9) aqui, ele roda no topo da página do projeto no lugar do Vimeo (começa bem mais rápido)." }
               - name: textos
                 label: Textos do projeto
                 label_singular: Bloco de texto

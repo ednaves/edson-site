@@ -1,5 +1,6 @@
 /* Edson Naves © — idioma (PT / EN) e tema (escuro / claro)
-   Carregado no <head> para a página já abrir no idioma e no tema certos.
+   As regras de tema e idioma também estão no <script> do <head> de cada página, para ela já abrir certa
+   sem esperar este arquivo: se mudar aqui, mudar lá.
    · idioma: ?lang=en|pt no endereço > escolha salva > idioma do navegador (pt → PT, outros → EN)
    · tema: pelo relógio do aparelho (claro das 6h às 18h, escuro das 18h às 6h);
      se a pessoa usar a chave, a escolha vale até a próxima virada (6h ou 18h)
@@ -72,8 +73,8 @@
   const EN = {
     // cabeçalho, menu e rodapé
     'Edson Naves © · Estratégia e identidade de marca': 'Edson Naves © · Brand strategy and identity',
-    'Edson Naves, estrategista de marca em Goiânia. Estratégia de marca, naming, identidade verbal e visual, motion e sites para negócios que já entregam valor e precisam ser percebidos assim.':
-      'Edson Naves, brand strategist based in Goiânia, Brazil. Brand strategy, naming, verbal and visual identity, motion and websites for businesses that already deliver value and need to be seen that way.',
+    'Estratégia de marca, naming e identidade verbal e visual para negócios que já entregam valor e precisam ser percebidos, lembrados e escolhidos.':
+      'Brand strategy, naming, verbal and visual identity for businesses that already deliver value and need to be noticed, remembered and chosen.',
     'Seu negócio é melhor do que a sua marca faz parecer.': 'Your business is better than your brand makes it look.',
     'Edson Naves, início': 'Edson Naves, home',
     'Principal': 'Main',

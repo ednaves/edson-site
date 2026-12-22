@@ -45,7 +45,10 @@
     .map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
 
   async function json(caminho) {
-    const r = await fetch(url(caminho) + '?v=' + versao, { cache: 'no-store' });
+    // o <head> da página já começou a baixar o conteúdo; se não deu certo, busca de novo aqui
+    const cedo = window.EN_DADOS && window.EN_DADOS[caminho];
+    if (cedo) delete window.EN_DADOS[caminho];
+    const r = (cedo && await cedo) || await fetch(url(caminho) + '?v=' + versao, { cache: 'no-store' });
     if (!r.ok) throw new Error('Falha ao carregar ' + caminho);
     return r.json();
   }
@@ -420,14 +423,30 @@
   const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const VIMEO = 'https://player.vimeo.com';
   const vimeoUrl = (id) => `${VIMEO}/video/${id}?background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1&quality=720p`;
+  /* capas em mais de um tamanho: cada tela baixa a que cabe nela, sempre com nitidez de tela retina.
+     Capa que não está nesta lista (trocada pelo painel, por exemplo) usa o arquivo inteiro. */
+  const TAMANHOS = {
+    'assets/projetos/alvura/17.webp': [[800, 1200, 1600], 2000],
+    'assets/projetos/lisbonne/15.webp': [[700], 1400],
+  };
+  const capaPorTela = (capa, largura) => {
+    const c = String(capa || '').replace(/^\//, ''), t = TAMANHOS[c];
+    if (!t) return '';
+    const lista = t[0].map((w) => `${url(c.replace(/\.webp$/, `-${w}.webp`))} ${w}w`).concat(`${url(c)} ${t[1]}w`);
+    return ` srcset="${lista.join(', ')}" sizes="${largura}"`;
+  };
+  const LARGURA_CARD = {
+    inicio: '(max-width:600px) 84vw, (max-width:900px) 72vw, (max-width:1520px) 43vw, 660px',
+    projetos: '(max-width:700px) 95vw, (max-width:1520px) 48vw, 720px',
+  };
   function cardProjeto(p) {
     const id = String(p.video_vimeo || '').replace(/\D/g, '');
     const mp4 = /\.(mp4|webm)$/i.test(p.video_card || '') ? url(p.video_card) : '';
     return `
     <a class="card" data-cursor="Ver projeto" href="${raiz}projeto.html?p=${encodeURIComponent(p.slug)}">
       <div class="card-midia"${id && !mp4 ? ` data-vimeo="${id}"` : ''}>
-        <img src="${esc(url(p.capa))}" alt="${esc(p.nome)}" loading="lazy" decoding="async">
-        ${mp4 ? `<video src="${esc(mp4)}" muted loop playsinline autoplay preload="metadata"></video>` : ''}
+        <img${capaPorTela(p.capa, LARGURA_CARD[document.body.dataset.pagina] || LARGURA_CARD.projetos)} src="${esc(url(p.capa))}" alt="${esc(p.nome)}" loading="lazy" decoding="async">
+        ${mp4 ? `<video src="${esc(mp4)}" muted loop playsinline preload="none"></video>` : ''}
         <span class="card-ver">Ver projeto <span class="seta"><svg class="ico-seta" aria-hidden="true"><use href="#seta"/></svg></span></span>
       </div>
       <div class="card-info">
@@ -450,6 +469,8 @@
   /* Motion dos cards:
      · o vídeo do Vimeo só entra quando o card aparece na tela, e só aparece quando o player avisa
        que está tocando (se o Vimeo falhar, a capa continua)
+     · na página inicial, o motion começa a carregar no primeiro movimento da pessoa (mouse, rolagem ou toque),
+       não só quando o card aparece: ao chegar nos projetos, ele já está pronto. Fora da tela, fica pausado.
      · vigia: o celular (e o navegador, com a aba no fundo) pausa vídeos sozinho e nem sempre volta.
        A cada 2 s, todo card visível cujo vídeo parou de avançar recebe "tocar" de novo. */
   function videosCards(caixa) {
@@ -461,26 +482,50 @@
       const f = m.querySelector('iframe');
       if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ method: 'play' }), VIMEO);
     };
-    const obs = new IntersectionObserver((ents) => ents.forEach((en) => {
-      const m = en.target;
-      if (!en.isIntersecting) { visiveis.delete(m); return; }
-      visiveis.add(m);
-      if (!semMovimento && m.dataset.vimeo && !m.querySelector('iframe')) {
+    const pausar = (m) => {
+      const v = m.querySelector('video'), f = m.querySelector('iframe');
+      if (v && !v.paused) v.pause();
+      if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ method: 'pause' }), VIMEO);
+    };
+    const carregar = (m) => {
+      if (semMovimento) return;
+      const v = m.querySelector('video');
+      if (v && v.preload !== 'auto') {
+        v.addEventListener('playing', () => m.classList.add('tocando'), { once: true });
+        v.preload = 'auto';
+      }
+      if (m.dataset.vimeo && !m.querySelector('iframe')) {
         const f = document.createElement('iframe');
         f.src = vimeoUrl(m.dataset.vimeo); f.title = ''; f.tabIndex = -1;
         f.allow = 'autoplay; fullscreen; picture-in-picture';
         m.insertBefore(f, m.querySelector('.card-ver'));
-      } else tocar(m);
+      }
+    };
+    const obs = new IntersectionObserver((ents) => ents.forEach((en) => {
+      const m = en.target;
+      if (!en.isIntersecting) { visiveis.delete(m); pausar(m); return; }
+      visiveis.add(m);
+      if (semMovimento) return;
+      carregar(m); tocar(m);
     }), { rootMargin: '200px 0px' });
-    caixa.querySelectorAll('.card-midia').forEach((m) => obs.observe(m));
+    const midias = [...caixa.querySelectorAll('.card-midia')];
+    midias.forEach((m) => obs.observe(m));
     if (semMovimento) return;
+    // adianta os dois primeiros assim que a pessoa se mexe na página (depois da abertura)
+    const SINAIS = ['pointermove', 'touchstart', 'scroll', 'keydown'];
+    const adiantar = () => {
+      if (document.documentElement.classList.contains('pre')) return;
+      SINAIS.forEach((s) => removeEventListener(s, adiantar));
+      midias.slice(0, 2).forEach(carregar);
+    };
+    SINAIS.forEach((s) => addEventListener(s, adiantar, { passive: true }));
     addEventListener('message', (e) => {
       if (e.origin !== VIMEO) return;
       let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
       const f = [...caixa.querySelectorAll('iframe')].find((x) => x.contentWindow === e.source);
       if (!f || !d) return;
       if (d.event === 'ready') f.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'playProgress' }), VIMEO);
-      if (d.event === 'playProgress') { ultimoSinal.set(f, performance.now()); f.parentElement.classList.add('tocando'); }
+      if (d.event === 'playProgress') { ultimoSinal.set(f, performance.now()); f.parentElement.classList.add('tocando'); if (!visiveis.has(f.parentElement)) pausar(f.parentElement); }
     });
     setInterval(() => {
       if (document.hidden) return;

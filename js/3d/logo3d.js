@@ -1,12 +1,14 @@
 /* Edson Naves © — símbolo em 3D desenhado só pelas arestas (traço branco), ao lado do texto do topo,
    com rótulos técnicos nas pontas das três barras (estratégia, identidade verbal, identidade visual).
    Gira devagar sozinho e acompanha o mouse. As linhas escondidas atrás do volume não aparecem,
-   como num desenho técnico. */
+   como num desenho técnico.
+   Este é o código-fonte. A página usa js/simbolo3d.js, que junta isto com a biblioteca three
+   num arquivo só: depois de mexer aqui, rodar  sh _ferramentas/3d/gerar.sh  */
 import * as THREE from 'three';
-import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import DADOS from './dados.json';
 
 const PROFUNDIDADE = 0.32;   // espessura do símbolo (largura total = 2)
 const TRACO = 1.15;          // espessura da linha em px
@@ -15,105 +17,25 @@ const CURVA = 72;            // segmentos por curva
 
 const avisar = (ok) => { window.__logo3d = ok ? 'ok' : 'falhou'; document.dispatchEvent(new Event('logo3d')); };
 
-/* ---------- 2D: contornos do símbolo e a borda da união das partes ---------- */
-function poligonos(svgTexto) {
-  const dados = new SVGLoader().parse(svgTexto);
-  const formas = [];
-  for (const path of dados.paths) for (const s of SVGLoader.createShapes(path)) {
-    const ex = s.extractPoints(CURVA);
-    formas.push({ shape: s, outer: ex.shape, holes: ex.holes });
-  }
-  // normaliza: centro na origem, largura maior = 2, y para cima
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-  for (const f of formas) for (const p of f.outer) {
-    minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
-  }
-  const e = 2 / Math.max(maxX - minX, maxY - minY), cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-  const conv = (pts) => pts.map((p) => new THREE.Vector2((p.x - cx) * e, -(p.y - cy) * e));
-  return formas.map((f) => ({ outer: conv(f.outer), holes: f.holes.map(conv) }));
-}
-
-function dentroPoligono(p, pts) {
-  let d = false;
-  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-    const a = pts[i], b = pts[j];
-    if ((a.y > p.y) !== (b.y > p.y) && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) d = !d;
-  }
-  return d;
-}
-const dentroForma = (p, f) => dentroPoligono(p, f.outer) && !f.holes.some((h) => dentroPoligono(p, h));
-const dentroUniao = (p, formas) => formas.some((f) => dentroForma(p, f));
-
-/* Percorre cada aresta em passos curtos e guarda só os trechos que separam "dentro" de "fora" da união:
-   assim as partes que se sobrepõem (barras entrando no anel) viram um único desenho limpo. */
-function bordaDaUniao(formas) {
-  const PASSO = 0.004, EPS = 0.0025;
-  const trechos = [];
-  const n = new THREE.Vector2(), m = new THREE.Vector2(), q = new THREE.Vector2();
-  for (const f of formas) for (const anel of [f.outer, ...f.holes]) {
-    for (let i = 0; i < anel.length; i++) {
-      const a = anel[i], b = anel[(i + 1) % anel.length];
-      const len = a.distanceTo(b);
-      if (len < 1e-6) continue;
-      n.set(-(b.y - a.y) / len, (b.x - a.x) / len);
-      const k = Math.max(1, Math.ceil(len / PASSO));
-      let inicio = null;
-      for (let s = 0; s < k; s++) {
-        const t0 = s / k, t1 = (s + 1) / k;
-        m.lerpVectors(a, b, (t0 + t1) / 2);
-        const lado1 = dentroUniao(q.copy(m).addScaledVector(n, EPS), formas);
-        const lado2 = dentroUniao(q.copy(m).addScaledVector(n, -EPS), formas);
-        const borda = lado1 !== lado2;
-        if (borda && inicio === null) inicio = t0;
-        if ((!borda || s === k - 1) && inicio !== null) {
-          const fim = borda ? t1 : t0;
-          trechos.push([a.clone().lerp(b, inicio), a.clone().lerp(b, fim)]);
-          inicio = null;
-        }
-      }
-    }
-  }
-  return trechos;
-}
-
-/* Quinas: pontos onde a borda muda de direção de forma marcada recebem uma aresta de profundidade. */
-function quinas(trechos) {
-  const pontas = [];
-  for (const [a, b] of trechos) {
-    const d = b.clone().sub(a).normalize();
-    pontas.push({ p: a, d }, { p: b, d: d.clone().negate() });
-  }
-  const TOL = 0.012, LIM = Math.cos((24 * Math.PI) / 180);
-  const usados = new Set(), res = [];
-  for (let i = 0; i < pontas.length; i++) {
-    if (usados.has(i)) continue;
-    const grupo = [i];
-    for (let j = i + 1; j < pontas.length; j++) if (!usados.has(j) && pontas[i].p.distanceTo(pontas[j].p) < TOL) grupo.push(j);
-    grupo.forEach((g) => usados.add(g));
-    if (grupo.length < 2) continue;
-    // duas direções saindo do ponto: se não forem opostas (linha reta), é quina
-    const d1 = pontas[grupo[0]].d, d2 = pontas[grupo[1]].d;
-    if (-d1.dot(d2) < LIM) res.push(pontas[grupo[0]].p);
-  }
-  return res;
-}
+/* ---------- 2D: contornos do símbolo e a borda da união das partes, já calculados (geometria.mjs) ---------- */
+const pares = (l) => Array.from({ length: l.length / 2 }, (_, k) => new THREE.Vector2(l[k * 2], l[k * 2 + 1]));
+const FORMAS = DADOS.formas.map((f) => ({ outer: pares(f.outer), holes: f.holes.map(pares) }));
 
 /* ---------- 3D ---------- */
-function montarSimbolo(svgTexto) {
-  const formas = poligonos(svgTexto);
-  const trechos = bordaDaUniao(formas);
+function montarSimbolo() {
   const z = PROFUNDIDADE / 2;
   const pos = [];
-  for (const [a, b] of trechos) {
-    pos.push(a.x, a.y, z, b.x, b.y, z);
-    pos.push(a.x, a.y, -z, b.x, b.y, -z);
+  const T = DADOS.trechos;
+  for (let k = 0; k < T.length; k += 4) {
+    pos.push(T[k], T[k + 1], z, T[k + 2], T[k + 3], z);
+    pos.push(T[k], T[k + 1], -z, T[k + 2], T[k + 3], -z);
   }
-  for (const p of quinas(trechos)) pos.push(p.x, p.y, z, p.x, p.y, -z);
+  for (const p of pares(DADOS.quinas)) pos.push(p.x, p.y, z, p.x, p.y, -z);
 
   const grupo = new THREE.Group();
 
   // volume preto (mesma cor do fundo) que esconde as linhas de trás
-  const shapes = formas.map((f) => {
+  const shapes = FORMAS.map((f) => {
     const s = new THREE.Shape(f.outer);
     f.holes.forEach((h) => s.holes.push(new THREE.Path(h)));
     return s;
@@ -140,18 +62,27 @@ function montarSimbolo(svgTexto) {
   return { grupo, mat };
 }
 
-async function montar(canvas) {
+function montar(canvas) {
   const caixa = canvas.parentElement;
   const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const svg = await fetch(canvas.dataset.svg).then((r) => r.text());
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  // aparelho sem placa de vídeo: o símbolo é desenhado pelo processador e travaria a página.
+  // Nele o 3D continua girando, só com menos quadros por segundo e na resolução simples da tela.
+  // (pede primeiro um contexto rápido; se o navegador negar, é porque só existe o lento)
+  const pedir = (extra) => canvas.getContext('webgl2', { alpha: true, depth: true, stencil: false, antialias: true, premultipliedAlpha: true, ...extra });
+  let gl = pedir({ failIfMajorPerformanceCaveat: true });
+  const semPlaca = !gl;
+  if (!gl) gl = pedir({});
+  if (!gl) throw new Error('sem WebGL');
+  const tetoDpr = semPlaca ? 1 : 2, ESPERA = semPlaca ? 100 : 0;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: true, alpha: true });
   renderer.setClearColor(0x000000, 0);
   const cena = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
   camera.position.set(0, 0, 6);
 
-  const { grupo, mat } = montarSimbolo(svg);
+  const { grupo, mat } = montarSimbolo();
   const raiz = new THREE.Group();
   raiz.add(grupo);
   cena.add(raiz);
@@ -181,7 +112,7 @@ async function montar(canvas) {
   const ajustar = () => {
     const r = caixa.getBoundingClientRect();
     larg = Math.max(1, r.width); alt = Math.max(1, r.height);
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, tetoDpr));
     renderer.setSize(larg, alt, false);
     camera.aspect = larg / alt;
     camera.updateProjectionMatrix();
@@ -226,7 +157,10 @@ async function montar(canvas) {
   let ultimo = performance.now(), tempo = 0;
   function quadro(agora) {
     requestAnimationFrame(quadro);
-    const dt = Math.min(0.05, Math.max(0, (agora - ultimo) / 1000)); ultimo = Math.max(ultimo, agora);
+    // durante a abertura o símbolo está coberto (e transparente): desenha uma vez, para já estar pronto, e espera
+    if (inicio == null && !sujo) return;
+    if (ESPERA && !sujo && agora - ultimo < ESPERA) return;
+    const dt = Math.min(ESPERA ? 0.4 : 0.05, Math.max(0, (agora - ultimo) / 1000)); ultimo = Math.max(ultimo, agora);
     if (visivel) conferirCaixa();
     if (!visivel && !sujo) return;
     tempo += reduzir ? 0 : dt;
@@ -268,15 +202,19 @@ async function montar(canvas) {
     }
     sujo = false;
   }
-  requestAnimationFrame(quadro);
-  requestAnimationFrame(() => requestAnimationFrame(() => { caixa.classList.add('pronto'); avisar(true); }));
+  // prepara os shaders sem travar a página; só então desenha
+  renderer.compileAsync(cena, camera).catch(() => {}).then(() => {
+    ultimo = performance.now();
+    requestAnimationFrame(quadro);
+    requestAnimationFrame(() => requestAnimationFrame(() => { caixa.classList.add('pronto'); avisar(true); }));
+  });
 }
 
 const canvas = document.querySelector('canvas[data-logo3d]');
 if (canvas) {
-  montar(canvas).catch((e) => {
+  try { montar(canvas); } catch (e) {
     console.warn('Símbolo 3D indisponível:', e);
     (canvas.closest('section') || canvas.parentElement).classList.add('sem-3d');
     avisar(false);
-  });
+  }
 }

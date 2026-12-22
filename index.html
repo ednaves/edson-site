@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edson Naves © · Estratégia e identidade de marca</title>
-<meta name="description" content="Edson Naves, estrategista de marca em Goiânia. Estratégia de marca, naming, identidade verbal e visual, motion e sites para negócios que já entregam valor e precisam ser percebidos assim.">
+<meta name="description" content="Estratégia de marca, naming e identidade verbal e visual para negócios que já entregam valor e precisam ser percebidos, lembrados e escolhidos.">
 <meta property="og:title" content="Edson Naves © · Estratégia e identidade de marca">
-<meta property="og:description" content="Seu negócio é melhor do que a sua marca faz parecer.">
+<meta property="og:description" content="Estratégia de marca, naming e identidade verbal e visual para negócios que já entregam valor e precisam ser percebidos, lembrados e escolhidos.">
 <meta property="og:url" content="https://ednaves.github.io/edson-site/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Edson Naves ©">
@@ -17,19 +17,109 @@
 <meta property="og:image:alt" content="Edson Naves: seu negócio é melhor do que a sua marca faz parecer.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#040404">
-<script src="js/idioma.js?v=202612211319"></script>
-<link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=202612211319">
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
-} }
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://ednaves.github.io/edson-site/#site",
+   "url": "https://ednaves.github.io/edson-site/",
+   "name": "Edson Naves",
+   "inLanguage": [
+    "pt-BR",
+    "en"
+   ],
+   "publisher": {
+    "@id": "https://ednaves.github.io/edson-site/#marca"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://ednaves.github.io/edson-site/#marca",
+   "name": "Edson Naves",
+   "url": "https://ednaves.github.io/edson-site/",
+   "logo": "https://ednaves.github.io/edson-site/assets/marca/logo.svg",
+   "image": "https://ednaves.github.io/edson-site/assets/marca/og.png",
+   "description": "Estratégia de marca, naming e identidade verbal e visual para negócios que já entregam valor e precisam ser percebidos, lembrados e escolhidos.",
+   "founder": {
+    "@type": "Person",
+    "name": "Edson Naves",
+    "jobTitle": "Estrategista de marca",
+    "image": "https://ednaves.github.io/edson-site/assets/marca/edson.jpg"
+   },
+   "sameAs": [
+    "https://www.instagram.com/naves_edson/",
+    "https://www.behance.net/edsonnaves"
+   ],
+   "makesOffer": [
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Estratégia de marca"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Identidade visual"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Identidade verbal"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Naming"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Motion"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Site"
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" crossorigin>
+<link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fontes/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Antes de desenhar a página: tema e idioma certos (as mesmas regras de js/idioma.js) e o conteúdo já baixando */
+(function(){
+  var d=document.documentElement, ler=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+  var h=new Date().getHours(), tema=ler('en-tema');
+  if(!((tema==='claro'||tema==='escuro')&&Number(ler('en-tema-ate'))>Date.now())) tema=h>=6&&h<18?'claro':'escuro';
+  if(tema==='claro') d.dataset.tema='claro';
+  try{ if(sessionStorage.getItem('en-visto')==='1') d.classList.add('sem-carregar') }catch(e){}
+  var ok=/^(pt|en)$/, l=new URLSearchParams(location.search).get('lang'), s=ler('en-idioma');
+  if(!ok.test(l)) l=ok.test(s)?s:(/^pt\b/i.test(navigator.language||'pt')?'pt':'en');
+  d.lang=l==='en'?'en':'pt-BR';
+  var v='?v='+Date.now().toString(36), dados=window.EN_DADOS={};
+  ['content/site.json','content/projetos.json'].concat(l==='en'?['content/site.en.json','content/projetos.en.json']:[]).forEach(function(c){
+    dados[c]=fetch(c+v,{cache:'no-store'}).catch(function(){return null});
+  });
+})();
+</script>
+<link rel="stylesheet" href="css/estilo.css?v=202612221713">
 </head>
 <body data-pagina="inicio">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -59,6 +149,7 @@
     window.__conteudoPronto=function(){ if(ok)return; ok=true; h.classList.remove('pre'); document.dispatchEvent(new Event('carregou')); };
     setTimeout(window.__conteudoPronto,5000); return; }
   var fill=el.querySelector('.cg-fill'), num=el.querySelector('.cg-num');
+  if(h.lang==='en'){ var fr=el.querySelector('.cg-frase'); if(fr) fr.textContent='Brands with substance, not just looks.' }
   var t0=performance.now(), MIN=1800, MAX=6000, pronto=false, v=0, fim=false;
   window.__conteudoPronto=function(){pronto=true};
   function sair(){ if(fim)return; fim=true; el.classList.add('saindo'); try{sessionStorage.setItem('en-visto','1')}catch(e){}
@@ -78,7 +169,7 @@
   <!-- ============ 1. HERO ============ -->
   <section class="hero" id="inicio">
     <div class="hero-3d" aria-hidden="true">
-      <canvas data-logo3d data-svg="assets/marca/simbolo.svg"></canvas>
+      <canvas data-logo3d></canvas>
       <svg class="hero-guias"></svg>
       <ul class="hero-rotulos">
         <li data-ponta="3" class="para-cima"><span>00</span><b>Marca</b></li>
@@ -253,9 +344,10 @@
 
 <div id="rodape"></div>
 
-<script src="js/comum.js?v=202612211319"></script>
-<script src="js/aneis.js?v=202612211319"></script>
-<script src="js/inicio.js?v=202612211319"></script>
-<script type="module" src="js/logo3d.js?v=202612211319"></script>
+<script defer src="js/idioma.js?v=202612221713"></script>
+<script defer src="js/comum.js?v=202612221713"></script>
+<script defer src="js/aneis.js?v=202612221713"></script>
+<script defer src="js/inicio.js?v=202612221713"></script>
+<script type="module" src="js/simbolo3d.js?v=202612221713"></script>
 </body>
 </html>

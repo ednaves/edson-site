@@ -37,9 +37,29 @@
 
   const video = main.querySelector('.pj-video');
   const vid = String(p.video_vimeo || '').replace(/\D/g, '');
-  if (vid) {
+  if (/\.(mp4|webm)$/i.test(p.video_topo || '')) {
+    // motion servido pelo próprio site: começa na hora
     video.hidden = false;
-    video.innerHTML = `<iframe src="https://player.vimeo.com/video/${vid}?background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1" title="${esc(p.nome)}" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+    video.innerHTML = `<video class="tocando" src="${esc(url(p.video_topo))}" poster="${esc(url(p.video_topo.replace(/\.(mp4|webm)$/i, '.jpg')))}" aria-label="${esc(p.nome)}" muted loop playsinline autoplay preload="auto"></video>`;
+    const v = video.querySelector('video');
+    v.muted = true;
+    const tocar = () => { if (!document.hidden && v.paused) v.play().catch(() => {}); };
+    tocar();
+    document.addEventListener('visibilitychange', tocar);
+    addEventListener('pageshow', tocar);
+  } else if (vid) {
+    video.hidden = false;
+    // a capa fica no lugar até o Vimeo avisar que está tocando
+    video.innerHTML = `${p.capa ? `<img src="${esc(url(p.capa))}" alt="">` : ''}<iframe src="https://player.vimeo.com/video/${vid}?background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1" title="${esc(p.nome)}" allow="autoplay; fullscreen; picture-in-picture"></iframe>`;
+    const VIMEO = 'https://player.vimeo.com', quadro = video.querySelector('iframe');
+    const mostrar = () => quadro.classList.add('tocando');
+    addEventListener('message', (e) => {
+      if (e.origin !== VIMEO || e.source !== quadro.contentWindow) return;
+      let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+      if (d && d.event === 'ready') quadro.contentWindow.postMessage('{"method":"addEventListener","value":"playProgress"}', VIMEO);
+      if (d && d.event === 'playProgress') mostrar();
+    });
+    setTimeout(mostrar, 8000); // se o aviso não vier, mostra o player assim mesmo
     // o celular pausa o vídeo quando a aba vai para o fundo: ao voltar, manda tocar de novo
     const tocar = () => { const f = video.querySelector('iframe'); if (!document.hidden && f && f.contentWindow) f.contentWindow.postMessage('{"method":"play"}', 'https://player.vimeo.com'); };
     document.addEventListener('visibilitychange', tocar);

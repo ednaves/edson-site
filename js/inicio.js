@@ -10,6 +10,7 @@
   const c = site.contato || {};
 
   preencher(site);
+  document.documentElement.classList.add('com-texto');
 
   /* ---------- Marcas atendidas (faixa contínua) ---------- */
   const nomes = ((site.clientes || {}).nomes || []).filter(Boolean);
@@ -157,7 +158,7 @@
       <figure class="dep">
         <blockquote>“${esc(d.texto)}”</blockquote>
         <figcaption class="dep-autor">
-          <span class="dep-av">${d.foto ? `<img src="${esc(url(d.foto))}" alt="" draggable="false">` : esc(iniciais(d.nome))}</span>
+          <span class="dep-av">${d.foto ? `<img src="${esc(url(d.foto))}" alt="" loading="lazy" decoding="async" draggable="false">` : esc(iniciais(d.nome))}</span>
           <span><b>${esc(d.nome)}</b><small>${esc(d.cargo || '')}</small></span>
         </figcaption>
       </figure>`).join('');
@@ -186,6 +187,12 @@
 
   // inglês: troca o texto fixo que veio do HTML e dos modelos acima
   traduzir(document);
+
+  // endereço com seção (#faq): desce até ela quando a página abre. Fica antes do aviso de pronto,
+  // porque sem a tela de abertura (vindo de outra página) o 'carregou' sai na mesma hora
+  document.addEventListener('carregou', () => {
+    if (location.hash) { const alvo = document.querySelector(location.hash); if (alvo) setTimeout(() => alvo.scrollIntoView(), 50); }
+  });
 
   /* ---------- Pronto: espera o primeiro quadro do símbolo 3D (até 4 s) e libera o carregamento ---------- */
   await Promise.race([
@@ -256,9 +263,6 @@
   avancar();
   if (aneis) aneis.pular(deRolagem(Math.min(1, Math.max(0, -rolo.getBoundingClientRect().top / Math.max(1, rolo.offsetHeight - innerHeight)))));
 
-  document.addEventListener('carregou', () => {
-    if (location.hash) { const alvo = document.querySelector(location.hash); if (alvo) setTimeout(() => alvo.scrollIntoView(), 50); }
-  });
 })();
 
 /* ---------- Carrossel (projetos e depoimentos) ----------

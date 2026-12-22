@@ -17,12 +17,28 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Edson Naves: seu negócio é melhor do que a sua marca faz parecer.">
 <meta name="twitter:card" content="summary_large_image">
-<script src="js/idioma.js?v=202612211319"></script>
 <link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=202612211319">
+<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preconnect" href="https://f.vimeocdn.com" crossorigin>
+<link rel="preload" href="assets/fontes/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Antes de desenhar a página: tema e idioma certos (as mesmas regras de js/idioma.js) e o conteúdo já baixando */
+(function(){
+  var d=document.documentElement, ler=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+  var h=new Date().getHours(), tema=ler('en-tema');
+  if(!((tema==='claro'||tema==='escuro')&&Number(ler('en-tema-ate'))>Date.now())) tema=h>=6&&h<18?'claro':'escuro';
+  if(tema==='claro') d.dataset.tema='claro';
+  try{ if(sessionStorage.getItem('en-visto')==='1') d.classList.add('sem-carregar') }catch(e){}
+  var ok=/^(pt|en)$/, l=new URLSearchParams(location.search).get('lang'), s=ler('en-idioma');
+  if(!ok.test(l)) l=ok.test(s)?s:(/^pt\b/i.test(navigator.language||'pt')?'pt':'en');
+  d.lang=l==='en'?'en':'pt-BR';
+  var v='?v='+Date.now().toString(36), dados=window.EN_DADOS={};
+  ['content/site.json','content/projetos.json'].concat(l==='en'?['content/site.en.json','content/projetos.en.json']:[]).forEach(function(c){
+    dados[c]=fetch(c+v,{cache:'no-store'}).catch(function(){return null});
+  });
+})();
+</script>
+<link rel="stylesheet" href="css/estilo.css?v=202612221713">
 </head>
 <body data-pagina="projetos">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -51,6 +67,7 @@
     window.__conteudoPronto=function(){ if(ok)return; ok=true; h.classList.remove('pre'); document.dispatchEvent(new Event('carregou')); };
     setTimeout(window.__conteudoPronto,5000); return; }
   var fill=el.querySelector('.cg-fill'), num=el.querySelector('.cg-num');
+  if(h.lang==='en'){ var fr=el.querySelector('.cg-frase'); if(fr) fr.textContent='Brands with substance, not just looks.' }
   var t0=performance.now(), MIN=1100, MAX=4000, pronto=false, v=0, fim=false;
   window.__conteudoPronto=function(){pronto=true};
   function sair(){ if(fim)return; fim=true; el.classList.add('saindo'); try{sessionStorage.setItem('en-visto','1')}catch(e){}
@@ -85,7 +102,8 @@
 
 <div id="rodape"></div>
 
-<script src="js/comum.js?v=202612211319"></script>
-<script src="js/projetos.js?v=202612211319"></script>
+<script defer src="js/idioma.js?v=202612221713"></script>
+<script defer src="js/comum.js?v=202612221713"></script>
+<script defer src="js/projetos.js?v=202612221713"></script>
 </body>
 </html>
