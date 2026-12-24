@@ -4,3 +4,5 @@ ref/
 _versoes/
 servidor.py
 _ferramentas/
+.env*
+check-report/

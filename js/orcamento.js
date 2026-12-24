@@ -111,7 +111,9 @@
       ${k ? `<button type="button" class="apl-recomecar">${L('Continuando de onde parou · recomeçar', 'Picking up where you left off · start over')}</button>` : ''}
       <span class="apl-meta"><span>${L('Leva 1 minuto', 'Takes 1 minute')}</span><span aria-hidden="true">·</span><span class="apl-conta"></span></span></div>
     <div class="apl-barra" aria-hidden="true"><i></i></div>
-    <form class="apl-passo" novalidate></form>`;
+    <form class="apl-passo" novalidate></form>
+    <p class="apl-priv">${L('Ao enviar, suas respostas ficam guardadas para eu responder ao seu pedido.', 'When you send, your answers are saved so I can reply to your request.')}
+      <a href="privacidade.html" target="_blank" rel="noopener">${L('Política de privacidade', 'Privacy policy')}</a></p>`;
   const passo = caixa.querySelector('.apl-passo');
   const conta = caixa.querySelector('.apl-conta');
   const barra = caixa.querySelector('.apl-barra i');
@@ -423,7 +425,9 @@
       </div>`;
     passo.classList.remove('entra'); void passo.offsetWidth; passo.classList.add('entra');
     // enviado por e-mail: limpa as respostas guardadas (sem e-mail, guarda até a pessoa mandar no WhatsApp)
-    if (porEmail) { try { sessionStorage.removeItem(CHAVE); } catch (e) { /* modo privado */ } }
+    const limparGuardadas = () => { try { sessionStorage.removeItem(CHAVE); } catch (e) { /* modo privado */ } };
+    const zapFim = passo.querySelector('.apl-zap');
+    if (porEmail) limparGuardadas(); else if (zapFim) zapFim.addEventListener('click', limparGuardadas);
   }
 
   mostrar(1);

@@ -180,6 +180,12 @@
     'Quero começar': 'Start',
     'Sobre o negócio': 'About the business',
     'Pedido de orçamento': 'Quote request',
+    // privacidade
+    'Política de privacidade': 'Privacy policy',
+    'Privacidade': 'Privacy',
+    'Política de privacidade · Edson Naves ©': 'Privacy policy · Edson Naves ©',
+    'Quais dados o site coleta, para que servem, por quanto tempo ficam guardados e como pedir acesso ou exclusão.':
+      'What data this site collects, what it is for, how long it is kept and how to request access or deletion.',
     // página do projeto
     'Projeto · Edson Naves ©': 'Project · Edson Naves ©',
     'Projeto de estratégia e identidade de marca por Edson Naves.': 'Brand strategy and identity project by Edson Naves.',

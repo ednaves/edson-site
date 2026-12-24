@@ -132,6 +132,7 @@ p,li,blockquote,figcaption,.sub{text-wrap:pretty}
    ========================================================= */
 /* o texto do topo só entra na conta quando já está preenchido (a abertura está por cima) */
 html.pre:not(.com-texto) .hero-grade{visibility:hidden}
+html:not(.sem-conteudo) [data-pre]{visibility:hidden} /* texto para buscadores e IAs, trocado pelo JavaScript */
 #carregando{position:fixed;inset:0;z-index:9999;color:var(--preto)}
 html.sem-carregar #carregando{display:none}
 .cg-paineis{position:absolute;inset:0;display:flex}
@@ -644,6 +645,17 @@ textarea.apl-input{min-height:3.6em;line-height:1.35;resize:none}
 .apl-simb{width:44px;height:auto;margin-bottom:28px;fill:var(--claro)}
 .apl-zap{margin-top:28px}
 @media (hover:none){.apl-dica,.apl-op kbd{display:none}}
+.apl-priv{margin-top:24px;padding-top:16px;border-top:1px solid var(--linha);font-size:13px;line-height:1.5;color:var(--cinza)}
+.apl-priv a{color:var(--texto-2);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;transition:color .2s}
+.apl-priv a:hover{color:var(--claro)}
+.apl-passo.fim + .apl-priv{display:none}
+/* política de privacidade: só o idioma escolhido aparece */
+html[lang="en"] [data-lingua="pt"],html:not([lang="en"]) [data-lingua="en"]{display:none}
+.priv-blocos{display:flex;flex-direction:column;gap:clamp(36px,4vw,56px);margin-top:clamp(48px,6vw,88px)}
+.privacidade .paragrafos p,.privacidade .paragrafos p:first-child{color:var(--texto-2)}
+.privacidade .paragrafos b{font-weight:500;color:var(--claro)}
+.privacidade .paragrafos a{color:var(--claro);text-decoration:underline;text-underline-offset:3px}
+.privacidade .paragrafos a:hover{color:var(--laranja)}
 /* celular: título → aplicação → como funciona → contato direto */
 @media (max-width:900px){
   .servico{grid-template-columns:minmax(0,1.2fr) minmax(0,4fr)}
@@ -674,10 +686,11 @@ textarea.apl-input{min-height:3.6em;line-height:1.35;resize:none}
 .rod-col small{display:block;margin-bottom:14px;color:var(--cinza)}
 .rod-col a,.rod-col span{display:block;width:fit-content;padding:4px 0;font-size:15.5px;color:rgba(var(--fg-rgb),.62);transition:color .2s}
 .rod-col a:hover{color:var(--claro)}
-.rod-base{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(72px,8vw,120px);padding-block:20px;border-top:1px solid var(--linha);color:var(--cinza)}
+.rod-base{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:16px;margin-top:clamp(72px,8vw,120px);padding-block:20px;border-top:1px solid var(--linha);color:var(--cinza)}
 .rod-base > :nth-child(2),.rod-base > :nth-child(3){text-align:center}
 .rod-base > :nth-child(3){font-variant-numeric:tabular-nums}
-.rod-base > :nth-child(4){text-align:right}
+.rod-base > :nth-child(4){text-align:center}
+.rod-base > :nth-child(5){text-align:right}
 .rod-base a:hover{color:var(--claro)}
 .rod-logo{padding-bottom:clamp(20px,2.4vw,40px)}
 .rod-logo svg{width:100%;height:auto;color:var(--claro)}
@@ -822,7 +835,8 @@ textarea.apl-input{min-height:3.6em;line-height:1.35;resize:none}
   .rod-cols{grid-template-columns:1fr 1fr;row-gap:36px}
   .rod-base{grid-template-columns:1fr 1fr;row-gap:10px}
   .rod-base > :nth-child(2){text-align:right}
-  .rod-base > :nth-child(3){text-align:left}
+  .rod-base > :nth-child(3),.rod-base > :nth-child(4){text-align:left}
+  .rod-base > :nth-child(4){order:1;grid-column:1 / -1}
   .cta-flutuante{left:var(--margem);right:var(--margem);justify-content:center;bottom:16px}
   .pj-galeria{grid-template-columns:1fr}
   .pj-galeria figure.metade{grid-column:1 / -1}

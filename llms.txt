@@ -1,0 +1,89 @@
+# Edson Naves
+
+> Estratégia de marca para negócios que já entregam valor. Estratégia, identidade verbal e identidade visual para quem já entrega qualidade e precisa ser percebido, lembrado e escolhido por isso.
+
+Sou Edson Naves, estrategista de marca, formado em Publicidade e Propaganda. Atendo negócios que entregam mais do que conseguem mostrar: quem conhece indica, quem não conhece acha caro. Meu trabalho é fechar essa distância.
+
+Antes de desenhar qualquer coisa, entendo o negócio por dentro: o que ele faz de melhor, para quem e contra quem disputa atenção. Depois transformo isso em posicionamento, identidade verbal e identidade visual, para que o cliente perceba o valor antes mesmo de você explicar.
+
+Site em português e inglês (acrescente ?lang=en ao endereço). Atendimento no Brasil e em outros países.
+
+## Páginas
+
+- [Início](https://ednaves.github.io/edson-site/): serviços, método, sobre e dúvidas frequentes
+- [Projetos](https://ednaves.github.io/edson-site/projetos.html): marcas criadas
+- [Solicitar orçamento](https://ednaves.github.io/edson-site/orcamento.html): formulário de 1 minuto
+- [Política de privacidade](https://ednaves.github.io/edson-site/privacidade.html): dados coletados e direitos
+
+## Serviços
+
+Frentes que podem ser contratadas juntas ou separadas. Juntas, uma sustenta a outra.
+
+- **Estratégia de marca**: Define quem a marca é, no que acredita e qual território ocupa. Investigo o negócio, o mercado, o público e a concorrência para escolher com consciência onde estar e, principalmente, onde não estar. É a base de tudo o que vem depois. Entregas: Análise de público, Análise de concorrentes, Propósito, Personalidade, Atributos, Diferencial competitivo, Posicionamento.
+- **Identidade visual**: Logotipo, cores, tipografia e grafismos que tornam a marca visível e memorável. Com a estratégia definida, o visual deixa de ser decoração e revela a essência que já existe. Entregas: Logotipo, Cores, Tipografia, Grafismos de apoio, Padrões para redes sociais, Simulação da marca, Diretório de arquivos, Brandbook.
+- **Identidade verbal**: Define o que a marca diz e como diz: tom de voz, vocabulário e narrativa. Quando a comunicação é clara e consistente, ela conecta. Quando não é, só gera ruído. Entregas: Tom de voz, Território verbal, O que fala, O que não fala, Frases essenciais, Manifesto, IA com a voz da marca.
+- **Naming**: Crio nomes a partir do posicionamento: fáceis de falar, de lembrar e de registrar. Cada proposta vem com o raciocínio por trás e a checagem de disponibilidade. Entregas: Conceito do nome, Caminhos criativos, Pesquisa de registro, Domínio e redes, Defesa do nome.
+- **Motion**: Animo o logotipo e os elementos da identidade para vídeos, redes sociais e apresentações. O movimento segue a personalidade da marca, não a moda do momento. Entregas: Logo animado, Abertura, Encerramento, Posts animados, Guia de movimento.
+- **Site**: É no site que o cliente confere se a marca cumpre o que promete. Desenho páginas que mostram o seu valor antes da primeira conversa: estrutura pensada para quem compra, texto claro e visual coerente com a identidade. Entregas: Arquitetura de conteúdo, Design das páginas, Versão para celular, Copy do site, Implementação.
+
+## Método IDE
+
+Três etapas e sete encontros. Você participa das decisões importantes e sabe o que acontece em cada fase, do primeiro encontro à entrega.
+
+1. **Imersão** (3 encontros): Entender o negócio por dentro. Encontros estratégicos para mapear essência, diferenciais, público, concorrência e expectativas. É a base de todas as decisões.
+2. **Diagnóstico** (1 encontro): Da informação à estratégia. Organizo tudo o que surgiu na imersão em um direcionamento claro: mercado, posicionamento e, quando for o caso, naming. Fica documentado para guiar cada decisão seguinte.
+3. **Expressão** (3 encontros): Da estratégia à forma. Traduzo o posicionamento em identidade verbal e visual. A marca ganha voz e aparência.
+
+## Projetos
+
+### [Alvura Filmes](https://ednaves.github.io/edson-site/projeto.html?p=alvura-filmes)
+
+Produtora audiovisual, São Paulo, Brasil, 2026. Uma produtora que torna visível o processo dos estúdios de arquitetura, aquilo que acontece entre o conceito e a entrega.
+
+Escopo: Estratégia de marca, Identidade visual, Naming, Type design.
+
+**O desafio.** Escritórios de arquitetura enfrentam um problema específico na comunicação. Projetos levam meses para serem concluídos, e o que mostram ao mundo é apenas o resultado final. O processo, onde está a expertise e o que separa um estúdio do outro, fica invisível.
+
+**O posicionamento.** O trabalho de diagnóstico e posicionamento identificou exatamente esse gap e construiu um caminho claro para ocupá-lo. A Alvura Filmes foi posicionada para documentar o que acontece entre o conceito e a entrega: obra em andamento, decisões técnicas, bastidores do estúdio. Um acompanhamento audiovisual que gera presença digital constante para estúdios de arquitetura que trabalham bem, mas ainda não mostram como.
+
+**A identidade.** A identidade visual foi desenvolvida para refletir esse posicionamento: cada escolha estética responde a uma necessidade estratégica.
+
+Créditos: Estratégia de marca: Gabriel Pio; Direção criativa: Gabriel Pio; Design: Edson Naves, Gabriel Pio; Type design: Gabriel Mesoma, Edson Naves; Motion: Mauricio 7F.
+
+### [Lisbonne](https://ednaves.github.io/edson-site/projeto.html?p=lisbonne-bistro)
+
+Bistrô, Belo Horizonte, Brasil, 2025. Um bistrô de frutos do mar onde a tradição portuguesa conversa com o refinamento francês, sem hierarquia entre as duas culturas.
+
+Escopo: Estratégia de marca, Identidade visual, Identidade verbal, Naming.
+
+**O conceito.** O Lisbonne nasce do desejo de unir duas das culturas gastronômicas mais potentes do mundo em uma experiência única. Localizado na Savassi, coração gastronômico de Belo Horizonte, o bistrô foi concebido para ser um espaço de encontro onde a generosidade e a tradição lusitana dialogam com o refinamento e a técnica franceses. Especializado em frutos do mar, o projeto propõe mais do que um cardápio: oferece uma jornada sensorial que atravessa o Atlântico. Cada detalhe da marca foi pensado para honrar ambas as culturas sem hierarquias, criando uma atmosfera onde tradição e sofisticação coexistem.
+
+**O desafio.** Como equilibrar a força das identidades portuguesa e francesa em uma única marca, sem cair em estereótipos ou fusões superficiais? O objetivo era fugir dos clichês e encontrar um território visual onde as duas potências não competissem, mas se complementassem.
+
+**A solução estratégica.** A resposta começou pelo nome, que sintetiza toda a união do projeto: Lisbonne é Lisboa, capital portuguesa, escrita à maneira francesa. Uma fusão literal, linguística e fonética, das duas culturas. A identidade visual nasceu da observação dos arabescos, elementos presentes tanto na azulejaria histórica portuguesa quanto na ornamentação clássica francesa. Reinterpretados de forma contemporânea, eles não funcionam como citações nostálgicas, mas como traduções visuais sofisticadas. O tom de voz segue a mesma dualidade: textos que carregam a poesia e o calor de Portugal, estruturados com a precisão e a elegância da França.
+
+Créditos: Pesquisa e estratégia: Edson Naves; Naming: Edson Naves; Direção criativa: Edson Naves; Motion: Mauricio 7F.
+
+## Dúvidas frequentes
+
+**Quanto custa?** O valor depende do escopo. Depois de uma conversa inicial, apresento uma proposta com o investimento e as condições de pagamento.
+
+**Ainda estou crescendo. É hora de investir em marca?** Sim, e costuma ser o melhor momento. Com a marca alinhada ao que o negócio já entrega, cada novo cliente chega entendendo o seu valor, e o crescimento fica mais fácil de sustentar. Começar agora também evita refazer tudo depois, quando a empresa estiver maior e a mudança custar mais.
+
+**Quanto tempo leva um projeto?** Depende do escopo e do momento da marca. O projeto completo passa por três etapas: Imersão (3 encontros), Diagnóstico (1 encontro) e Expressão (3 encontros: alinhamento inicial, apresentação final e entrega). O cronograma é combinado na proposta, antes de começar.
+
+**Vou participar do processo?** Sim, e a sua participação é essencial. Ninguém conhece o seu negócio como você. Ela é mais intensa na imersão, quando mapeamos essência, diferenciais, público e concorrência, e nas apresentações, quando validamos cada decisão. Entre os encontros, a parte pesada fica comigo: pesquisa, estratégia e criação.
+
+**Preciso contratar o projeto completo?** Não. Estratégia de marca, identidade visual, identidade verbal, naming, motion e site podem ser contratados separadamente. O projeto completo é o que entrega mais, porque cada frente sustenta a outra, e costuma sair mais em conta do que as partes somadas.
+
+**Por que não começar direto pelo logo?** Porque identidade visual é tradução, não invenção. Sem estratégia, o visual vira estética sem essência: bonito, mas incapaz de sustentar a marca no longo prazo. Um logo não torna um negócio competitivo. Uma estratégia, sim.
+
+**Você cria marcas do zero ou reposiciona marcas existentes?** Os dois. Muitos clientes chegam com uma marca que já funciona, mas que não mostra o valor real do que entregam. Nesses casos, o trabalho é alinhar o valor percebido ao valor real.
+
+**O que acontece depois que eu fecho o projeto?** Assinatura do contrato, pagamento, acesso à plataforma do projeto e agendamento da imersão. A partir daí, você acompanha cada etapa até a marca pronta.
+
+## Contato
+
+- [WhatsApp](https://wa.me/5562982222021): 62 98222-2021
+- [Instagram](https://www.instagram.com/naves_edson/)
+- [Behance](https://www.behance.net/edsonnaves)

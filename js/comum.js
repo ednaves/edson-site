@@ -281,6 +281,7 @@
           <span>© ${new Date().getFullYear()} Edson Naves</span>
           <span>${cidade(c.cidade || 'Goiânia → Worldwide')}</span>
           <span data-relogio></span>
+          <a href="${raiz}privacidade.html">Política de privacidade</a>
           <a href="#" data-topo>Voltar ao topo ↑</a>
         </div>
         <div class="moldura rod-logo" aria-hidden="true"><svg viewBox="0 0 1009 96" fill="currentColor"><use href="#logo"/></svg></div>
@@ -548,7 +549,11 @@
     let [site, projetos, siteEn, projEn] = await Promise.all([
       json('content/site.json'), json('content/projetos.json'),
       en ? json('content/site.en.json').catch(vazio) : {}, en ? json('content/projetos.en.json').catch(vazio) : {},
-    ]);
+    ]).catch((e) => {
+      // a internet falhou: mostra o texto simples que já veio na página, em vez de deixar vazio
+      document.documentElement.classList.add('sem-conteudo');
+      throw e;
+    });
     if (en) {
       // o inglês só traz os textos: contatos, fotos e vídeos vêm do arquivo em português
       Object.keys(siteEn).forEach((k) => { if (k !== 'contato') site[k] = Object.assign({}, site[k], siteEn[k]); });
